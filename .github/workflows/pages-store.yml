@@ -16,6 +16,8 @@ on:
       
       - google438f4012950b389c.html
       
+      - sitemap.xml
+      
       - assets/**
       
       - .github/workflows/pages-store.yml
@@ -74,6 +76,8 @@ jobs:
           
           if [ -f google438f4012950b389c.html ]; then cp google438f4012950b389c.html public/google438f4012950b389c.html; fi
           
+          if [ -f sitemap.xml ]; then cp sitemap.xml public/sitemap.xml; fi
+          
       - name: Upload Pages artifact
       
         uses: actions/upload-pages-artifact@v3
@@ -104,6 +108,8 @@ jobs:
         
         uses: actions/deploy-pages@v4
         
+
+
 
 
 
