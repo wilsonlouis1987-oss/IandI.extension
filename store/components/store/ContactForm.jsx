@@ -2,46 +2,44 @@
 
 import { useState } from 'react';
 
-const MESSAGES = {
-  sending: { text: 'Sending…', color: '#4A5568' },
-  sent: {
-    text: 'Thank you. Your message was sent; we usually reply within one working day.',
-    color: '#166534',
-  },
-  error: { text: 'Sorry, the message could not be sent. Please try again or call us.', color: '#991B1B' },
-};
+const COLORS = { sending: '#4A5568', sent: '#166534', error: '#991B1B' };
 
-// The contact form, sent to Netlify Forms. Netlify learns the form's fields from public/__forms.html
-// at build time (Next.js pages are not scanned), so the form posts there with fetch.
+// The contact form. Posts to /api/contact, which emails the message to the owner (lib/server/handlers/contact.js).
 export default function ContactForm({ style, children }) {
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState({ kind: 'idle', text: '' });
 
   async function onSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    setStatus('sending');
+    setStatus({ kind: 'sending', text: 'Sending…' });
     try {
-      const res = await fetch('/__forms.html', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-      if (!res.ok) throw new Error(`Form service answered ${res.status}`);
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok)
+        throw new Error(d.error || 'Sorry, the message could not be sent. Please try again or call us.');
       form.reset();
-      setStatus('sent');
+      setStatus({
+        kind: 'sent',
+        text: 'Thank you. Your message was sent; we usually reply within one working day.',
+      });
     } catch (error) {
-      console.error(error);
-      setStatus('error');
+      setStatus({ kind: 'error', text: error.message });
     }
   }
 
-  const msg = MESSAGES[status];
   return (
     <form name="contact" method="POST" style={style} onSubmit={onSubmit}>
       {children}
-      {msg && (
-        <p role="status" style={{ gridColumn: '1 / -1', margin: '0', fontSize: '14px', color: msg.color }}>
-          {msg.text}
+      {status.kind !== 'idle' && (
+        <p
+          role="status"
+          style={{ gridColumn: '1 / -1', margin: '0', fontSize: '14px', color: COLORS[status.kind] }}
+        >
+          {status.text}
         </p>
       )}
     </form>

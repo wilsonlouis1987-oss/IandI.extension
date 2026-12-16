@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "I&I BIM Tools store (store.i-and-i-bim.com): store page, Razorpay checkout, licence server and admin page. Next.js on Netlify.",
+  "description": "I&I BIM Tools store (store.i-and-i-bim.com): store page, Razorpay checkout, licence server and admin page. Next.js on Vercel.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,7 +14,7 @@
     "make-owner-file": "node scripts/make-owner-file.mjs"
   },
   "dependencies": {
-    "@netlify/blobs": "11.1.13",
+    "@upstash/redis": "1.41.1",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"

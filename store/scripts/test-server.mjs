@@ -1,12 +1,13 @@
 // Offline test of the whole flow with fake Razorpay / Resend / storage:  npm test
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-import { setStore, signedOwner } from '../lib/server/core.js';
+import { setStore, signedOwner, redisStore } from '../lib/server/core.js';
 import createOrder from '../lib/server/handlers/create-order.js';
 import webhook from '../lib/server/handlers/razorpay-webhook.js';
 import licence from '../lib/server/handlers/licence.js';
 import admin from '../lib/server/handlers/admin.js';
 import catalog from '../lib/server/handlers/catalog.js';
+import contact from '../lib/server/handlers/contact.js';
 
 // ---- fake storage
 const mem = new Map();
@@ -256,5 +257,70 @@ for (const action of ['owner', 'activate', 'trial']) {
       'API never issues owner files',
     );
 }
+
+// 8 contact form: emails the owner with Reply-To = customer; spam trap; validation; not set up
+process.env.CONTACT_TO = 'owner@i-and-i-bim.com';
+const before = mails.length;
+r = await J(
+  await post(contact, {
+    name: 'Anu',
+    email: 'Anu@Firm.in',
+    company: 'Firm',
+    topic: 'Office licence quote',
+    message: 'Line 1\nLine 2',
+    'bot-field': '',
+  }),
+);
+assert.equal(r.status, 200);
+const m = mails[mails.length - 1];
+assert.deepEqual(m.to, ['owner@i-and-i-bim.com']);
+assert.equal(m.reply_to, 'anu@firm.in');
+assert.ok(m.text.includes('Line 1\nLine 2') && m.subject.includes('Office licence quote'));
+r = await J(await post(contact, { name: 'Bot', email: 'b@b.in', message: 'spam', 'bot-field': 'x' }));
+assert.equal(r.status, 200);
+assert.equal(mails.length, before + 1, 'spam trap: no email');
+r = await J(await post(contact, { name: 'Anu', email: 'not-an-email', message: 'hi' }));
+assert.equal(r.status, 400);
+r = await J(await post(contact, { name: '', email: 'a@b.in', message: 'hi' }));
+assert.equal(r.status, 400);
+r = await J(await post(contact, { name: 'Anu', email: 'a@b.in', message: '' }));
+assert.equal(r.status, 400);
+delete process.env.CONTACT_TO;
+r = await J(await post(contact, { name: 'Anu', email: 'a@b.in', message: 'hi' }));
+assert.equal(r.status, 503, 'not set up yet');
+
+// 9 Redis store adapter: namespaced keys, JSON values, prefix listing across scan pages
+const redisData = new Map();
+const rs = redisStore({
+  async get(k) {
+    return redisData.has(k) ? JSON.parse(redisData.get(k)) : null;
+  },
+  async set(k, v) {
+    redisData.set(k, JSON.stringify(v));
+  },
+  async scan(cursor, { match, count }) {
+    const re = new RegExp('^' + match.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
+    const all = [...redisData.keys()].filter((k) => re.test(k)).sort();
+    const start = Number(cursor);
+    const page = all.slice(start, start + 2);
+    return [start + 2 >= all.length ? '0' : String(start + 2), page];
+  },
+});
+await rs.setJSON('lic/A', { key: 'A' });
+await rs.setJSON('lic/B', { key: 'B' });
+await rs.setJSON('lic/C', { key: 'C' });
+await rs.setJSON('trial/x', { t: 1 });
+assert.ok(redisData.has('iilicence:lic/A'), 'keys are namespaced');
+assert.deepEqual(await rs.get('lic/B'), { key: 'B' });
+assert.equal(await rs.get('lic/none'), null);
+assert.deepEqual(
+  (await rs.list({ prefix: 'lic/' })).blobs.map((b) => b.key).sort(),
+  ['lic/A', 'lic/B', 'lic/C'],
+  'all pages listed',
+);
+assert.deepEqual(
+  (await rs.list({ prefix: 'trial/' })).blobs.map((b) => b.key),
+  ['trial/x'],
+);
 
 console.log('ALL SERVER TESTS PASSED');

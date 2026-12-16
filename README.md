@@ -3,7 +3,7 @@
 I&I BIM Tools is a pyRevit extension that runs Dynamo automation graphs for Revit workflows.
 
 - **Website:** https://i-and-i-bim.com/ (static Next.js site in this folder, hosted on GoDaddy)
-- **Store, checkout and licence server:** https://store.i-and-i-bim.com/ (Next.js app in [`store/`](store/), hosted on Netlify; setup in [store/README.md](store/README.md))
+- **Store, checkout and licence server:** https://store.i-and-i-bim.com/ (Next.js app in [`store/`](store/), hosted on Vercel; setup in [store/README.md](store/README.md))
 - **Revit extension v2.0 source (167 tools + Licence button):** [revit/IandI.extension](revit/IandI.extension/) — installer built by `.github/workflows/build-installer.yml`
 - **Latest installer release:** https://github.com/wilsonlouis1987-oss/IandI.extension/releases/latest
 
@@ -39,4 +39,4 @@ To add a project to the gallery, add an entry to `lib/home/projects-data.js` and
 - **Licences:** bought on the store (Razorpay), emailed as a key, and activated in Revit with the **Licence** button. The licence server is part of the store app in [`store/`](store/) (`/api/licence`); the check inside Revit is `revit/IandI.extension/lib/iilic_core.py`.
 - **Owner computers:** a signed owner file per computer (`npm run make-owner-file` in `store/`), see [store/README.md](store/README.md).
 
-**Not live yet:** the store still has to be deployed to Netlify with its keys, `PUBLIC_KEY_XML` has to be set in the extension, and the tools have not yet been tested in Revit. Do not sell licences until a test purchase and activation have worked (go-live steps in [store/README.md](store/README.md)).
+**Not live yet:** the store still has to be deployed to Vercel with its database and keys, `PUBLIC_KEY_XML` has to be set in the extension, and the tools have not yet been tested in Revit. Do not sell licences until a test purchase and activation have worked (go-live steps in [store/README.md](store/README.md)).

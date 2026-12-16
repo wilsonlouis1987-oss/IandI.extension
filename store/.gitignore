@@ -3,5 +3,5 @@ private_key.pem
 LICENCE_PRIVATE_KEY.txt
 public_key.xml
 .env*
-.netlify/
+.vercel/
 owner-*.json

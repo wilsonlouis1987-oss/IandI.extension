@@ -25,7 +25,6 @@ export default function Contact() {
       <ContactForm
         style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}
       >
-        <input type="hidden" name="form-name" defaultValue="contact" />{' '}
         <label
           style={{
             display: 'flex',

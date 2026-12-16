@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 import { product } from './catalog.js';
 
-// ------------------------------------------------------------------ settings (Netlify environment variables)
+// ------------------------------------------------------------------ settings (environment variables, set in the Vercel project)
 export function env(name, fallback) {
   const v = process.env[name];
   if (v === undefined || v === '') {
@@ -14,15 +14,38 @@ export function env(name, fallback) {
 }
 
 // ------------------------------------------------------------------ storage
-// Netlify Blobs in production; tests pass their own store through setStore().
+// Upstash Redis in production (Vercel: Storage > Upstash Redis, which sets UPSTASH_REDIS_REST_URL/_TOKEN or
+// KV_REST_API_URL/_TOKEN). Every record is one JSON value under "iilicence:<key>", e.g. iilicence:lic/IIBT-....
+// Tests pass their own store through setStore().
+const NS = 'iilicence:';
 let _store = null;
 export function setStore(s) {
   _store = s;
 }
+export function redisStore(redis) {
+  return {
+    async get(key) {
+      return (await redis.get(NS + key)) ?? null; // the client turns stored JSON back into objects
+    },
+    async setJSON(key, value) {
+      await redis.set(NS + key, value);
+    },
+    async list({ prefix }) {
+      const blobs = [];
+      let cursor = '0';
+      do {
+        const [next, keys] = await redis.scan(cursor, { match: NS + prefix + '*', count: 1000 });
+        for (const k of keys) blobs.push({ key: k.slice(NS.length) });
+        cursor = String(next);
+      } while (cursor !== '0');
+      return { blobs };
+    },
+  };
+}
 async function store() {
   if (_store) return _store;
-  const { getStore } = await import('@netlify/blobs');
-  _store = getStore({ name: 'iilicence', consistency: 'strong' });
+  const { Redis } = await import('@upstash/redis');
+  _store = redisStore(Redis.fromEnv());
   return _store;
 }
 export async function getJSON(key) {
