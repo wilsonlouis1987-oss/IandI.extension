@@ -310,3 +310,12 @@ export function adminOk(req) {
   const b = crypto.createHash('sha256').update(want).digest();
   return want.length >= 16 && crypto.timingSafeEqual(a, b);
 }
+// Says what is wrong with the ADMIN_TOKEN setting itself (never its value), so a bad setting is not
+// mistaken for a mistyped password.
+export function adminSettingProblem() {
+  const want = String(process.env.ADMIN_TOKEN || '').trim();
+  if (!want) return 'The ADMIN_TOKEN setting is missing on the server.';
+  if (want.length < 16)
+    return 'The ADMIN_TOKEN setting is shorter than 16 characters, so it is not accepted. Set a longer one.';
+  return '';
+}

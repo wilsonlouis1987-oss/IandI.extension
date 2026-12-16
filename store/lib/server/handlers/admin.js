@@ -12,6 +12,7 @@ import {
   newLicence,
   sendKeyEmail,
   adminOk,
+  adminSettingProblem,
   normKey,
   cleanEmail,
   cleanText,
@@ -19,6 +20,8 @@ import {
 
 export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'POST only' });
+  const problem = adminSettingProblem();
+  if (problem) return json(500, { error: problem });
   if (!adminOk(req)) return json(401, { error: 'Wrong admin password' });
   const b = (await readJSON(req)) || {};
 

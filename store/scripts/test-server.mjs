@@ -175,6 +175,11 @@ process.env.ADMIN_TOKEN = 'a-very-long-admin-password\n';
 r = await J(await post(admin, { action: 'list' }, A));
 assert.equal(r.status, 200, 'a line break saved after the password in the setting is ignored');
 process.env.ADMIN_TOKEN = 'a-very-long-admin-password';
+process.env.ADMIN_TOKEN = 'short';
+r = await J(await post(admin, { action: 'list' }, { 'x-admin-token': 'short' }));
+assert.equal(r.status, 500);
+assert.match(r.body.error, /shorter than 16/, 'too-short setting is reported, not wrong password');
+process.env.ADMIN_TOKEN = 'a-very-long-admin-password';
 r = await J(
   await post(
     admin,
