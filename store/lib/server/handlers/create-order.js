@@ -50,7 +50,7 @@ export default async (req) => {
     order_id: order.id,
     amount,
     currency,
-    key_id: env('RAZORPAY_KEY_ID'),
+    key_id: env('RAZORPAY_KEY_ID').trim(),
     product: p.name,
     email,
     name: notes.name,

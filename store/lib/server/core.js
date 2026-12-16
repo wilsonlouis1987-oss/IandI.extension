@@ -293,11 +293,17 @@ function esc(s) {
 
 // ------------------------------------------------------------------ Razorpay
 export function razorpayAuth() {
-  return 'Basic ' + Buffer.from(env('RAZORPAY_KEY_ID') + ':' + env('RAZORPAY_KEY_SECRET')).toString('base64');
+  return (
+    'Basic ' +
+    Buffer.from(env('RAZORPAY_KEY_ID').trim() + ':' + env('RAZORPAY_KEY_SECRET').trim()).toString('base64')
+  );
 }
 export function webhookSignatureOk(rawBody, signature) {
   if (!signature) return false;
-  const expected = crypto.createHmac('sha256', env('RAZORPAY_WEBHOOK_SECRET')).update(rawBody).digest('hex');
+  const expected = crypto
+    .createHmac('sha256', env('RAZORPAY_WEBHOOK_SECRET').trim()) // spaces copied around the setting are ignored
+    .update(rawBody)
+    .digest('hex');
   const a = Buffer.from(expected, 'utf8');
   const b = Buffer.from(String(signature), 'utf8');
   return a.length === b.length && crypto.timingSafeEqual(a, b);

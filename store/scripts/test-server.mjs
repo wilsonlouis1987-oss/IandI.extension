@@ -98,6 +98,7 @@ const event = JSON.stringify({
     },
   },
 });
+process.env.RAZORPAY_WEBHOOK_SECRET = ' whsec\n'; // spaces / line break copied into the setting
 r = await J(await post(webhook, event, { 'x-razorpay-signature': 'bad' }));
 assert.equal(r.status, 401);
 const sig = crypto.createHmac('sha256', 'whsec').update(event).digest('hex');
