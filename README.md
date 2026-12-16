@@ -7,6 +7,32 @@ I&I BIM Tools is a pyRevit extension that runs Dynamo automation graphs for Revi
 - **License API source:** [license_server](license_server/)
 - **License deployment guide:** [DEPLOY_RENDER.md](license_server/DEPLOY_RENDER.md)
 
+## Website (Next.js)
+
+The website (home page and `/store.html`) is a [Next.js](https://nextjs.org/) App Router project that is exported as a static site and published to GitHub Pages by `.github/workflows/pages-store.yml`.
+
+| Path | Contents |
+| --- | --- |
+| `app/page.jsx` | Home page: metadata, fonts, structured data and the page sections in order |
+| `app/home.css` | Home page styles |
+| `app/store/` | Store page (`/store.html`) and its styles |
+| `components/home/` | One component per page section (header, hero, services, projects, team, contact, footer, ...) |
+| `components/home/HomeScripts.jsx` | Client component that runs the page's interactive scripts once after load |
+| `lib/home/` | The interactive scripts (project gallery and modal, project ring, store, sliders, enquiry form, team cards) and the project data |
+| `public/` | Images and video (`public/media/`), `sitemap.xml` and the Google verification file |
+
+Requires Node.js 20.9 or later.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+npm run preview  # serve out/ locally
+npm run format   # Prettier
+```
+
+To add a project to the gallery, add an entry to `lib/home/projects-data.js` and put its images in `public/media/`.
+
 ## Free tools
 
 The current 10 no-license tool IDs are A02, A07, B01, B12, B15, B16, B22, C03, D09 and D13.

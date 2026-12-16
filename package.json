@@ -1,0 +1,23 @@
+{
+  "name": "iandi-bim-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "I&I BIM Engineering Consultant website (Next.js, static export).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx --yes serve@14 out",
+    "format": "prettier --write app components lib"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

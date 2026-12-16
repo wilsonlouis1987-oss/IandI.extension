@@ -1,155 +1,56 @@
 name: Publish I&I website to GitHub Pages
 
-
-
+# The live site (i-and-i-bim.com) is hosted on GoDaddy: upload the contents of out/ there.
+# This workflow only publishes a copy to GitHub Pages when started by hand (Actions > Run workflow).
+# Note: a github.io project page lives under /IandI.extension/, so it needs a basePath before it renders correctly.
 on:
-
-  push:
-  
-    branches: [ main ]
-    
-    paths:
-    
-      - index.html
-      
-      - store.html
-      
-      - google438f4012950b389c.html
-      
-      - sitemap.xml
-      
-      - assets/**
-      
-      - .github/workflows/pages-store.yml
-      
   workflow_dispatch:
-  
-
 
 permissions:
-
   contents: read
-  
   pages: write
-  
   id-token: write
-  
-
 
 concurrency:
-
   group: pages
-  
   cancel-in-progress: true
-  
-
 
 jobs:
-
   build:
-  
     runs-on: ubuntu-latest
-    
     steps:
-    
       - name: Checkout
-      
         uses: actions/checkout@v4
-        
-      - name: Configure Pages
-      
-        uses: actions/configure-pages@v5
-        
-        with:
-        
-          enablement: true
-          
-      - name: Prepare website
-      
-        run: |
-        
-          mkdir -p public
-          
-          cp index.html public/index.html
-          
-          if [ -f store.html ]; then cp store.html public/store.html; fi
-          
-          if [ -f google438f4012950b389c.html ]; then cp google438f4012950b389c.html public/google438f4012950b389c.html; fi
-          
-          if [ -f sitemap.xml ]; then cp sitemap.xml public/sitemap.xml; fi
-          
-      - name: Upload Pages artifact
-      
-        uses: actions/upload-pages-artifact@v3
-        
-        with:
-        
-          path: public
-          
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the Next.js site (static export to out/)
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
 
   deploy:
-  
     environment:
-    
       name: github-pages
-      
       url: ${{ steps.deployment.outputs.page_url }}
-      
     runs-on: ubuntu-latest
-    
     needs: build
-    
     steps:
-    
       - name: Deploy to Pages
-      
         id: deployment
-        
         uses: actions/deploy-pages@v4
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
