@@ -19,9 +19,10 @@ licence server the Revit **Licence** button talks to, and the owner's admin page
 - **Prices and products:** `lib/server/catalog.js` only (INR in paise, USD in cents). Prices written on the store page are
   display text, so change both together.
 - **Tool list on the store page:** `lib/store/tools.js`.
-- **Licence storage:** Upstash Redis (keys `iilicence:lic/...`, `iilicence:trial/...`, `iilicence:pay/...`), connected to the
-  Vercel project from *Storage*. Any Upstash Redis database works; the code reads `UPSTASH_REDIS_REST_URL` and
-  `UPSTASH_REDIS_REST_TOKEN` (or Vercel's `KV_REST_API_URL` and `KV_REST_API_TOKEN`).
+- **Licence storage:** Supabase (Postgres), one table `iilicence_records` (`key` → JSON `value`) made by
+  `supabase/schema.sql`. The server reaches it through Supabase's REST API with the secret key, read from
+  `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (or the older `SUPABASE_SERVICE_ROLE_KEY`). The table is locked with row
+  level security, so the public (anon) key cannot read it.
 - **Contact form:** `components/store/ContactForm.jsx` posts to `/api/contact`, which emails you through Resend.
 
 ## Work on it
@@ -37,7 +38,7 @@ npm run build
 ```
 
 To use the API routes locally, put the same environment variables in `store/.env.local` (git-ignored), including the
-Upstash ones. `npx vercel env pull .env.local` copies them from the Vercel project.
+Supabase ones. `npx vercel env pull .env.local` copies them from the Vercel project.
 
 ## Go live (once)
 
@@ -46,8 +47,10 @@ Upstash ones. `npx vercel env pull .env.local` copies them from the Vercel proje
 2. **Create the Vercel project:** [vercel.com](https://vercel.com) → *Add New* → *Project* → import
    `wilsonlouis1987-oss/IandI.extension` from GitHub. Set **Root Directory** to `store` (Vercel detects Next.js).
    Vercel's free Hobby plan is for non-commercial use: it is fine for testing, but selling needs the **Pro** plan.
-3. **Database:** in the project → *Storage* → *Create Database* → **Upstash** (Redis) → connect it to the project. Vercel
-   adds its environment variables for you.
+3. **Database:** in the project → *Storage* → *Create Database* → **Supabase** → create it and connect it to the
+   project; Vercel adds `SUPABASE_URL` and the keys for you. (A Supabase project made on supabase.com works too: add
+   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` yourself.) Then open it in Supabase → *SQL Editor* → *New query*, paste
+   `supabase/schema.sql` and click **Run**: it makes the licence table.
 4. **Environment variables** (project → *Settings* → *Environment Variables*):
 
    | Name | Value |

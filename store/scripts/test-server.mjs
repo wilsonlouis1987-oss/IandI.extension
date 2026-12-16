@@ -1,7 +1,7 @@
 // Offline test of the whole flow with fake Razorpay / Resend / storage:  npm test
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-import { setStore, signedOwner, redisStore } from '../lib/server/core.js';
+import { setStore, signedOwner, supabaseStore } from '../lib/server/core.js';
 import createOrder from '../lib/server/handlers/create-order.js';
 import webhook from '../lib/server/handlers/razorpay-webhook.js';
 import licence from '../lib/server/handlers/licence.js';
@@ -289,38 +289,66 @@ delete process.env.CONTACT_TO;
 r = await J(await post(contact, { name: 'Anu', email: 'a@b.in', message: 'hi' }));
 assert.equal(r.status, 503, 'not set up yet');
 
-// 9 Redis store adapter: namespaced keys, JSON values, prefix listing across scan pages
-const redisData = new Map();
-const rs = redisStore({
-  async get(k) {
-    return redisData.has(k) ? JSON.parse(redisData.get(k)) : null;
-  },
-  async set(k, v) {
-    redisData.set(k, JSON.stringify(v));
-  },
-  async scan(cursor, { match, count }) {
-    const re = new RegExp('^' + match.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
-    const all = [...redisData.keys()].filter((k) => re.test(k)).sort();
-    const start = Number(cursor);
-    const page = all.slice(start, start + 2);
-    return [start + 2 >= all.length ? '0' : String(start + 2), page];
-  },
-});
-await rs.setJSON('lic/A', { key: 'A' });
-await rs.setJSON('lic/B', { key: 'B' });
-await rs.setJSON('lic/C', { key: 'C' });
-await rs.setJSON('trial/x', { t: 1 });
-assert.ok(redisData.has('iilicence:lic/A'), 'keys are namespaced');
-assert.deepEqual(await rs.get('lic/B'), { key: 'B' });
-assert.equal(await rs.get('lic/none'), null);
-assert.deepEqual(
-  (await rs.list({ prefix: 'lic/' })).blobs.map((b) => b.key).sort(),
-  ['lic/A', 'lic/B', 'lic/C'],
-  'all pages listed',
+// 9 Supabase store: REST calls against a stand-in for Supabase's API (PostgREST)
+function fakeSupabase() {
+  const rows = new Map();
+  const seen = [];
+  const fetchFn = async (url, init = {}) => {
+    const u = new URL(url);
+    const h = init.headers || {};
+    seen.push({ method: init.method || 'GET', path: u.pathname, h });
+    assert.equal(u.pathname, '/rest/v1/iilicence_records');
+    if ((init.method || 'GET') === 'POST') {
+      assert.ok(String(h.Prefer).includes('resolution=merge-duplicates'), 'upsert');
+      assert.equal(u.searchParams.get('on_conflict'), 'key');
+      const b = JSON.parse(init.body);
+      rows.set(b.key, b.value);
+      return new Response(null, { status: 201 });
+    }
+    const k = u.searchParams.get('key');
+    if (k.startsWith('eq.')) {
+      const key = k.slice(3);
+      return Response.json(rows.has(key) ? [{ value: rows.get(key) }] : []);
+    }
+    assert.ok(k.startsWith('like.') && k.endsWith('*'));
+    const prefix = k.slice(5, -1);
+    const limit = Number(u.searchParams.get('limit'));
+    const offset = Number(u.searchParams.get('offset'));
+    const keys = [...rows.keys()].filter((x) => x.startsWith(prefix)).sort();
+    return Response.json(keys.slice(offset, offset + limit).map((key) => ({ key })));
+  };
+  return { rows, seen, fetchFn };
+}
+let fsb = fakeSupabase();
+let sb = supabaseStore({ url: 'https://abc.supabase.co/', key: 'sb_secret_test', fetch: fsb.fetchFn });
+await sb.setJSON('lic/A', { key: 'A' });
+await sb.setJSON('lic/A', { key: 'A', status: 'revoked' }); // same key again = update
+assert.deepEqual(await sb.get('lic/A'), { key: 'A', status: 'revoked' });
+assert.equal(await sb.get('lic/none'), null);
+assert.equal(fsb.seen[0].h.apikey, 'sb_secret_test');
+assert.equal(fsb.seen[0].h.Authorization, undefined, 'new secret keys go in apikey only');
+for (let i = 0; i < 2005; i++) await sb.setJSON('trial/' + String(i).padStart(4, '0'), { i });
+await sb.setJSON('pay/x', { key: 'A' });
+assert.equal((await sb.list({ prefix: 'trial/' })).blobs.length, 2005, 'listing reads every page');
+assert.deepEqual((await sb.list({ prefix: 'lic/' })).blobs, [{ key: 'lic/A' }]);
+fsb = fakeSupabase();
+sb = supabaseStore({ url: 'https://abc.supabase.co', key: 'eyJhbGciOi.legacy', fetch: fsb.fetchFn });
+await sb.get('lic/A');
+assert.equal(
+  fsb.seen[0].h.Authorization,
+  'Bearer eyJhbGciOi.legacy',
+  'legacy service_role JWT also in Authorization',
 );
-assert.deepEqual(
-  (await rs.list({ prefix: 'trial/' })).blobs.map((b) => b.key),
-  ['trial/x'],
-);
+// the whole licence flow on the Supabase store: buy -> webhook -> activate
+fsb = fakeSupabase();
+setStore(supabaseStore({ url: 'https://abc.supabase.co', key: 'sb_secret_test', fetch: fsb.fetchFn }));
+r = await J(await post(admin, { action: 'create', sku: 'PRO', revit: '2026', email: 's@b.in' }, A));
+const sbKey = r.body.licence.key;
+assert.ok(fsb.rows.has('lic/' + sbKey), 'licence stored as a row');
+r = await J(await post(licence, { action: 'activate', key: sbKey, machine: m1, revit: '2026' }));
+assert.equal(r.status, 200);
+assert.equal(fsb.rows.get('lic/' + sbKey).machines.length, 1);
+r = await J(await post(admin, { action: 'list' }, A));
+assert.equal(r.body.licences.length, 1);
 
 console.log('ALL SERVER TESTS PASSED');

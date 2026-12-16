@@ -14,38 +14,62 @@ export function env(name, fallback) {
 }
 
 // ------------------------------------------------------------------ storage
-// Upstash Redis in production (Vercel: Storage > Upstash Redis, which sets UPSTASH_REDIS_REST_URL/_TOKEN or
-// KV_REST_API_URL/_TOKEN). Every record is one JSON value under "iilicence:<key>", e.g. iilicence:lic/IIBT-....
+// Supabase (Postgres) in production: table iilicence_records (key text primary key, value jsonb), made by
+// supabase/schema.sql. Reached through Supabase's REST API with the server-only secret key, so no database
+// library is needed. Keys look like "lic/IIBT-...", "trial/<computer>", "pay/<payment id>", "problem/...".
 // Tests pass their own store through setStore().
-const NS = 'iilicence:';
+const TABLE = 'iilicence_records';
 let _store = null;
 export function setStore(s) {
   _store = s;
 }
-export function redisStore(redis) {
+export function supabaseStore({ url, key, fetch: fetchFn = (...a) => fetch(...a) }) {
+  const base = String(url).replace(/\/+$/, '') + '/rest/v1/' + TABLE;
+  const headers = { apikey: key, 'Content-Type': 'application/json' };
+  // Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys go in apikey only.
+  if (String(key).startsWith('eyJ')) headers.Authorization = 'Bearer ' + key;
+  async function call(query, init = {}) {
+    const res = await fetchFn(base + query, { ...init, headers: { ...headers, ...(init.headers || {}) } });
+    if (!res.ok) throw new Error('Supabase ' + res.status + ': ' + (await res.text()).slice(0, 200));
+    return res.status === 204 || init.method === 'POST' ? null : res.json();
+  }
   return {
-    async get(key) {
-      return (await redis.get(NS + key)) ?? null; // the client turns stored JSON back into objects
+    async get(k) {
+      const rows = await call('?select=value&key=eq.' + encodeURIComponent(k));
+      return rows.length ? rows[0].value : null;
     },
-    async setJSON(key, value) {
-      await redis.set(NS + key, value);
+    async setJSON(k, value) {
+      await call('?on_conflict=key', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ key: k, value, updated_at: new Date().toISOString() }),
+      });
     },
     async list({ prefix }) {
       const blobs = [];
-      let cursor = '0';
-      do {
-        const [next, keys] = await redis.scan(cursor, { match: NS + prefix + '*', count: 1000 });
-        for (const k of keys) blobs.push({ key: k.slice(NS.length) });
-        cursor = String(next);
-      } while (cursor !== '0');
+      const pageSize = 1000;
+      for (let offset = 0; ; offset += pageSize) {
+        const rows = await call(
+          '?select=key&key=like.' +
+            encodeURIComponent(prefix + '*') +
+            '&order=key&limit=' +
+            pageSize +
+            '&offset=' +
+            offset,
+        );
+        for (const r of rows) blobs.push({ key: r.key });
+        if (rows.length < pageSize) break;
+      }
       return { blobs };
     },
   };
 }
 async function store() {
   if (_store) return _store;
-  const { Redis } = await import('@upstash/redis');
-  _store = redisStore(Redis.fromEnv());
+  _store = supabaseStore({
+    url: env('SUPABASE_URL', process.env.NEXT_PUBLIC_SUPABASE_URL),
+    key: process.env.SUPABASE_SECRET_KEY || env('SUPABASE_SERVICE_ROLE_KEY'),
+  });
   return _store;
 }
 export async function getJSON(key) {
