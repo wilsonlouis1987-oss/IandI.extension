@@ -169,6 +169,12 @@ assert.equal(r.status, 404);
 r = await J(await post(admin, { action: 'list' }, { 'x-admin-token': 'wrong' }));
 assert.equal(r.status, 401);
 const A = { 'x-admin-token': 'a-very-long-admin-password' };
+r = await J(await post(admin, { action: 'list' }, { 'x-admin-token': '  a-very-long-admin-password ' }));
+assert.equal(r.status, 200, 'spaces around the typed password are ignored');
+process.env.ADMIN_TOKEN = 'a-very-long-admin-password\n';
+r = await J(await post(admin, { action: 'list' }, A));
+assert.equal(r.status, 200, 'a line break saved after the password in the setting is ignored');
+process.env.ADMIN_TOKEN = 'a-very-long-admin-password';
 r = await J(
   await post(
     admin,

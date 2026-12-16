@@ -54,7 +54,7 @@ export default function Admin() {
     saveToken(token);
     const r = await fetch('/api/admin', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': token.trim() },
       body: JSON.stringify(body),
     });
     const d = await r.json();

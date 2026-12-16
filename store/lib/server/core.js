@@ -303,8 +303,9 @@ export function webhookSignatureOk(rawBody, signature) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 export function adminOk(req) {
-  const given = req.headers.get('x-admin-token') || '';
-  const want = env('ADMIN_TOKEN');
+  // Spaces or line breaks copied around the password (in the form or in the Vercel setting) are ignored.
+  const given = (req.headers.get('x-admin-token') || '').trim();
+  const want = env('ADMIN_TOKEN').trim();
   const a = crypto.createHash('sha256').update(given).digest();
   const b = crypto.createHash('sha256').update(want).digest();
   return want.length >= 16 && crypto.timingSafeEqual(a, b);
