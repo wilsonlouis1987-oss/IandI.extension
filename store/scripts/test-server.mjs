@@ -1,7 +1,7 @@
 // Offline test of the whole flow with fake Razorpay / Resend / storage:  npm test
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-import { setStore } from '../lib/server/core.js';
+import { setStore, signedOwner } from '../lib/server/core.js';
 import createOrder from '../lib/server/handlers/create-order.js';
 import webhook from '../lib/server/handlers/razorpay-webhook.js';
 import licence from '../lib/server/handlers/licence.js';
@@ -229,5 +229,32 @@ assert.ok(
 );
 r = await J(await post(licence, { action: 'trial', machine: 'short' }));
 assert.equal(r.status, 400);
+
+// 7 owner file: signed for one computer, cannot be edited, never handed out by the API
+const om = 'e'.repeat(64);
+const owner = signedOwner(om.toUpperCase(), 'Office PC 1');
+const op = JSON.parse(Buffer.from(owner.payload, 'base64'));
+assert.equal(op.type, 'owner');
+assert.equal(op.machine, om, 'computer id stored in lower case');
+assert.equal(op.label, 'Office PC 1');
+assert.ok(
+  crypto.verify('sha256', Buffer.from(owner.payload, 'base64'), publicKey, Buffer.from(owner.sig, 'base64')),
+);
+const moved = Object.assign({}, op, { machine: 'f'.repeat(64) });
+assert.ok(
+  !crypto.verify('sha256', Buffer.from(JSON.stringify(moved)), publicKey, Buffer.from(owner.sig, 'base64')),
+  'owner file for another computer rejected',
+);
+assert.throws(() => signedOwner('short'), /64 characters/);
+assert.throws(() => signedOwner(''), /64 characters/);
+for (const action of ['owner', 'activate', 'trial']) {
+  r = await J(await post(licence, { action, machine: om, key }));
+  if (r.body.file)
+    assert.notEqual(
+      JSON.parse(Buffer.from(r.body.file.payload, 'base64')).type,
+      'owner',
+      'API never issues owner files',
+    );
+}
 
 console.log('ALL SERVER TESTS PASSED');

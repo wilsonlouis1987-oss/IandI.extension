@@ -14,7 +14,7 @@ In `lib\iilic_core.py`, `SERVER` is already set to `https://store.i-and-i-bim.co
 
 Until it is set, the licence check cannot reach the server. **Every tool will stay locked or in preview.**
 
-**Your own PCs:** set the Windows environment variable `IANDI_OWNER=1` to skip all licence checks.
+**Your own PCs:** each one gets an owner file, so every tool runs without a licence key. In Revit click *Licence → Licence status* and copy *This computer's ID*; in `store/` run `npm run make-owner-file -- <ID> "Office PC 1"`; copy the file it makes to that PC as `%APPDATA%\IandI\owner.json` and restart Revit. The file is signed with your private key and works only on that one computer, so never give it to customers.
 
 ## Test on one PC first (important)
 These graphs were assembled from `ALL_SCRIPTS` and have **not been run in Revit yet**.

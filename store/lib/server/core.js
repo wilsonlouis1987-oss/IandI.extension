@@ -162,6 +162,26 @@ export function signedTrial(t) {
   return { payload: body.toString('base64'), sig: sig.toString('base64') };
 }
 
+// Owner file: lets every tool run on one of the owner's own computers (checked by owner() in iilic_core.py).
+// Made only on the owner's PC with scripts/make-owner-file.mjs; no API route ever issues one.
+export const MACHINE_RE = /^[a-f0-9]{64}$/;
+export function signedOwner(machine, label) {
+  machine = String(machine || '')
+    .trim()
+    .toLowerCase();
+  if (!MACHINE_RE.test(machine)) throw new Error('A computer ID is 64 characters, 0-9 and a-f.');
+  const payload = {
+    v: 1,
+    type: 'owner',
+    machine,
+    label: cleanText(label, 60),
+    issued: new Date().toISOString(),
+  };
+  const body = Buffer.from(JSON.stringify(payload), 'utf8');
+  const sig = crypto.sign('sha256', body, env('LICENCE_PRIVATE_KEY').replace(/\\n/g, '\n'));
+  return { payload: body.toString('base64'), sig: sig.toString('base64') };
+}
+
 // ------------------------------------------------------------------ email (Resend)
 export async function sendKeyEmail(lic) {
   const apiKey = process.env.RESEND_API_KEY;

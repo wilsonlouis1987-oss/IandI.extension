@@ -9,6 +9,9 @@ How it works
   * Every 7 days the file is refreshed in the background.  Without internet the tools keep working for
     GRACE_DAYS more, then ask for a connection.
   * Trial: the ten TRIAL_TOOLS run fully for 30 days from the first run; every other tool runs as preview.
+  * Owner computers: an owner file signed with the I&I private key, made for one computer
+    (store/: npm run make-owner-file -- <computer id>) and saved as %APPDATA%\\IandI\\owner.json, lets every
+    tool run on that computer.  It cannot be made without the private key or copied to another computer.
 
 Works in pyRevit IronPython 2.7 and CPython 3 (uses .NET for web and crypto, nothing to install).
 """
@@ -32,15 +35,15 @@ from System.Security.Cryptography import RSACryptoServiceProvider, SHA256Managed
 # ------------------------------------------------------------------ settings
 SERVER = u'https://store.i-and-i-bim.com'           # the store's licence server (store/ in this repository)
 SHOP = SERVER + u'/buy.html'
-PUBLIC_KEY_XML = u'PASTE_PUBLIC_KEY_XML_HERE'       # from make_keys.mjs (public_key.xml)
+PUBLIC_KEY_XML = u'PASTE_PUBLIC_KEY_XML_HERE'       # from store/: npm run make-keys (public_key.xml)
 TRIAL_DAYS = 30
 GRACE_DAYS = 23                                     # offline days allowed after the 7-day re-check is due
 TRIAL_TOOLS = (u'A02', u'A07', u'B01', u'B12', u'B15', u'B16', u'B22', u'C03', u'D09', u'D13')
-OWNER_KEY_ENV = u'IANDI_OWNER'                      # your own PCs: set this environment variable to 1 for no checks
 
 FOLDER = os.path.join(os.environ.get('APPDATA', os.path.expanduser('~')), 'IandI')
 LIC_FILE = os.path.join(FOLDER, 'licence.json')
 TRIAL_FILE = os.path.join(FOLDER, 'trial.json')
+OWNER_FILE = os.path.join(FOLDER, 'owner.json')     # owner computers only, see owner()
 LOG_FILE = os.path.join(FOLDER, 'licence_log.txt')
 
 
@@ -308,10 +311,24 @@ def trial_days_left():
     return max(1, (ends - now).days + (1 if (ends - now).seconds else 0))
 
 
+def owner():
+    """The owner payload when this computer has a valid owner file, else None.
+    The file must be signed with the I&I private key and name this computer's id, so it cannot be
+    written by hand or copied to another computer.  Licence and trial files are not accepted here."""
+    if u'owner' in _MEM:
+        return _MEM[u'owner']
+    data = _read(OWNER_FILE)
+    payload = _verify(data) if data else None
+    if payload is None or payload.get(u'type') != u'owner' or payload.get(u'machine') != machine_id():
+        payload = None
+    _MEM[u'owner'] = payload
+    return payload
+
+
 def allowed(code, group=None, uiapp=None):
     """code: the tool code ('B14') or button name ('Column Control'); group: 'A'..'F'.
     -> 'full' (run normally), 'preview' (show the result, do not change the model) or 'locked'."""
-    if os.environ.get(OWNER_KEY_ENV) == u'1':
+    if owner() is not None:
         return u'full'
     code = unicode(code)
     group = unicode(group or code[:1]).upper()
@@ -330,6 +347,11 @@ def allowed(code, group=None, uiapp=None):
 
 
 def status_text(uiapp=None):
+    computer = u'\n\nThis computer\'s ID: %s' % machine_id()
+    own = owner()
+    if own is not None:
+        return u'Owner computer%s: every tool runs fully.%s' % (
+            (u' (%s)' % own[u'label']) if own.get(u'label') else u'', computer)
     lic = licence(uiapp)
     if lic is not None:
         lines = [u'Licensed: %s' % lic.get(u'product'),
@@ -338,7 +360,7 @@ def status_text(uiapp=None):
                  u'Revit: %s' % (u'all versions' if lic.get(u'revit') == u'*' else lic.get(u'revit'))]
         lines.append(u'Valid until: %s' % lic[u'expires'][:10] if lic.get(u'expires') else u'Valid: no end date')
         lines.append(u'Next online check: %s' % (lic.get(u'check_after') or u'')[:10])
-        return u'\n'.join(lines)
+        return u'\n'.join(lines) + computer
     refusal = _read(os.path.join(FOLDER, 'last_refusal.json'))
     extra = (u'\n\nLast message from the licence server:\n' + refusal[u'error']) if refusal and refusal.get(u'error') else u''
     left = trial_days_left()
@@ -348,7 +370,7 @@ def status_text(uiapp=None):
         trial = u'Trial: %s days left for the 10 free tools.' % left
     else:
         trial = u'Trial: ended. The 10 free tools are locked until you activate a licence.'
-    return u'%s\nAll other tools run in preview.\n\nBuy a licence: %s%s' % (trial, SHOP, extra)
+    return u'%s\nAll other tools run in preview.\n\nBuy a licence: %s%s%s' % (trial, SHOP, extra, computer)
 
 
 # ------------------------------------------------------------------ the guard used at the top of every tool

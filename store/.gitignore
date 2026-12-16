@@ -4,3 +4,4 @@ LICENCE_PRIVATE_KEY.txt
 public_key.xml
 .env*
 .netlify/
+owner-*.json

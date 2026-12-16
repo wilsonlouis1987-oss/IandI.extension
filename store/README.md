@@ -72,5 +72,9 @@ The API routes use Netlify Blobs, which only exists on Netlify. To run them loca
    the contents of `public_key.xml`, then build the installer (GitHub *Actions → Build Revit installer*).
 8. **Installer download:** put it at `public/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe` (the Download buttons link
    there) and push.
-9. **Test purchase** in Razorpay Test mode on `/buy`: the key email should arrive within a minute; activate it in Revit,
+9. **Your own computers:** give each one an owner file so every tool runs there without a key. In Revit:
+   *Licence → Licence status*, copy *This computer's ID*. Then here: `npm run make-owner-file -- <ID> "Office PC 1"`, and
+   copy the `owner-....json` it writes to that computer as `%APPDATA%\IandI\owner.json`. Restart Revit. Owner files are
+   git-ignored; never give one to a customer.
+10. **Test purchase** in Razorpay Test mode on `/buy`: the key email should arrive within a minute; activate it in Revit,
    deactivate, activate again. Then switch to Live keys and turn on International Payments for USD.

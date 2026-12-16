@@ -10,7 +10,8 @@
     "start": "next start",
     "test": "node scripts/test-server.mjs",
     "make-keys": "node scripts/make-keys.mjs",
-    "format": "prettier --write app components lib scripts"
+    "format": "prettier --write app components lib scripts",
+    "make-owner-file": "node scripts/make-owner-file.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.13",
