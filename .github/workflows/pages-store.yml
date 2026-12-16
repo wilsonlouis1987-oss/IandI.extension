@@ -1,9 +1,19 @@
 name: Publish I&I website to GitHub Pages
 
-# The live site (i-and-i-bim.com) is hosted on GoDaddy: upload the contents of out/ there.
-# This workflow only publishes a copy to GitHub Pages when started by hand (Actions > Run workflow).
-# Note: a github.io project page lives under /IandI.extension/, so it needs a basePath before it renders correctly.
+# Builds the company website (Next.js static export in out/) and publishes it to GitHub Pages,
+# which serves it at the custom domain i-and-i-bim.com (set in Settings > Pages).
 on:
+  push:
+    branches: [main]
+    paths:
+      - app/**
+      - components/**
+      - lib/**
+      - public/**
+      - package.json
+      - package-lock.json
+      - next.config.mjs
+      - .github/workflows/pages-store.yml
   workflow_dispatch:
 
 permissions:

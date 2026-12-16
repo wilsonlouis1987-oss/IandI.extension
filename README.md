@@ -2,14 +2,14 @@
 
 I&I BIM Tools is a pyRevit extension that runs Dynamo automation graphs for Revit workflows.
 
-- **Website:** https://i-and-i-bim.com/ (static Next.js site in this folder, hosted on GoDaddy)
+- **Website:** https://i-and-i-bim.com/ (static Next.js site in this folder, published by GitHub Pages)
 - **Store, checkout and licence server:** https://store.i-and-i-bim.com/ (Next.js app in [`store/`](store/), hosted on Vercel; setup in [store/README.md](store/README.md))
 - **Revit extension v2.0 source (167 tools + Licence button):** [revit/IandI.extension](revit/IandI.extension/) — installer built by `.github/workflows/build-installer.yml`
 - **Latest installer release:** https://github.com/wilsonlouis1987-oss/IandI.extension/releases/latest
 
 ## Website (Next.js)
 
-The company website is a [Next.js](https://nextjs.org/) App Router project exported as a static site: `npm run build` writes it to `out/`, and the contents of `out/` are uploaded to the GoDaddy hosting (`public_html`).
+The company website is a [Next.js](https://nextjs.org/) App Router project exported as a static site: `npm run build` writes it to `out/`, and `.github/workflows/pages-store.yml` publishes it to GitHub Pages on every push to `main` that changes the website. The domain is registered at GoDaddy and its DNS points to GitHub Pages.
 
 | Path | Contents |
 | --- | --- |

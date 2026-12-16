@@ -71,7 +71,7 @@ Supabase ones. `npx vercel env pull .env.local` copies them from the Vercel proj
    | --- | --- | --- | --- |
    | CNAME | `store` | the value Vercel shows, usually `cname.vercel-dns.com` | 1 hour |
 
-   Leave the existing records for `@` and `www` alone: they keep i-and-i-bim.com on GoDaddy. Vercel adds HTTPS by itself
+   Leave the existing records for `@` and `www` alone: they point i-and-i-bim.com to GitHub Pages. Vercel adds HTTPS by itself
    once the record works.
 6. **Razorpay webhook:** Razorpay → *Settings* → *Webhooks* → `https://store.i-and-i-bim.com/api/razorpay-webhook` (or
    the project's `….vercel.app` address while testing), event `payment.captured`, secret = `RAZORPAY_WEBHOOK_SECRET`.
