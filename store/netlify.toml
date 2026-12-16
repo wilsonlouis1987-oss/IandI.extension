@@ -1,0 +1,9 @@
+# Netlify site for store.i-and-i-bim.com.
+# In Netlify set "Base directory" to `store`; Netlify then reads this file.
+# Next.js pages and the /api/... routes are deployed by Netlify's Next.js runtime automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

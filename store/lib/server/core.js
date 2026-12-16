@@ -1,0 +1,244 @@
+// Moved from netlify/functions/lib/core.mjs of the handover. Used by the API routes in app/api/.
+// I&I BIM Tools licence server - shared code for every function.
+import crypto from 'node:crypto';
+import { product } from './catalog.js';
+
+// ------------------------------------------------------------------ settings (Netlify environment variables)
+export function env(name, fallback) {
+  const v = process.env[name];
+  if (v === undefined || v === '') {
+    if (fallback !== undefined) return fallback;
+    throw new Error('Missing environment variable ' + name);
+  }
+  return v;
+}
+
+// ------------------------------------------------------------------ storage
+// Netlify Blobs in production; tests pass their own store through setStore().
+let _store = null;
+export function setStore(s) {
+  _store = s;
+}
+async function store() {
+  if (_store) return _store;
+  const { getStore } = await import('@netlify/blobs');
+  _store = getStore({ name: 'iilicence', consistency: 'strong' });
+  return _store;
+}
+export async function getJSON(key) {
+  const s = await store();
+  const v = await s.get(key, { type: 'json' });
+  return v || null;
+}
+export async function putJSON(key, value) {
+  const s = await store();
+  await s.setJSON(key, value);
+}
+export async function listKeys(prefix) {
+  const s = await store();
+  const out = [];
+  const res = await s.list({ prefix });
+  for (const b of res.blobs) out.push(b.key);
+  return out;
+}
+
+// ------------------------------------------------------------------ HTTP helpers
+export function json(status, body, extraHeaders) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: Object.assign(
+      { 'content-type': 'application/json', 'cache-control': 'no-store' },
+      extraHeaders || {},
+    ),
+  });
+}
+export async function readJSON(req) {
+  try {
+    return await req.json();
+  } catch (e) {
+    return null;
+  }
+}
+export function cleanEmail(e) {
+  e = String(e || '')
+    .trim()
+    .toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 200 ? e : '';
+}
+export function cleanText(t, max) {
+  return String(t || '')
+    .replace(/[\u0000-\u001f<>]/g, ' ')
+    .trim()
+    .slice(0, max || 120);
+}
+
+// ------------------------------------------------------------------ licence keys
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I
+export function newKey() {
+  const bytes = crypto.randomBytes(20);
+  let s = '';
+  for (let i = 0; i < 20; i++) s += ALPHABET[bytes[i] % ALPHABET.length];
+  return 'IIBT-' + s.match(/.{5}/g).join('-');
+}
+export function normKey(k) {
+  return String(k || '')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, '');
+}
+
+// One licence record, stored at "lic/<KEY>".
+export function newLicence({ sku, revit, tool, email, name, company, source, paymentId, orderId }) {
+  const p = product(sku);
+  if (!p) throw new Error('Unknown product ' + sku);
+  const now = new Date();
+  let expires = null;
+  if (p.years) {
+    const d = new Date(now);
+    d.setUTCFullYear(d.getUTCFullYear() + p.years);
+    expires = d.toISOString();
+  }
+  return {
+    key: newKey(),
+    sku,
+    product: p.name,
+    groups: p.groups,
+    tools: tool ? [tool] : p.tools.slice(),
+    revit: p.perVersion ? String(revit || '') : '*',
+    seats: p.seats,
+    machines: [],
+    email,
+    name: name || '',
+    company: company || '',
+    status: 'active',
+    issued: now.toISOString(),
+    expires,
+    source: source || 'shop',
+    paymentId: paymentId || '',
+    orderId: orderId || '',
+  };
+}
+
+// ------------------------------------------------------------------ signed licence file (checked offline by Revit)
+// RSA-SHA256 (PKCS#1 v1.5), so .NET RSACryptoServiceProvider.VerifyData can check it inside Revit.
+export const RECHECK_DAYS = 7;
+export function signedFile(lic, machine) {
+  const now = new Date();
+  const checkAfter = new Date(now.getTime() + RECHECK_DAYS * 86400000).toISOString();
+  const payload = {
+    v: 1,
+    type: 'licence',
+    key: lic.key,
+    sku: lic.sku,
+    product: lic.product,
+    groups: lic.groups,
+    tools: lic.tools,
+    revit: lic.revit,
+    machine,
+    email: lic.email,
+    company: lic.company,
+    expires: lic.expires,
+    issued: now.toISOString(),
+    check_after: checkAfter,
+  };
+  const body = Buffer.from(JSON.stringify(payload), 'utf8');
+  const sig = crypto.sign('sha256', body, env('LICENCE_PRIVATE_KEY').replace(/\\n/g, '\n'));
+  return { payload: body.toString('base64'), sig: sig.toString('base64') };
+}
+
+// Trial file: signed like a licence, so the PC cannot change its dates.
+export const TRIAL_DAYS = 30;
+export function signedTrial(t) {
+  const payload = {
+    v: 1,
+    type: 'trial',
+    machine: t.machine,
+    start: t.start,
+    ends: t.ends,
+    server_time: new Date().toISOString(),
+  };
+  const body = Buffer.from(JSON.stringify(payload), 'utf8');
+  const sig = crypto.sign('sha256', body, env('LICENCE_PRIVATE_KEY').replace(/\\n/g, '\n'));
+  return { payload: body.toString('base64'), sig: sig.toString('base64') };
+}
+
+// ------------------------------------------------------------------ email (Resend)
+export async function sendKeyEmail(lic) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return { skipped: true };
+  const from = env('MAIL_FROM', 'I&I BIM Tools <licence@i-and-i-bim.com>');
+  const store = env('SHOP_URL', '');
+  const ver = lic.revit === '*' ? 'every supported Revit version' : 'Revit ' + lic.revit;
+  const until = lic.expires
+    ? 'Valid until ' + lic.expires.slice(0, 10) + '.'
+    : 'This licence does not expire.';
+  const text = [
+    'Thank you for buying ' + lic.product + '.',
+    '',
+    'Your licence key:',
+    '    ' + lic.key,
+    '',
+    'For: ' + ver + '. Computers: up to ' + lic.seats + '. ' + until,
+    '',
+    'To activate: in Revit open the I&I BIM Tools tab, click Licence, paste the key and click Activate.',
+    'Moving to a new computer? Click Licence > Deactivate on the old one first.',
+    '',
+    'Keep this email: it is your proof of purchase.',
+    store ? 'Downloads and help: ' + store : '',
+    '',
+    'I&I BIM Engineering Consultant, Kochi',
+  ].join('\n');
+  const html =
+    '<div style="font-family:Arial,sans-serif;font-size:15px;color:#0E1A2B;line-height:1.5">' +
+    '<p>Thank you for buying <b>' +
+    esc(lic.product) +
+    '</b>.</p>' +
+    '<p>Your licence key:</p>' +
+    '<p style="font-family:Consolas,monospace;font-size:20px;font-weight:bold;background:#F4F6F9;padding:12px 16px;border-radius:8px;display:inline-block">' +
+    esc(lic.key) +
+    '</p>' +
+    '<p>For: ' +
+    esc(ver) +
+    '. Computers: up to ' +
+    lic.seats +
+    '. ' +
+    esc(until) +
+    '</p>' +
+    '<p><b>To activate:</b> in Revit open the I&amp;I BIM Tools tab, click <b>Licence</b>, paste the key and click <b>Activate</b>.<br>' +
+    'Moving to a new computer? Click Licence &gt; Deactivate on the old one first.</p>' +
+    '<p>Keep this email: it is your proof of purchase.</p>' +
+    (store ? '<p>Downloads and help: <a href="' + esc(store) + '">' + esc(store) + '</a></p>' : '') +
+    '<p style="color:#4A5568">I&amp;I BIM Engineering Consultant, Kochi</p></div>';
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from, to: [lic.email], subject: 'Your I&I BIM Tools licence key', text, html }),
+  });
+  if (!res.ok) throw new Error('Resend ' + res.status + ': ' + (await res.text()).slice(0, 200));
+  return { sent: true };
+}
+function esc(s) {
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+}
+
+// ------------------------------------------------------------------ Razorpay
+export function razorpayAuth() {
+  return 'Basic ' + Buffer.from(env('RAZORPAY_KEY_ID') + ':' + env('RAZORPAY_KEY_SECRET')).toString('base64');
+}
+export function webhookSignatureOk(rawBody, signature) {
+  if (!signature) return false;
+  const expected = crypto.createHmac('sha256', env('RAZORPAY_WEBHOOK_SECRET')).update(rawBody).digest('hex');
+  const a = Buffer.from(expected, 'utf8');
+  const b = Buffer.from(String(signature), 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+export function adminOk(req) {
+  const given = req.headers.get('x-admin-token') || '';
+  const want = env('ADMIN_TOKEN');
+  const a = crypto.createHash('sha256').update(given).digest();
+  const b = crypto.createHash('sha256').update(want).digest();
+  return want.length >= 16 && crypto.timingSafeEqual(a, b);
+}

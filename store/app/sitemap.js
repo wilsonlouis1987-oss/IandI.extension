@@ -1,0 +1,4 @@
+// /sitemap.xml for store.i-and-i-bim.com (the admin page is left out on purpose).
+export default function sitemap() {
+  return [{ url: 'https://store.i-and-i-bim.com/' }, { url: 'https://store.i-and-i-bim.com/buy' }];
+}

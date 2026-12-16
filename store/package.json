@@ -1,0 +1,27 @@
+{
+  "name": "iandi-bim-tools-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "I&I BIM Tools store (store.i-and-i-bim.com): store page, Razorpay checkout, licence server and admin page. Next.js on Netlify.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node scripts/test-server.mjs",
+    "make-keys": "node scripts/make-keys.mjs",
+    "format": "prettier --write app components lib scripts"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

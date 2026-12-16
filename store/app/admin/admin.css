@@ -1,0 +1,118 @@
+/* Licence admin page styles, from the <style> block of the handover admin.html. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: #0e1a2b;
+  background: #f4f6f9;
+  font-size: 14px;
+}
+header {
+  background: #000;
+  color: #e8c877;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 17px;
+}
+main {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 13px;
+}
+input,
+select {
+  font: inherit;
+  font-weight: 400;
+  padding: 9px 10px;
+  border: 1px solid #c9d1db;
+  border-radius: 6px;
+  min-height: 40px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.row > label {
+  flex: 1 1 160px;
+}
+button {
+  font: inherit;
+  font-weight: 700;
+  background: #d8ad58;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+button.sec {
+  background: #fff;
+  border: 1px solid #c9d1db;
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: top;
+}
+th {
+  background: #f8fafc;
+  position: sticky;
+  top: 0;
+}
+.wrap {
+  overflow: auto;
+  max-height: 60vh;
+}
+code {
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+}
+.msg {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #eef2f6;
+  white-space: pre-wrap;
+  display: none;
+}
+.msg.on {
+  display: block;
+}
+.revoked {
+  color: #991b1b;
+  font-weight: 700;
+}

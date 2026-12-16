@@ -1,0 +1,142 @@
+// Moved from netlify/functions/lib/catalog.mjs of the handover.
+// I&I BIM Tools - what is sold and what each licence unlocks.
+// Prices are in the smallest unit: paise for INR, cents for USD.
+// Edit prices here only; the checkout page and the server both read this list.
+
+export const GROUPS = 'ABCDEF';
+
+// seats = computers the key may be activated on (users x 2)
+// groups = tool groups unlocked; tools = single tool codes unlocked
+// years = 0 for a licence that never ends, 1 for the yearly plan
+export const CATALOG = {
+  PRO: {
+    name: 'All Access Pro',
+    groups: 'ABCDEF',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 1499900,
+    usd: 17900,
+  },
+  YEAR: {
+    name: 'All Access Yearly',
+    groups: 'ABCDEF',
+    tools: [],
+    seats: 2,
+    years: 1,
+    perVersion: false,
+    inr: 999900,
+    usd: 11900,
+  },
+  OFFICE: {
+    name: 'Office licence (5 users)',
+    groups: 'ABCDEF',
+    tools: [],
+    seats: 10,
+    years: 0,
+    perVersion: true,
+    inr: 7999900,
+    usd: 99900,
+  },
+  ENT: {
+    name: 'Enterprise licence (25 users)',
+    groups: 'ABCDEF',
+    tools: [],
+    seats: 50,
+    years: 0,
+    perVersion: true,
+    inr: 31999900,
+    usd: 399900,
+  },
+  PACK_A: {
+    name: 'Pack A - Setup & Standards',
+    groups: 'A',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 699900,
+    usd: 8900,
+  },
+  PACK_B: {
+    name: 'Pack B - Model Creation',
+    groups: 'B',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 799900,
+    usd: 9900,
+  },
+  PACK_C: {
+    name: 'Pack C - Interiors & Finishes',
+    groups: 'C',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 399900,
+    usd: 4900,
+  },
+  PACK_D: {
+    name: 'Pack D - Documentation & Sheets',
+    groups: 'D',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 699900,
+    usd: 8900,
+  },
+  PACK_E: {
+    name: 'Pack E - Export & QA',
+    groups: 'E',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 249900,
+    usd: 2900,
+  },
+  PACK_F: {
+    name: 'Pack F - BIM Data & Manager',
+    groups: 'F',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 549900,
+    usd: 6900,
+  },
+  SUITE_BEP: {
+    name: 'BEP + Project & Folder Suite',
+    groups: '',
+    tools: ['A00', 'A01', 'A06', 'Folder Structure'],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 549900,
+    usd: 6900,
+  },
+  // Single tools: SKU "TOOL" plus the tool code chosen at checkout (any code in the tool list).
+  TOOL: {
+    name: 'Single tool',
+    groups: '',
+    tools: [],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 149900,
+    usd: 1900,
+  },
+};
+
+// The ten tools that are fully free during the 30-day trial.
+export const TRIAL_TOOLS = ['A02', 'A07', 'B01', 'B12', 'B15', 'B16', 'B22', 'C03', 'D09', 'D13'];
+
+export const REVIT_VERSIONS = ['2025', '2026', '2027'];
+
+export function product(sku) {
+  return Object.prototype.hasOwnProperty.call(CATALOG, sku) ? CATALOG[sku] : null;
+}

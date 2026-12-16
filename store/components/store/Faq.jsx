@@ -1,0 +1,161 @@
+// <section> section of the store page.
+export default function Faq() {
+  return (
+    <section id="faq" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <h2 style={{ margin: '0', fontSize: '24px' }}>Questions</h2>
+      <div
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '12px' }}
+      >
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>Which Revit versions are supported?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            Revit 2026 is tested. 2025 and 2027 are in beta (trial download available). 2021 to 2024 are
+            coming soon. Each Revit version has its own licence.
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>Is the licence a subscription?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            You choose. All Access Pro is a one-time payment for the Revit version you buy, with free updates
+            for that version. All Access Yearly is $149 a year and covers every supported Revit version and
+            all new tools.
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>Can I use it on my laptop and office PC?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            Yes. A single-user licence covers one person on up to [2] computers.
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>I did not get my key. What now?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            Check your spam folder, or look for the email with your Razorpay payment receipt. Still missing?
+            Send us a message using the contact form below.
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>Can I move my licence to a new computer?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            [Transfer policy to be confirmed.]
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>What happens after the 30 days?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            The 10 free tools lock until you activate a licence key. A licence unlocks all 167 tools. [To be
+            confirmed: whether previews of the other tools keep working.]
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>Do I need Dynamo or pyRevit installed?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            [To be confirmed: what must already be installed on the PC.]
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>Does it need admin rights?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            [To be confirmed.]
+          </p>
+        </div>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #DDE3EA',
+            borderRadius: '10px',
+            padding: '16px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+          }}
+        >
+          <h3 style={{ margin: '0', fontSize: '16px' }}>What is your refund policy?</h3>
+          <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
+            [Refund policy to be confirmed.]
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

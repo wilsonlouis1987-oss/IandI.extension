@@ -1,0 +1,43 @@
+/* Store page styles, from the <style> block of the handover index.html.
+   Most styling is inline on the elements, as in the original design export. */
+body {
+  margin: 0;
+  background: #f4f6f9;
+}
+a {
+  color: #8a6414;
+}
+a:hover {
+  color: #5c430d;
+}
+@media (max-width: 700px) {
+  .hdr-badge {
+    display: none !important;
+  }
+  .hdr-logo {
+    height: 44px !important;
+  }
+  .hdr-title {
+    display: none !important;
+  }
+  h1 {
+    font-size: 30px !important;
+  }
+  .hdr-nav {
+    flex-wrap: nowrap !important;
+    gap: 18px !important;
+    font-size: 14px !important;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .hdr-in {
+    padding: 10px 16px !important;
+    gap: 10px !important;
+  }
+}
+h1,
+h2,
+h3 {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+}

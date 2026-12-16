@@ -2,20 +2,21 @@
 
 I&I BIM Tools is a pyRevit extension that runs Dynamo automation graphs for Revit workflows.
 
-- **Website / Store:** https://wilsonlouis1987-oss.github.io/IandI.extension/store.html
+- **Website:** https://i-and-i-bim.com/ (static Next.js site in this folder, hosted on GoDaddy)
+- **Store, checkout and licence server:** https://store.i-and-i-bim.com/ (Next.js app in [`store/`](store/), hosted on Netlify; setup in [store/README.md](store/README.md))
 - **Latest installer release:** https://github.com/wilsonlouis1987-oss/IandI.extension/releases/latest
-- **License API source:** [license_server](license_server/)
+- **Earlier license API (Python, for the v1 extension):** [license_server](license_server/)
 - **License deployment guide:** [DEPLOY_RENDER.md](license_server/DEPLOY_RENDER.md)
 
 ## Website (Next.js)
 
-The website (home page and `/store.html`) is a [Next.js](https://nextjs.org/) App Router project that is exported as a static site and published to GitHub Pages by `.github/workflows/pages-store.yml`.
+The company website is a [Next.js](https://nextjs.org/) App Router project exported as a static site: `npm run build` writes it to `out/`, and the contents of `out/` are uploaded to the GoDaddy hosting (`public_html`).
 
 | Path | Contents |
 | --- | --- |
 | `app/page.jsx` | Home page: metadata, fonts, structured data and the page sections in order |
 | `app/home.css` | Home page styles |
-| `app/store/` | Store page (`/store.html`) and its styles |
+| `app/store/` | `/store.html`: forwards old links to store.i-and-i-bim.com |
 | `components/home/` | One component per page section (header, hero, services, projects, team, contact, footer, ...) |
 | `components/home/HomeScripts.jsx` | Client component that runs the page's interactive scripts once after load |
 | `lib/home/` | The interactive scripts (project gallery and modal, project ring, store, sliders, enquiry form, team cards) and the project data |
