@@ -1,0 +1,216 @@
+{
+  "Uuid": "a2441ee7-2374-4022-8eb5-6b7d2f779e27",
+  "IsCustomNode": false,
+  "Description": "EXPORT: PDF (full fit paper, separate or combined) + DWG of the current page or a batch of sheets, IFC + NWC of a 3D view, to the folder you choose with file names from a pattern",
+  "Name": "E03_ISSUE_Export_PDF_DWG_IFC_NWC_Settings_In_Script",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "bd62a7fc1589440c8dc27b6ce7e39411",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ad6d415c4a374645ba3003790fcafdfd",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('E04', 'E', 'E04 Export Settings in Script')\n_iandi_licence_check()\n# ---- end of licence check ----\n\ndef _ii_show(box):\n    \"\"\"box.Show() raises 'No method matches' in Dynamo CPython3 (and was swallowed: no window at all)\"\"\"\n    try:\n        from System import Array, Object, Type\n        return box.GetType().GetMethod('Show', Array[Type]([])).Invoke(box, Array[Object]([]))\n    except Exception as ex:\n        _ii_note('window failed: %s' % ex)\n        raise\n\n\ndef _ii_note(text):\n    \"\"\"why a window did not appear: %APPDATA%\\\\pyRevit\\\\ii_windows_log.txt\"\"\"\n    try:\n        import io, os, time\n        path = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'ii_windows_log.txt')\n        with io.open(path, 'a', encoding='utf-8') as f:\n            f.write(u'%s  %s\\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))\n    except Exception:\n        pass\n\n\n# =====================================================================================\n#  E03 EXPORT  -  PDF / DWG / IFC / NWC          (Svarda Design SD Tools, Dynamo version)\n#  ALL SETTINGS ARE HERE.  Change them, close this window, press Run.\n#  Works on any PC with Revit 2022+ and Dynamo (CPython3) - nothing else to install.\n# =====================================================================================\nEXPORT_FORMATS    = 'PDF, DWG'                 # any of: PDF, DWG, IFC, NWC\nPAGES             = 'CURRENT'                  # CURRENT = the open sheet / view\n                                               # ALL     = every sheet\n                                               # 'A101, A201, G100'  = these sheet numbers\n                                               # 'SET: Issue 01'     = a Revit sheet set\nPDF_PAGES         = 'SEPARATE'                 # SEPARATE = one PDF per page,  COMBINED = one PDF file\nPDF_SIZE          = 'FIT'                      # FIT = drawing fills the whole paper (centred, no margin),  100 = true scale\nFOLDER            = r''                        # export folder, e.g. r'D:\\KIMS\\EXPORT'\n                                               # ''  = Documents\\SD_Tools_Export\\<project name>\nDATE_FOLDER       = True                       # True = <folder>\\YYYY-MM-DD\nFORMAT_FOLDERS    = True                       # True = PDF\\  DWG\\  IFC\\  NWC\\ sub-folders\nSHEET_FILE_NAME   = '{number}_{name}'          # tokens: {number} {name} {rev} {project} {projno} {date} {time}\n                                               # or any sheet / project parameter, e.g. {Sheet Issue Date} {Drawn By}\nCOMBINED_PDF_NAME = '{project}_SHEETS_{date}'  # name of the ONE pdf when PDF_PAGES = 'COMBINED'\nPDF_COLOUR        = 'Color'                    # Color / GrayScale / BlackLine\nDWG_SETUP         = ''                         # '' = Revit default, or the name of a DWG export setup\nCOORDINATES       = 'Shared'                   # Shared / Internal   (DWG, IFC, NWC)\nIFC_VERSION       = 'IFC2x3CV2'                # IFC2x3CV2 / IFC4RV / IFC4DTV / IFC4x3\nVIEW_3D           = '{3D}'                     # 3D view for IFC / NWC  ('' = first 3D view)\nMODEL_FILE_NAME   = '{project}_{date}'         # IFC / NWC file name\nEXPORT            = True                       # True = export,  False = only list the file names (preview)\nOPEN_FOLDER       = True                       # open the export folder when done\n# =====================================================================================\n#  (engine below - no need to change anything under this line)\n# =====================================================================================\n\n# -*- coding: utf-8 -*-\n\"\"\"E03 Export - pyRevit button (SD Tools > Issue).\nExports PDF + DWG (sheets) and IFC + NWC (a 3D view) in one go, to a folder YOU choose,\nwith file names from a pattern.  Every setting is remembered per project and can be\nchanged in the button (Change ... options) or as defaults right below (DEFAULTS).\nworks in pyRevit IronPython 2.7, Revit 2022+ (PDF export API).\"\"\"\nimport os\nimport re\nimport json\nimport datetime\n\nimport clr\nclr.AddReference('RevitAPI')\nfrom Autodesk.Revit.DB import (FilteredElementCollector, ViewSheet, View3D, ElementId, Transaction,\n                               BuiltInParameter, PDFExportOptions, DWGExportOptions, BaseExportOptions,\n                               IFCExportOptions, IFCVersion, NavisworksExportOptions, NavisworksExportScope,\n                               NavisworksCoordinates, OptionalFunctionalityUtils, ColorDepthType,\n                               ExportPaperFormat, ZoomType)\nfrom System.Collections.Generic import List\n\n# ======================================================================================\n#  EXPORT LOCATION - control it here in the script.\n#  Put a folder between the quotes and EVERY export goes there (button folder setting ignored),\n#  e.g.  EXPORT_FOLDER = r'D:\\KIMS\\EXPORT'\n#  Leave it empty ('') to choose the folder in the button (4 > Change folder / location).\n# ======================================================================================\nEXPORT_FOLDER = r''\n\n# ======================================================================================\n#  DEFAULTS - edit here to change what a NEW project starts with.  After the first run the\n#  button remembers your choices per project (file: %APPDATA%\\pyRevit\\SD_Tools_E03_export.json).\n# ======================================================================================\nDEFAULTS = {\n    'formats': ['PDF', 'DWG'],              # any of PDF, DWG, IFC, NWC\n    'folder': '',                           # '' = Documents\\SD_Tools_Export\\<project>\n    'date_folder': True,                    # add a YYYY-MM-DD sub-folder per export\n    'format_folders': True,                 # PDF\\ DWG\\ IFC\\ NWC\\ sub-folders\n    'sheet_name': '{number}_{name}',        # PDF / DWG file name per sheet\n    'pdf_combine': False,                   # True = all sheets in ONE pdf (COMBINED), False = SEPARATE pages\n    'last_sheets': [],                      # sheet numbers of the last batch (button remembers)\n    'pdf_combined_name': '{project}_SHEETS_{date}',\n    'pdf_color': 'Color',                   # Color / GrayScale / BlackLine\n    'pdf_fit': 'Fit',                       # Fit = drawing fills the whole paper (centred, no margin) / 100 = true scale\n    'dwg_setup': '',                        # '' = Revit default DWG settings, or a DWG export setup name\n    'coords': 'Shared',                     # Shared / Internal   (DWG, IFC, NWC)\n    'ifc_version': 'IFC2x3CV2',             # IFC2x3CV2 / IFC4RV / IFC4DTV / IFC4x3\n    'model_view': '{3D}',                   # 3D view exported to IFC / NWC\n    'model_name': '{project}_{date}',       # IFC / NWC file name\n}\n# file name tokens: {number} {name} {rev} {project} {projno} {date} {time} and any sheet or\n# Project Information parameter in braces, e.g. {Sheet Issue Date} {Drawn By} {Client Name}\n\nFORMATS = ['PDF', 'DWG', 'IFC', 'NWC']\nSETTINGS_FILE = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'SD_Tools_E03_export.json')\nIFC_VERSIONS = ['IFC2x3CV2', 'IFC4RV', 'IFC4DTV', 'IFC4x3']\nSITE_PLACEMENT = {'Shared': '0', 'Internal': '3'}       # IFC exporter \"SitePlacement\" option\nBAD = re.compile(r'[\\\\/:*?\"<>|\\r\\n\\t]')\n\n\n# ----------------------------------------------------------------- settings\ndef project_key(doc):\n    return doc.PathName or doc.Title\n\n\ndef project_title(doc):\n    t = doc.Title or 'Project'\n    if t.lower().endswith('.rvt'):\n        t = t[:-4]\n    return BAD.sub('_', t)\n\n\ndef load_settings(doc):\n    s = dict(DEFAULTS)\n    try:\n        with open(SETTINGS_FILE) as fh:\n            data = json.load(fh)\n        s.update(data.get(project_key(doc), {}))\n    except Exception:\n        pass\n    return s\n\n\ndef save_settings(doc, s):\n    try:\n        with open(SETTINGS_FILE) as fh:\n            data = json.load(fh)\n    except Exception:\n        data = {}\n    data[project_key(doc)] = s\n    try:\n        d = os.path.dirname(SETTINGS_FILE)\n        if not os.path.isdir(d):\n            os.makedirs(d)\n        with open(SETTINGS_FILE, 'w') as fh:\n            json.dump(data, fh, indent=1)\n    except Exception:\n        pass\n\n\ndef base_folder(doc, s):\n    if EXPORT_FOLDER.strip():\n        return EXPORT_FOLDER.strip()                         # fixed in the script - always wins\n    return s['folder'] or os.path.join(os.environ.get('USERPROFILE', ''), 'Documents', 'SD_Tools_Export',\n                                       project_title(doc))\n\n\ndef out_folder(doc, s, fmt, stamp):\n    f = base_folder(doc, s)\n    if s.get('date_folder'):\n        f = os.path.join(f, stamp)\n    if s.get('format_folders'):\n        f = os.path.join(f, fmt)\n    if not os.path.isdir(f):\n        os.makedirs(f)\n    return f\n\n\n# ----------------------------------------------------------------- names\ndef pstr(p):\n    if p is None or not p.HasValue:\n        return u''\n    v = p.AsString()\n    if v is None:\n        v = p.AsValueString()\n    return v or u''\n\n\ndef fill(doc, pattern, sheet=None, now=None):\n    now = now or datetime.datetime.now()\n    pi = doc.ProjectInformation\n\n    def rep(m):\n        key = m.group(1).strip()\n        k = key.lower()\n        if k == 'number' and sheet is not None:\n            return getattr(sheet, 'SheetNumber', u'')           # a plain view (current page) has no number\n        if k == 'name' and sheet is not None:\n            return sheet.Name\n        if k == 'rev' and sheet is not None:\n            p = sheet.get_Parameter(BuiltInParameter.SHEET_CURRENT_REVISION)\n            return pstr(p) if p is not None else u''\n        if k == 'project':\n            return project_title(doc)\n        if k == 'projno':\n            return pi.Number or u''\n        if k == 'date':\n            return now.strftime('%Y-%m-%d')\n        if k == 'time':\n            return now.strftime('%H%M')\n        for el in (sheet, pi):\n            if el is not None:\n                p = el.LookupParameter(key)\n                if p is not None:\n                    return pstr(p)\n        return u''\n    name = re.sub(r'\\{([^{}]+)\\}', rep, pattern)\n    name = BAD.sub('-', name).strip(' ._-')\n    return name or u'export'\n\n\ndef unique(name, used):\n    n, i = name, 2\n    while n.lower() in used:\n        n = u'{0}_{1}'.format(name, i)\n        i += 1\n    used.add(n.lower())\n    return n\n\n\n# ----------------------------------------------------------------- model lookups\ndef dwg_setups(doc):\n    try:\n        return sorted(BaseExportOptions.GetPredefinedSetupNames(doc))\n    except Exception:\n        return []\n\n\ndef views_3d(doc):\n    vs = [v for v in FilteredElementCollector(doc).OfClass(View3D) if not v.IsTemplate]\n    return sorted(vs, key=lambda v: v.Name.lower())\n\n\ndef find_view(doc, name):\n    for v in views_3d(doc):\n        if v.Name == name:\n            return v\n    return None\n\n\ndef nwc_available():\n    try:\n        return OptionalFunctionalityUtils.IsNavisworksExporterAvailable()\n    except Exception:\n        return False\n\n\n# ----------------------------------------------------------------- exporters\ndef id_list(ids):\n    \"\"\".NET List[ElementId] - built item by item (works in IronPython and Dynamo CPython3).\"\"\"\n    lst = List[ElementId]()\n    for i in ids:\n        lst.Add(i)\n    return lst\n\n\ndef is_sheet(v):\n    try:\n        return v.GetType().Name == 'ViewSheet'              # isinstance is unreliable in Dynamo CPython3\n    except Exception:\n        return hasattr(v, 'SheetNumber')\n\n\ndef set_enum(opts, prop, enum_name, value):\n    \"\"\"opts.<prop> = DB.<enum_name>.<value> when this Revit version has it.\"\"\"\n    try:\n        import Autodesk.Revit.DB as DB\n        setattr(opts, prop, getattr(getattr(DB, enum_name), value))\n    except Exception:\n        pass\n\n\ndef export_pdf(doc, s, sheets, stamp, now, out):\n    folder = out_folder(doc, s, 'PDF', stamp)\n    opts = PDFExportOptions()\n    opts.Combine = True\n    opts.PaperFormat = ExportPaperFormat.Default            # paper size = each sheet's own size (title block)\n    set_enum(opts, 'PaperPlacement', 'PaperPlacementType', 'Center')\n    set_enum(opts, 'MarginType', 'MarginType', 'NoMargin')\n    if s.get('pdf_fit', 'Fit') == 'Fit':\n        opts.ZoomType = ZoomType.FitToPage                   # full fit paper\n    else:\n        opts.ZoomType = ZoomType.Zoom\n        opts.ZoomPercentage = 100\n    opts.ColorDepth = getattr(ColorDepthType, s.get('pdf_color', 'Color'), ColorDepthType.Color)\n    opts.HideCropBoundaries = True\n    opts.HideScopeBoxes = True\n    opts.HideReferencePlane = True\n    opts.HideUnreferencedViewTags = True\n    if s.get('pdf_combine'):\n        name = fill(doc, s['pdf_combined_name'], None, now)\n        opts.FileName = name\n        ok = doc.Export(folder, id_list([x.Id for x in sheets]), opts)\n        out.append(u'{0} PDF  {1}.pdf  ({2} sheets)'.format('OK' if ok else 'FAILED', name, len(sheets)))\n        return folder\n    used = set()\n    for sh in sheets:\n        name = unique(fill(doc, s['sheet_name'], sh, now), used)\n        opts.FileName = name\n        try:\n            ok = doc.Export(folder, id_list([sh.Id]), opts)\n            out.append(u'{0} PDF  {1}.pdf'.format('OK' if ok else 'FAILED', name))\n        except Exception as ex:\n            out.append(u'FAILED PDF  {0}: {1}  (file open in a PDF viewer?)'.format(name, ex))\n    return folder\n\n\ndef export_dwg(doc, s, sheets, stamp, now, out):\n    folder = out_folder(doc, s, 'DWG', stamp)\n    opts = None\n    if s.get('dwg_setup'):\n        try:\n            opts = DWGExportOptions.GetPredefinedOptions(doc, s['dwg_setup'])\n        except Exception:\n            opts = None\n        if opts is None:\n            out.append(u'CHECK DWG setup \"{0}\" not found - Revit default settings used'.format(s['dwg_setup']))\n    if opts is None:\n        opts = DWGExportOptions()\n    opts.MergedViews = True                                  # one dwg per sheet, no xref files\n    opts.SharedCoords = (s.get('coords') == 'Shared')\n    used = set()\n    for sh in sheets:\n        name = unique(fill(doc, s['sheet_name'], sh, now), used)\n        try:\n            ok = doc.Export(folder, name, id_list([sh.Id]), opts)\n            out.append(u'{0} DWG  {1}.dwg'.format('OK' if ok else 'FAILED', name))\n        except Exception as ex:\n            out.append(u'FAILED DWG  {0}: {1}  (file open in AutoCAD?)'.format(name, ex))\n    return folder\n\n\ndef export_ifc(doc, s, view, stamp, now, out):\n    folder = out_folder(doc, s, 'IFC', stamp)\n    name = fill(doc, s['model_name'], None, now)\n    opts = IFCExportOptions()\n    opts.FileVersion = getattr(IFCVersion, s.get('ifc_version', 'IFC2x3CV2'), IFCVersion.IFC2x3CV2)\n    opts.FilterViewId = view.Id\n    opts.AddOption('VisibleElementsOfCurrentView', 'true')\n    opts.AddOption('SitePlacement', SITE_PLACEMENT.get(s.get('coords'), '0'))\n    opts.AddOption('ExportBaseQuantities', 'true')\n    t = Transaction(doc, 'SD E03 IFC export')               # IFC export needs an open transaction\n    t.Start()\n    try:\n        ok = doc.Export(folder, name, opts)\n        out.append(u'{0} IFC  {1}.ifc  ({2}, view \"{3}\")'.format('OK' if ok else 'FAILED', name,\n                                                                 s.get('ifc_version'), view.Name))\n    except Exception as ex:\n        out.append(u'FAILED IFC  {0}: {1}'.format(name, ex))\n    finally:\n        if t.HasStarted() and not t.HasEnded():\n            t.RollBack()                                     # leave the model untouched\n    return folder\n\n\ndef export_nwc(doc, s, view, stamp, now, out):\n    folder = out_folder(doc, s, 'NWC', stamp)\n    name = fill(doc, s['model_name'], None, now)\n    if not nwc_available():\n        out.append(u'FAILED NWC  Navisworks NWC exporter is not installed for this Revit '\n                   u'(install \"Navisworks NWC Export Utility\" from Autodesk).')\n        return folder\n    opts = NavisworksExportOptions()\n    opts.ExportScope = NavisworksExportScope.View\n    opts.ViewId = view.Id\n    opts.Coordinates = NavisworksCoordinates.Shared if s.get('coords') == 'Shared' else NavisworksCoordinates.Internal\n    opts.ExportLinks = False\n    opts.ConvertElementProperties = True\n    try:\n        doc.Export(folder, name, opts)\n        ok = os.path.isfile(os.path.join(folder, name + '.nwc'))\n        out.append(u'{0} NWC  {1}.nwc  (view \"{2}\")'.format('OK' if ok else 'CHECK', name, view.Name))\n    except Exception as ex:\n        out.append(u'FAILED NWC  {0}: {1}'.format(name, ex))\n    return folder\n\n\ndef run_export(doc, s, sheets, view):\n    \"\"\"Export everything chosen in s['formats'].  Returns (report lines, folders).\"\"\"\n    now = datetime.datetime.now()\n    stamp = now.strftime('%Y-%m-%d')\n    out, folders = [], []\n    sheet_list = [x for x in (sheets or []) if not getattr(x, 'IsPlaceholder', False)]\n    for fmt in [f for f in FORMATS if f in s['formats']]:\n        try:\n            if fmt in ('PDF', 'DWG'):\n                if not sheet_list:\n                    out.append(u'SKIP {0}: no sheets chosen'.format(fmt))\n                    continue\n                f = (export_pdf if fmt == 'PDF' else export_dwg)(doc, s, sheet_list, stamp, now, out)\n            else:\n                if view is None:\n                    out.append(u'SKIP {0}: no 3D view chosen'.format(fmt))\n                    continue\n                f = (export_ifc if fmt == 'IFC' else export_nwc)(doc, s, view, stamp, now, out)\n            if f not in folders:\n                folders.append(f)\n        except Exception as ex:\n            out.append(u'FAILED {0}: {1}'.format(fmt, ex))\n    return out, folders\n\n\n# ----------------------------------------------------------------- dialogs\ndef summary(doc, s):\n    fm = s['formats']\n    lines = [u'Formats:   ' + (u', '.join(f for f in FORMATS if f in fm) or u'none'),\n             u'Folder:    ' + base_folder(doc, s) + (u'\\\\<date>' if s['date_folder'] else u'') +\n             (u'\\\\<format>' if s['format_folders'] else u'')]\n    if 'PDF' in fm or 'DWG' in fm:\n        lines.append(u'Sheet file: ' + s['sheet_name'] + u'   e.g. ' +\n                     fill(doc, s['sheet_name'], first_sheet(doc)) + u'.pdf')\n    if 'PDF' in fm:\n        lines.append(u'PDF:       ' + (u'ONE file  ' + s['pdf_combined_name'] if s['pdf_combine'] else u'one per sheet') +\n                     u', ' + s['pdf_color'] + u', ' + (u'FIT to paper' if s['pdf_fit'] == 'Fit' else u'100%'))\n    if 'DWG' in fm:\n        lines.append(u'DWG:       setup ' + (s['dwg_setup'] or u'<Revit default>'))\n    if 'IFC' in fm or 'NWC' in fm:\n        lines.append(u'IFC/NWC:   view \"' + s['model_view'] + u'\", file ' + s['model_name'] +\n                     (u', ' + s['ifc_version'] if 'IFC' in fm else u''))\n    lines.append(u'Coordinates: ' + s['coords'])\n    return u'\\n'.join(lines)\n\n\ndef first_sheet(doc):\n    sh = sorted([x for x in FilteredElementCollector(doc).OfClass(ViewSheet) if not x.IsPlaceholder],\n                key=lambda x: x.SheetNumber)\n    return sh[0] if sh else None\n\n\ndef change_formats(forms, s):\n    items = [forms.TemplateListItem(f, checked=(f in s['formats'])) for f in FORMATS]\n    res = forms.SelectFromList.show(items, multiselect=True, title='E03 Export - formats', button_name='OK')\n    if res is not None:\n        s['formats'] = [f for f in FORMATS if f in res]\n\n\ndef change_folder(forms, doc, s):\n    pick = forms.CommandSwitchWindow.show(\n        ['Pick a folder...', 'Default (Documents\\\\SD_Tools_Export\\\\<project>)',\n         'Date sub-folder: ' + ('ON - switch off' if s['date_folder'] else 'OFF - switch on'),\n         'PDF / DWG / IFC / NWC sub-folders: ' + ('ON - switch off' if s['format_folders'] else 'OFF - switch on')],\n        message='Export folder now:\\n' + base_folder(doc, s) +\n                ('\\n(fixed by EXPORT_FOLDER at the top of script.py - change it there)' if EXPORT_FOLDER.strip() else ''))\n    if not pick:\n        return\n    if pick.startswith('Pick'):\n        f = forms.pick_folder(title='E03 Export - folder for the exports')\n        if f:\n            s['folder'] = f\n    elif pick.startswith('Default'):\n        s['folder'] = ''\n    elif pick.startswith('Date'):\n        s['date_folder'] = not s['date_folder']\n    else:\n        s['format_folders'] = not s['format_folders']\n\n\ndef change_names(forms, doc, s):\n    tip = ('Tokens: {number} {name} {rev} {project} {projno} {date} {time}\\n'\n           'or any sheet / Project Information parameter, e.g. {Sheet Issue Date} {Drawn By}')\n    v = forms.ask_for_string(default=s['sheet_name'], prompt='PDF / DWG file name per sheet.\\n' + tip,\n                             title='E03 Export - file names')\n    if v is None:\n        return\n    s['sheet_name'] = v.strip() or DEFAULTS['sheet_name']\n    v = forms.ask_for_string(default=s['pdf_combined_name'], prompt='Name of the ONE combined PDF (when used).\\n' + tip,\n                             title='E03 Export - file names')\n    if v is not None:\n        s['pdf_combined_name'] = v.strip() or DEFAULTS['pdf_combined_name']\n    v = forms.ask_for_string(default=s['model_name'], prompt='IFC / NWC file name.\\n' + tip,\n                             title='E03 Export - file names')\n    if v is not None:\n        s['model_name'] = v.strip() or DEFAULTS['model_name']\n\n\ndef change_options(forms, doc, s):\n    while True:\n        opts = ['PDF: ' + ('ONE combined file - switch to one per sheet' if s['pdf_combine']\n                           else 'one file per sheet - switch to ONE combined file'),\n                'PDF colour: ' + s['pdf_color'] + ' - change',\n                'PDF size: ' + ('FIT to paper - switch to 100%' if s['pdf_fit'] == 'Fit' else '100% - switch to FIT to paper'),\n                'DWG export setup: ' + (s['dwg_setup'] or '<Revit default>') + ' - change',\n                'Coordinates: ' + s['coords'] + ' - switch to ' + ('Internal' if s['coords'] == 'Shared' else 'Shared'),\n                'IFC version: ' + s['ifc_version'] + ' - change',\n                '3D view for IFC / NWC: ' + s['model_view'] + ' - change',\n                'Back']\n        pick = forms.CommandSwitchWindow.show(opts, message='E03 Export - options')\n        if not pick or pick == 'Back':\n            return\n        if pick.startswith('PDF:'):\n            s['pdf_combine'] = not s['pdf_combine']\n        elif pick.startswith('PDF size'):\n            s['pdf_fit'] = '100' if s['pdf_fit'] == 'Fit' else 'Fit'\n        elif pick.startswith('PDF colour'):\n            c = forms.CommandSwitchWindow.show(['Color', 'GrayScale', 'BlackLine'], message='PDF colour')\n            if c:\n                s['pdf_color'] = c\n        elif pick.startswith('DWG'):\n            names = ['<Revit default>'] + dwg_setups(doc)\n            c = forms.SelectFromList.show(names, title='DWG export setup (Revit: File > Export > Options > Export Setups DWG/DXF)',\n                                          button_name='Use')\n            if c:\n                s['dwg_setup'] = '' if c == '<Revit default>' else c\n        elif pick.startswith('Coordinates'):\n            s['coords'] = 'Internal' if s['coords'] == 'Shared' else 'Shared'\n        elif pick.startswith('IFC'):\n            c = forms.CommandSwitchWindow.show(IFC_VERSIONS, message='IFC version')\n            if c:\n                s['ifc_version'] = c\n        elif pick.startswith('3D'):\n            vs = views_3d(doc)\n            c = forms.SelectFromList.show([v.Name for v in vs], title='3D view for IFC / NWC', button_name='Use')\n            if c:\n                s['model_view'] = c\n\n\ndef all_sheets(doc):\n    sh = [x for x in FilteredElementCollector(doc).OfClass(ViewSheet) if not x.IsPlaceholder and not x.IsTemplate]\n    return sorted(sh, key=lambda x: x.SheetNumber)\n\n\ndef page_label(v):\n    if is_sheet(v):\n        return u'sheet {0} - {1}'.format(v.SheetNumber, v.Name)\n    return u'{0}: {1}'.format(v.ViewType, v.Name)\n\n\ndef active_page(doc, uidoc):\n    v = None\n    try:\n        v = uidoc.ActiveGraphicalView\n    except Exception:\n        pass\n    if v is None:\n        v = doc.ActiveView\n    try:\n        if v is None or v.IsTemplate or not v.CanBePrinted:\n            return None\n    except Exception:\n        return None\n    return v\n\n\ndef choose_pages(forms, doc, uidoc, s):\n    \"\"\"CURRENT page (open sheet / view) or a BATCH of sheets.  Returns a list of views/sheets.\"\"\"\n    sheets = all_sheets(doc)\n    cur = active_page(doc, uidoc)\n    by_num = dict((x.SheetNumber, x) for x in sheets)\n    last = [by_num[n] for n in s.get('last_sheets', []) if n in by_num]\n    opts = []\n    if cur is not None:\n        opts.append(u'CURRENT page:  ' + page_label(cur))\n    opts.append(u'BATCH: choose sheets...  (tick sheets or pick a sheet set)')\n    if last:\n        opts.append(u'BATCH: same sheets as last time  ({0} sheets: {1} ...)'.format(\n            len(last), u', '.join(x.SheetNumber for x in last[:4])))\n    opts.append(u'BATCH: ALL sheets  ({0})'.format(len(sheets)))\n    msg = u'Which pages?'\n    if 'PDF' in s['formats']:\n        msg += u'\\nPDF: ' + (u'COMBINED - one PDF file' if s['pdf_combine'] else u'SEPARATE - one PDF per page')\n    pick = forms.CommandSwitchWindow.show(opts, message=msg)\n    if not pick:\n        return None\n    if pick.startswith(u'CURRENT'):\n        return [cur]\n    if u'last time' in pick:\n        pages = last\n    elif u'ALL sheets' in pick:\n        pages = sheets\n    else:\n        pages = forms.select_sheets(title='E03 Export - tick the sheets to export', button_name='Export these sheets',\n                                    include_placeholder=False, use_selection=True)\n        if not pages:\n            return None\n        pages = sorted(pages, key=lambda x: x.SheetNumber)\n    s['last_sheets'] = [x.SheetNumber for x in pages]\n    return pages\n\n\n# =====================================================================\n#  DYNAMO PART - reads the SETTINGS at the top of this script.\n#  The only graph input is \"Run\": toggle it to run again with the same settings.\n# =====================================================================\nimport traceback\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\nTM = None\ndoc = globals().get('doc')\nuidoc = globals().get('uidoc')\nif DYNAMO:\n    try:\n        clr.AddReference('RevitServices')\n        from RevitServices.Persistence import DocumentManager\n        from RevitServices.Transactions import TransactionManager\n        _d = DocumentManager.Instance.CurrentDBDocument\n        if _d is not None:\n            doc = _d\n            try:\n                uidoc = DocumentManager.Instance.CurrentUIApplication.ActiveUIDocument\n            except Exception:\n                pass\n            TM = TransactionManager\n    except Exception:\n        pass\n\n\ndef _setting(name, default):\n    return globals().get(name, default)\n\n\n# settings at the top of the script -> the same list the engine used to get from input nodes\nRAW = [_setting('EXPORT_FORMATS', 'PDF, DWG'), _setting('PAGES', 'CURRENT'), _setting('PDF_PAGES', 'SEPARATE'),\n       _setting('PDF_SIZE', 'FIT'), _setting('FOLDER', ''), _setting('DATE_FOLDER', True),\n       _setting('FORMAT_FOLDERS', True), _setting('SHEET_FILE_NAME', '{number}_{name}'),\n       _setting('COMBINED_PDF_NAME', '{project}_SHEETS_{date}'), _setting('PDF_COLOUR', 'Color'),\n       _setting('DWG_SETUP', ''), _setting('COORDINATES', 'Shared'), _setting('IFC_VERSION', 'IFC2x3CV2'),\n       _setting('VIEW_3D', '{3D}'), _setting('MODEL_FILE_NAME', '{project}_{date}'), _setting('EXPORT', True)]\ndef _switch_inputs(v):\n    \"\"\"Player version with switches (20 inputs) -> the 16-value list the engine reads.\"\"\"\n    def on(x):\n        return x if isinstance(x, bool) else str(x).strip().upper() in ('TRUE', 'YES', '1', 'Y')\n    fmts = [f for f, flag in zip(['PDF', 'DWG', 'IFC', 'NWC'], v[0:4]) if on(flag)]\n    batch = str(v[5] or 'ALL').strip() or 'ALL'\n    return [', '.join(fmts) or 'NONE', batch if on(v[4]) else 'CURRENT', 'COMBINED' if on(v[6]) else 'SEPARATE',\n            'FIT' if on(v[7]) else '100'] + list(v[8:20])\n\n\n_IN = list(IN) if DYNAMO else list(globals().get('E03_INPUTS', []))\nif len(_IN) >= 20:\n    RAW = _switch_inputs(_IN)                            # Player version with True/False switches\nelif len(_IN) >= 16:\n    RAW = _IN                                            # older Player version with 16 text boxes\n\n\ndef _inp(i, default):\n    try:\n        v = RAW[i]\n    except Exception:\n        return default\n    if v is None or (isinstance(v, str) and (not v.strip() or v.strip().lower() in ('no file selected.', 'no folder selected.'))):\n        return default\n    return v\n\n\ndef _flag(i, default):\n    v = _inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y', 'ON')\n    return bool(v)\n\n\ndef _words(txt):\n    return [w.strip() for w in re.split(r'[,;\\n]+', txt or '') if w.strip()]\n\n\ndef dyn_pages(doc, uidoc, txt, out):\n    t = (txt or 'CURRENT').strip()\n    T = t.upper()\n    if T == 'CURRENT':\n        v = active_page(doc, uidoc)\n        if v is None:\n            out.append('CHECK the open view cannot be printed - open a sheet or a plan first')\n            return []\n        return [v]\n    sheets = all_sheets(doc)\n    if T == 'ALL':\n        return sheets\n    if T.startswith('SET:'):\n        name = t[4:].strip().lower()\n        try:\n            from Autodesk.Revit.DB import ViewSheetSet\n            for vs in FilteredElementCollector(doc).OfClass(ViewSheetSet):\n                if vs.Name.strip().lower() == name:\n                    pages = [v for v in vs.Views if is_sheet(v)]\n                    return sorted(pages, key=lambda x: x.SheetNumber)\n        except Exception as ex:\n            out.append('CHECK sheet sets: {0}'.format(ex))\n        out.append('CHECK sheet set \"{0}\" not found (Revit: Print > Settings > Sheet sets)'.format(t[4:].strip()))\n        return []\n    by_num = dict((x.SheetNumber.upper(), x) for x in sheets)\n    pages = []\n    for w in _words(t):\n        sh = by_num.get(w.upper())\n        if sh is None:\n            out.append('CHECK sheet \"{0}\" not found'.format(w))\n        elif sh not in pages:\n            pages.append(sh)\n    return pages\n\n\ndef dyn_run(doc, uidoc):\n    s = dict(DEFAULTS)\n    s['formats'] = [f for f in FORMATS if f in [w.upper() for w in _words(str(_inp(0, 'PDF, DWG')))]]\n    s['pdf_combine'] = str(_inp(2, 'SEPARATE')).strip().upper().startswith('COMB')\n    s['pdf_fit'] = 'Fit' if str(_inp(3, 'FIT')).strip().upper().startswith('FIT') else '100'\n    s['folder'] = str(_inp(4, '')).strip()\n    s['date_folder'] = _flag(5, True)\n    s['format_folders'] = _flag(6, True)\n    s['sheet_name'] = str(_inp(7, DEFAULTS['sheet_name'])).strip()\n    s['pdf_combined_name'] = str(_inp(8, DEFAULTS['pdf_combined_name'])).strip()\n    c = str(_inp(9, 'Color')).strip().lower()\n    s['pdf_color'] = 'GrayScale' if c.startswith('gr') else ('BlackLine' if c.startswith('bl') else 'Color')\n    s['dwg_setup'] = str(_inp(10, '')).strip()\n    s['coords'] = 'Internal' if str(_inp(11, 'Shared')).strip().upper().startswith('INT') else 'Shared'\n    v = str(_inp(12, 'IFC2x3CV2')).strip().replace(' ', '')\n    s['ifc_version'] = next((x for x in IFC_VERSIONS if x.upper() == v.upper()), 'IFC2x3CV2')\n    s['model_view'] = str(_inp(13, '')).strip()\n    s['model_name'] = str(_inp(14, DEFAULTS['model_name'])).strip()\n    go = _flag(15, True)\n\n    out = []\n    if not s['formats']:\n        return ['FAILED no format - input 0: PDF, DWG, IFC, NWC']\n    pages, view = [], None\n    if 'PDF' in s['formats'] or 'DWG' in s['formats']:\n        pages = dyn_pages(doc, uidoc, str(_inp(1, 'CURRENT')), out)\n    if 'IFC' in s['formats'] or 'NWC' in s['formats']:\n        vs = views_3d(doc)\n        view = find_view(doc, s['model_view']) if s['model_view'] else None\n        if view is None and vs:\n            view = vs[0]                                     # empty / not found -> first 3D view\n            if s['model_view']:\n                out.append('CHECK 3D view \"{0}\" not found - used \"{1}\"  (3D views: {2})'.format(\n                    s['model_view'], view.Name, ', '.join(x.Name for x in vs[:12])))\n        elif view is None:\n            out.append('CHECK no 3D view in this project - make one for IFC / NWC')\n\n    now = datetime.datetime.now()\n    folder = base_folder(doc, s) + ('\\\\' + now.strftime('%Y-%m-%d') if s['date_folder'] else '')\n    head = ['E03 EXPORT  -  ' + doc.Title,\n            'Formats: ' + ', '.join(s['formats']),\n            'Folder:  ' + folder + ('\\\\<format>' if s['format_folders'] else ''),\n            'PDF:     ' + ('COMBINED -> ' + fill(doc, s['pdf_combined_name'], None, now) + '.pdf' if s['pdf_combine']\n                           else 'SEPARATE pages') + ', ' + ('FIT to paper' if s['pdf_fit'] == 'Fit' else '100%') +\n            ', ' + s['pdf_color'],\n            'Coordinates: ' + s['coords'], '']\n    if not go:\n        lines = ['PREVIEW ONLY - NOTHING EXPORTED.  Set EXPORT NOW (or EXPORT at the top of the script) = True and run again.', ''] + head\n        used = set()\n        for p in pages:\n            lines.append('  ' + unique(fill(doc, s['sheet_name'], p, now), used) + '   <- ' + p.Name)\n        if view is not None:\n            lines.append('  ' + fill(doc, s['model_name'], None, now) + '.ifc / .nwc   <- 3D view \"' + view.Name + '\"')\n        if 'NWC' in s['formats'] and not nwc_available():\n            lines.append('CHECK NWC exporter not installed (Autodesk \"Navisworks NWC Export Utility\")')\n        return lines + out\n    report, folders = run_export(doc, s, pages, view)\n    if folders and _setting('OPEN_FOLDER', True):\n        try:\n            os.startfile(folders[0] if len(folders) == 1 else os.path.dirname(folders[0]))\n        except Exception:\n            pass\n    return head + out + report + [''] + ['Folder: ' + f for f in folders]\n\n\nE03_LOG = os.path.join(os.environ.get('USERPROFILE', ''), 'Documents', 'SD_Tools_Export', 'E03_export_log.txt')\n\n\ndef e03_log(lines):\n    try:\n        if not os.path.isdir(os.path.dirname(E03_LOG)):\n            os.makedirs(os.path.dirname(E03_LOG))\n        with open(E03_LOG, 'a', encoding='utf-8') as fh:\n            fh.write('\\n=== ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S') + '\\n')\n            fh.write('inputs: ' + repr(RAW) + '\\n')\n            fh.write('\\n'.join(str(x) for x in lines) + '\\n')\n    except Exception:\n        pass\n\n\nout = []\ntry:\n    if doc is None:\n        raise Exception('No Revit document.')\n    if TM is not None:\n        TM.Instance.ForceCloseTransaction()              # exports need no open Dynamo transaction\n    out = dyn_run(doc, uidoc)\nexcept Exception as ex:\n    out.append('FAILED: ' + str(ex))\n    out.append(traceback.format_exc())\ne03_log(out)\nif DYNAMO and _flag(15, True) and not globals().get('NO_DIALOG'):\n    try:\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog\n        td = TaskDialog('E03 Export')\n        n = len([l for l in out if l.startswith('OK')])\n        td.MainInstruction = '{0} file(s) exported'.format(n) + (' - CHECK the list' if any(\n            l.startswith(('FAILED', 'CHECK')) for l in out) else '')\n        td.MainContent = '\\n'.join(out)[:1900]\n        _ii_show(td)\n    except Exception:\n        pass\nOUT = out\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "64276e772a184cabb66bc17a10dc3c29",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "e7847e6844d1495db9321860d6c094b1",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e44fae61241040658059e788f4bd651d",
+          "Name": "OUT",
+          "Description": "Result of the Python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 760.0,
+      "WatchHeight": 520.0,
+      "Id": "ba5c70022fac4ee7bb74109959d714ab",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "4d92b3b5c385427bab6c3090749eeb61",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "979040cbf12540c0b71f93de456e900c",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "ad6d415c4a374645ba3003790fcafdfd",
+      "End": "e7847e6844d1495db9321860d6c094b1",
+      "Id": "81bda080a4b945f980c9bc28dee98571",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e44fae61241040658059e788f4bd651d",
+      "End": "4d92b3b5c385427bab6c3090749eeb61",
+      "Id": "ec60133da30a4ffabbc2e1a6beb2133d",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "bd62a7fc1589440c8dc27b6ce7e39411",
+        "Name": "Run  (switch False / True to run again with the same settings)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "64276e772a184cabb66bc17a10dc3c29",
+        "Name": "E03 EXPORT  -  DOUBLE-CLICK ME: ALL SETTINGS ARE AT THE TOP OF THIS SCRIPT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 580.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "ba5c70022fac4ee7bb74109959d714ab",
+        "Name": "RESULT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 980.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "8bdd7b2dba7b4c6aab2437c656ac10d7",
+        "Title": "RUN",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "bd62a7fc1589440c8dc27b6ce7e39411"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 285,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 190,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "9e46adf5862d4773a3b2d4105d69cb58",
+        "Title": "HOW TO USE:  double-click the Python node \"E03 EXPORT\" - ALL SETTINGS are at the top of the script: EXPORT_FORMATS (PDF, DWG, IFC, NWC), PAGES (CURRENT / ALL / A101, A201 / SET: name), PDF_PAGES (SEPARATE / COMBINED), PDF_SIZE (FIT = full paper), FOLDER (export location), file names, IFC version, 3D view.  Change, close the editor, press Run.  Works on any PC with Revit + Dynamo - copy just this .dyn file.",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -420.0,
+        "Width": 1600.0,
+        "Height": 260.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -420.0,
+        "InitialHeight": 175.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "Uuid": "2ad8c495-e371-4f68-980a-7839dff9f0d5",
+  "IsCustomNode": false,
+  "Description": "BEP DATA: reads the open model (read only) - project information, site, base / survey point, true north, levels, rooms, links, worksets, element counts and maintainable equipment - into <model>_BEP-model-data.json for the ISO 19650 BEP generator; can start the BEP build",
+  "Name": "A06_SETUP_BEP_Model_Data_Export_JSON_For_ISO19650_BEP_Generator",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.Directory, CoreNodeModels",
+      "Id": "d660afe29f6e4dbd92eb964185877c22",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "58ce606feaea474d92d9a05bbcb4aace",
+          "Name": "",
+          "Description": "Directory path",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows you to select a directory on the system and returns its path",
+      "HintPath": "",
+      "InputValue": "No file selected."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "f8e4152299d5444eb66aa8c8383ea01c",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "319158ac1a7b4b908d9f47263843bc4f",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.Filename, CoreNodeModels",
+      "Id": "a3442bf915e84b8aa6000bf0070e707f",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ae92b851e2df4dbe80be2081622594fb",
+          "Name": "",
+          "Description": "File Path",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows you to select a file on the system and returns its file path",
+      "HintPath": "",
+      "InputValue": "No file selected."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.Directory, CoreNodeModels",
+      "Id": "c52fbd27ddcf45ffabe9d6feb6639ce8",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f14e2b10a0974d90b2e50c7e59a0a6df",
+          "Name": "",
+          "Description": "Directory path",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows you to select a directory on the system and returns its path",
+      "HintPath": "",
+      "InputValue": "No file selected."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\n# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('A06', 'A', 'A06 BEP Data from Model')\n_iandi_licence_check()\n# ---- end of licence check ----\n\n# A06_SETUP_BEP_Model_Data_Export_JSON_For_ISO19650_BEP_Generator  (graph code unchanged below; the layer under this line adapts it to Dynamo CPython3)\n\n# ---------------------------------------------------------------- Dynamo CPython3 compatibility layer\n# The button code below was written for pyRevit (IronPython). Dynamo's CPython3 differs in a few places;\n# this layer adapts them while the code is loaded, so the button logic stays exactly as tested:\n#   XYZ + - * / and unary minus, Element.Name of types / rooms, enum .ToString(), ElementId(int),\n#   List[float], .NET classes made in Python (__namespace__), __revit__, pyRevit forms / script / revit.\nimport ast as _ast\nimport builtins as _bi\nimport os as _os\nimport sys as _sys\nimport time as _time\nimport types as _types\nimport uuid as _uuid\nimport clr as _clr\n_clr.AddReference('RevitAPI')\n_clr.AddReference('RevitAPIUI')\n_clr.AddReference('RevitServices')\nimport System as _System\nfrom Autodesk.Revit import DB as _DB\nfrom RevitServices.Persistence import DocumentManager as _DM\nfrom RevitServices.Transactions import TransactionManager as _TM\n\n\ndef _sdx_add(a, b):\n    try:\n        return a + b\n    except TypeError:\n        if hasattr(a, 'Add') and hasattr(a, 'CrossProduct'):\n            return a.Add(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__iadd__'):\n            return a.__iadd__(b)\n        raise\n\n\ndef _sdx_sub(a, b):\n    try:\n        return a - b\n    except TypeError:\n        if hasattr(a, 'Subtract') and hasattr(a, 'CrossProduct'):\n            return a.Subtract(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__isub__'):\n            return a.__isub__(b)\n        raise\n\n\ndef _sdx_mul(a, b):\n    try:\n        return a * b\n    except TypeError:\n        if hasattr(a, 'Multiply') and hasattr(a, 'CrossProduct'):\n            return a.Multiply(b)\n        if hasattr(b, 'Multiply') and hasattr(b, 'CrossProduct'):\n            return b.Multiply(a)\n        raise\n\n\ndef _sdx_div(a, b):\n    try:\n        return a / b\n    except TypeError:\n        if hasattr(a, 'Divide') and hasattr(a, 'CrossProduct'):\n            return a.Divide(b)\n        raise\n\n\ndef _sdx_neg(a):\n    try:\n        return -a\n    except TypeError:\n        if hasattr(a, 'Negate'):\n            return a.Negate()\n        raise\n\n\ndef _sdx_name(e):\n    try:\n        return e.Name\n    except (AttributeError, TypeError):\n        if isinstance(e, _DB.Element):\n            return _clr.GetClrType(_DB.Element).GetProperty('Name').GetValue(e, None)\n        raise\n\n\ndef _sdx_tostring(v, hint=None, member=None):\n    if member is not None and isinstance(v, int) and not isinstance(v, bool):\n        return member\n    if isinstance(v, int) and not isinstance(v, bool) and hint:\n        for ns in (_DB, _System):\n            cls = getattr(ns, hint, None)\n            if cls is not None:\n                try:\n                    name = _System.Enum.GetName(_clr.GetClrType(cls), v)\n                    if name:\n                        return name\n                except Exception:\n                    pass\n    try:\n        return v.ToString()\n    except AttributeError:\n        return str(v)\n\n\ndef _sdx_eid(v):\n    if isinstance(v, int) and not isinstance(v, bool):\n        return _DB.ElementId(_System.Int64(v))\n    return _DB.ElementId(v)\n\n\ndef _sdx_ns(name):\n    return 'SDDyn_%s_%s' % (name, _uuid.uuid4().hex)\n\n\n_NET_BASE = ('Form', 'UserControl', 'Window', 'Control', 'Panel')\n\n\nclass _SDFix(_ast.NodeTransformer):\n    @staticmethod\n    def _call(fn, args):\n        return _ast.Call(func=_ast.Name(id=fn, ctx=_ast.Load()), args=args, keywords=[])\n\n    @staticmethod\n    def _is_text(n):\n        return (isinstance(n, _ast.Constant) and isinstance(n.value, (str, bytes))) or isinstance(n, _ast.JoinedStr) \\\n            or (isinstance(n, _ast.BinOp) and isinstance(n.op, _ast.Mod))\n\n    def visit_BinOp(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or self._is_text(node.left) or self._is_text(node.right):\n            return node\n        num = lambda n: isinstance(n, _ast.Constant) and isinstance(n.value, (int, float))\n        if num(node.left) and num(node.right):\n            return node\n        return _ast.copy_location(self._call(fn, [node.left, node.right]), node)\n\n    def visit_AugAssign(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or not isinstance(node.target, _ast.Name) or self._is_text(node.value):\n            return node\n        load = _ast.Name(id=node.target.id, ctx=_ast.Load())\n        return _ast.copy_location(_ast.Assign(targets=[node.target], value=self._call(fn, [load, node.value])), node)\n\n    def visit_UnaryOp(self, node):\n        self.generic_visit(node)\n        if isinstance(node.op, _ast.USub) and not isinstance(node.operand, _ast.Constant):\n            return _ast.copy_location(self._call('_sdx_neg', [node.operand]), node)\n        return node\n\n    def visit_Attribute(self, node):\n        self.generic_visit(node)\n        if node.attr == 'Name' and isinstance(node.ctx, _ast.Load):\n            return _ast.copy_location(self._call('_sdx_name', [node.value]), node)\n        return node\n\n    def visit_Call(self, node):\n        f = node.func\n        if isinstance(f, _ast.Attribute) and f.attr == 'ToString' and not node.args and not node.keywords:\n            v = f.value\n            hint = member = None\n            if isinstance(v, _ast.Attribute):\n                if isinstance(v.value, _ast.Name) and v.value.id[:1].isupper() and v.value.id[1:2].islower():\n                    member = v.attr                                     # ViewType.FloorPlan.ToString()\n                else:\n                    hint = v.attr                                       # view.ViewType.ToString()\n            v = self.visit(v)\n            args = [v, _ast.Constant(value=hint), _ast.Constant(value=member)]\n            return _ast.copy_location(self._call('_sdx_tostring', args), node)\n        self.generic_visit(node)\n        name = f.id if isinstance(f, _ast.Name) else (f.attr if isinstance(f, _ast.Attribute) else '')\n        if name == 'ElementId' and len(node.args) == 1 and not node.keywords:\n            return _ast.copy_location(self._call('_sdx_eid', node.args), node)\n        if name == 'compile' and isinstance(f, _ast.Name) and len(node.args) >= 3:\n            return _ast.copy_location(self._call('_sdx_compile', node.args), node)\n        return node\n\n    def visit_Name(self, node):\n        if isinstance(node.ctx, _ast.Load) and node.id in ('unicode', 'basestring', 'long', 'xrange'):\n            return _ast.copy_location(_ast.Name(id={'unicode': '_sdx_str_', 'basestring': '_sdx_str_', 'long': '_sdx_int_',\n                                                   'xrange': '_sdx_range_'}[node.id], ctx=_ast.Load()), node)\n        return node\n\n    def visit_Subscript(self, node):\n        self.generic_visit(node)\n        if isinstance(node.value, _ast.Name) and node.value.id == 'List' and isinstance(node.slice, _ast.Name) \\\n                and node.slice.id == 'float':\n            node.slice = _ast.Name(id='_sdx_Double', ctx=_ast.Load())\n        return node\n\n    def visit_ClassDef(self, node):\n        self.generic_visit(node)\n        names = []\n        for b in node.bases:\n            names.append(b.id if isinstance(b, _ast.Name) else (b.attr if isinstance(b, _ast.Attribute) else ''))\n        net = [n for n in names if n in _NET_BASE or (len(n) > 2 and n[0] == 'I' and n[1].isupper() and n[2].islower())]\n        if not net:\n            return node\n        body = [s for s in node.body if not (isinstance(s, _ast.Assign) and any(\n            isinstance(t, _ast.Name) and t.id == '__namespace__' for t in s.targets))]\n        ns = _ast.Assign(targets=[_ast.Name(id='__namespace__', ctx=_ast.Store())],\n                         value=self._call('_sdx_ns', [_ast.Constant(value=node.name)]))\n        doc = body[:1] if body and isinstance(body[0], _ast.Expr) and isinstance(\n            getattr(body[0], 'value', None), _ast.Constant) else []\n        node.body = doc + [ns] + body[len(doc):] or [_ast.Pass()]\n        _ast.fix_missing_locations(node)\n        return node\n\n\ndef _sdx_compile(source, filename, mode, *rest, **kw):\n    if mode == 'exec' and isinstance(source, str):\n        tree = _ast.parse(source.lstrip('﻿'), filename, 'exec')\n        tree = _ast.fix_missing_locations(_SDFix().visit(tree))\n        return compile(tree, filename, 'exec')\n    return compile(source, filename, mode, *rest, **kw)\n\n\nfor _k, _v in list(globals().items()):\n    if _k.startswith('_sdx_'):\n        setattr(_bi, _k, _v)\n_bi._sdx_Double = _System.Double\n_bi._sdx_str_, _bi._sdx_int_, _bi._sdx_range_ = str, int, range\n\n\ndef _sdx_test_closer():\n    \"\"\"TEST MODE only (environment SD_DYN_TEST=1): every window the tool opens is closed after 2 s, like Cancel\"\"\"\n    if (_System.Environment.GetEnvironmentVariable('SD_DYN_TEST') or '') != '1':\n        return None\n    import ctypes\n    import System.Windows.Forms as _WF\n    user32 = ctypes.windll.user32\n    log = []\n    timer = _WF.Timer()\n    timer.Interval = 2000\n\n    quiet = [0]\n    pre = set()\n    try:\n        for f in list(_WF.Application.OpenForms):\n            pre.add(f.Handle.ToInt64())\n    except Exception:\n        pass\n\n    def tick(s, a):\n        n0 = len(log)\n        if n0 > 14:                                                     # the tool keeps opening windows: stop it\n            timer.Stop()\n            raise RuntimeError('SD test mode: more than 14 windows, stopped')\n        try:\n            for f in list(_WF.Application.OpenForms):\n                if not f.Visible or f.Handle.ToInt64() in pre:\n                    continue\n                log.append(u'window: %s' % f.Text)\n                f.DialogResult = _WF.DialogResult.Cancel\n                f.Close()\n            h = user32.GetForegroundWindow()\n            buf = ctypes.create_unicode_buffer(64)\n            user32.GetClassNameW(h, buf, 64)\n            if buf.value == '#32770':                                   # message box / task dialog\n                t = ctypes.create_unicode_buffer(256)\n                user32.GetWindowTextW(h, t, 256)\n                msg = []\n                c = user32.FindWindowExW(h, 0, 'Static', None)\n                while c and len(msg) < 6:\n                    s = ctypes.create_unicode_buffer(600)\n                    user32.GetWindowTextW(c, s, 600)\n                    if s.value:\n                        msg.append(s.value.replace('\\r', ' ').replace('\\n', ' '))\n                    c = user32.FindWindowExW(h, c, 'Static', None)\n                log.append(u'dialog: %s %s' % (t.value, (u'[' + u' / '.join(msg)[:400] + u']') if msg else u''))\n                user32.PostMessageW(h, 0x0111, 2, 0)                    # Cancel\n                user32.PostMessageW(h, 0x0111, 7, 0)                    # No\n            try:\n                from System.Windows.Interop import HwndSource as _HS\n                for src in list(_HS.CurrentSources):\n                    w = getattr(src, 'RootVisual', None)\n                    if w is not None and w.GetType().Name.endswith('Window') and getattr(w, 'IsVisible', False) \\\n                            and w.GetType().Namespace in ('System.Windows',):\n                        log.append(u'wpf window: %s' % w.Title)\n                        w.Close()\n            except Exception:\n                pass\n            quiet[0] = quiet[0] + 1 if len(log) == n0 else 0\n            if quiet[0] >= 2:                                           # e.g. Revit waits for a pick: press Esc\n                quiet[0] = 0\n                log.append(u'Esc')\n                user32.keybd_event(0x1B, 0, 0, 0)\n                user32.keybd_event(0x1B, 0, 2, 0)\n        except Exception as ex:\n            log.append(u'closer: %s' % ex)\n    timer.Tick += tick\n    timer.Start()\n    return timer, log\n\n\nclass _SDLoader(object):\n    \"\"\"imports the button's own modules from the copies inside this graph (adapted while loading)\"\"\"\n    def __init__(self, sources, files):\n        self.sources, self.files = sources, files\n\n    def find_module(self, name, path=None):\n        return self if name in self.sources else None\n\n    def find_spec(self, name, path=None, target=None):\n        if name not in self.sources:\n            return None\n        import importlib.util\n        return importlib.util.spec_from_loader(name, self, origin=self.files.get(name))\n\n    def create_module(self, spec):\n        return None\n\n    def is_package(self, name):\n        return name == 'pyrevit'\n\n    def exec_module(self, module):\n        name = module.__name__\n        module.__file__ = self.files.get(name, name + '.py')\n        if name == 'pyrevit' or name.startswith('pyrevit.'):\n            module.__path__ = []\n        exec(_sdx_compile(self.sources[name], module.__file__, 'exec'), module.__dict__)\n\n    def load_module(self, name):\n        module = _types.ModuleType(name)\n        _sys.modules[name] = module\n        self.exec_module(module)\n        return module\n\n# ======================================================= the graph code\n_SD_MAIN = r'''# -*- coding: utf-8 -*-\n\"\"\"A06 BEP Data - pyRevit button (SD Tools > Project Setup).\nReads the open model (read only - no transaction, nothing is changed) and writes <model>_BEP-model-data.json for the\nISO 19650 BEP generator (BEP_Generator folder). The generator fills every empty project-file field from it: project\nname / number / client / address, site location, base point, survey point, true north, levels, disciplines (from the\ncategories in the model and its loaded links), linked models, Revit version, rooms (COBie spaces) and maintainable\nequipment (asset register / COBie components).\n\n  1 Export model data only\n  2 Export + build the BEP package with an existing project file\n  3 Export + start a new project file from this model, then build\n  4 Settings (generator folder, Python)\n\nWorks in pyRevit IronPython 2.7. The build runs in its own console window, so Revit stays free.\"\"\"\nimport datetime\nimport io\nimport json\nimport os\nimport re\n\nimport clr\nclr.AddReference('RevitAPI')\nclr.AddReference('System')\nfrom Autodesk.Revit.DB import (FilteredElementCollector, BuiltInCategory, BuiltInParameter, Level, ViewSheet, View,\n                               RevitLinkType, RevitLinkInstance, FamilyInstance, ModelPathUtils, XYZ,\n                               FilteredWorksetCollector, WorksetKind)\nfrom System.Diagnostics import Process, ProcessStartInfo\n\ntry:\n    from Autodesk.Revit.DB import SpecTypeId\nexcept ImportError:\n    SpecTypeId = None\n\ntry:\n    text_type = unicode                                   # noqa - IronPython 2\nexcept NameError:\n    text_type = str\n\nTITLE = 'A06 BEP Data'\nFT = 0.3048\nSQFT = 0.09290304\nMAX_ASSETS = 20000\nSETTINGS = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'SD_Tools_A06_bep.json')\nDEFAULT_GEN = os.path.join(os.environ.get('USERPROFILE', ''), 'Downloads', 'pyRevit-Master', 'BEP_Generator')\n\nCOUNT_CATS = ['Walls', 'Doors', 'Windows', 'Roofs', 'Stairs', 'Floors', 'Ceilings', 'Columns', 'StructuralFraming',\n              'StructuralColumns', 'StructuralFoundation', 'DuctCurves', 'DuctTerminal', 'DuctAccessory', 'MechanicalEquipment',\n              'PipeCurves', 'PipeAccessory', 'PlumbingFixtures', 'Sprinklers', 'FireAlarmDevices', 'ElectricalEquipment',\n              'ElectricalFixtures', 'LightingFixtures', 'CableTray', 'Conduit', 'CommunicationDevices', 'SecurityDevices',\n              'DataDevices', 'NurseCallDevices', 'TelephoneDevices', 'Furniture', 'Casework', 'FurnitureSystems', 'Planting',\n              'Hardscape', 'Topography', 'Toposolid', 'Roads', 'SpecialityEquipment', 'MedicalEquipment', 'GenericModel', 'Rooms']\n# Maintainable equipment for the asset register. (category, name filter regex or None = all)\nASSET_CATS = [('MechanicalEquipment', None), ('ElectricalEquipment', None), ('PlumbingFixtures', None),\n              ('SpecialityEquipment', None), ('MedicalEquipment', None),\n              ('DuctAccessory', r'damper'), ('Doors', r'fire|\\bfd\\d|\\bfd\\b|rated'),\n              ('FireAlarmDevices', r'panel|facp'), ('LightingFixtures', r'emergency|exit'),\n              ('GenericModel', r'lift|elevator|escalator|travelator')]\n\n\n# ----------------------------------------------------------------- helpers\ndef txt(v):\n    if v is None:\n        return u''\n    try:\n        return text_type(v)\n    except Exception:\n        return u'?'\n\n\ndef bic(name):\n    return getattr(BuiltInCategory, 'OST_' + name, None)\n\n\ndef type_name(t):\n    if t is None:\n        return u''\n    p = t.get_Parameter(BuiltInParameter.SYMBOL_NAME_PARAM)\n    if p and p.AsString():\n        return p.AsString()\n    try:\n        return t.Name\n    except Exception:\n        return u'?'\n\n\ndef elem_name(e):\n    try:\n        return e.Name\n    except Exception:\n        p = e.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME)\n        return p.AsString() if p else u'?'\n\n\ndef pstr(e, bip):\n    try:\n        p = e.get_Parameter(bip)\n        return txt(p.AsString() or p.AsValueString()) if p else u''\n    except Exception:\n        return u''\n\n\ndef pdbl(e, bip):\n    try:\n        p = e.get_Parameter(bip)\n        return p.AsDouble() if p else None\n    except Exception:\n        return None\n\n\ndef r3(v, f=1.0):\n    return None if v is None else round(v * f, 3)\n\n\ndef count_categories(d):\n    out = {}\n    for name in COUNT_CATS:\n        b = bic(name)\n        if b is None:\n            continue\n        try:\n            n = FilteredElementCollector(d).OfCategory(b).WhereElementIsNotElementType().GetElementCount()\n        except Exception:\n            n = 0\n        if n:\n            out[name] = n\n    return out\n\n\ndef doc_title(d):\n    return re.sub(r'\\.rvt$', '', d.Title or 'Model', flags=re.I)\n\n\n# ----------------------------------------------------------------- collectors\ndef file_info(doc):\n    app = doc.Application\n    info = {'title': doc_title(doc), 'path': doc.PathName or '', 'revit_version': app.VersionNumber,\n            'revit_build': app.VersionBuild, 'workshared': bool(doc.IsWorkshared), 'central_path': ''}\n    if doc.IsWorkshared:\n        try:\n            info['central_path'] = ModelPathUtils.ConvertModelPathToUserVisiblePath(doc.GetWorksharingCentralModelPath())\n        except Exception:\n            pass\n    try:\n        info['length_unit'] = doc.GetUnits().GetFormatOptions(SpecTypeId.Length).GetUnitTypeId().TypeId.split(':')[-1].split('-')[0]\n    except Exception:\n        info['length_unit'] = ''\n    return info\n\n\ndef project_info(doc):\n    pi = doc.ProjectInformation\n    out = {'name': txt(pi.Name), 'number': txt(pi.Number), 'client_name': txt(pi.ClientName), 'address': txt(pi.Address),\n           'building_name': txt(pi.BuildingName), 'author': txt(pi.Author), 'organization': txt(pi.OrganizationName),\n           'status': txt(pi.Status), 'issue_date': txt(pi.IssueDate), 'params': {}}\n    for p in pi.Parameters:\n        try:\n            v = p.AsString() or p.AsValueString()\n            if v:\n                out['params'][txt(p.Definition.Name)] = txt(v)\n        except Exception:\n            pass\n    for k in ('name', 'number', 'client_name', 'address'):      # Revit defaults mean \"not filled\"\n        if out[k] in (u'Project Name', u'Project Number', u'Owner', u'Enter address here', u'Client Name'):\n            out[k] = u''\n    return out\n\n\ndef site_info(doc):\n    try:\n        s = doc.SiteLocation\n        import math\n        return {'place_name': txt(s.PlaceName), 'latitude': round(math.degrees(s.Latitude), 6),\n                'longitude': round(math.degrees(s.Longitude), 6), 'time_zone': s.TimeZone}\n    except Exception:\n        return {}\n\n\ndef coordinates(doc):\n    import math\n    out = {}\n    for cat, key in (('ProjectBasePoint', 'project_base_point'), ('SharedBasePoint', 'survey_point')):\n        b = bic(cat)\n        els = list(FilteredElementCollector(doc).OfCategory(b).WhereElementIsNotElementType()) if b is not None else []\n        if els:\n            e = els[0]\n            out[key] = {'ns_m': r3(pdbl(e, BuiltInParameter.BASEPOINT_NORTHSOUTH_PARAM), FT),\n                        'ew_m': r3(pdbl(e, BuiltInParameter.BASEPOINT_EASTWEST_PARAM), FT),\n                        'elev_m': r3(pdbl(e, BuiltInParameter.BASEPOINT_ELEVATION_PARAM), FT)}\n    try:\n        loc = doc.ActiveProjectLocation\n        pos = loc.GetProjectPosition(XYZ.Zero)\n        out['internal_origin_shared'] = {'ns_m': r3(pos.NorthSouth, FT), 'ew_m': r3(pos.EastWest, FT), 'elev_m': r3(pos.Elevation, FT)}\n        out['angle_to_true_north_deg'] = round(math.degrees(pos.Angle), 4)\n        out['active_location'] = txt(loc.Name)\n    except Exception:\n        pass\n    return out\n\n\ndef levels(doc):\n    out = []\n    for lv in FilteredElementCollector(doc).OfClass(Level):\n        storey = True\n        try:\n            p = lv.get_Parameter(BuiltInParameter.LEVEL_IS_BUILDING_STORY)\n            storey = bool(p.AsInteger()) if p else True\n        except Exception:\n            pass\n        out.append({'name': txt(lv.Name), 'elevation_m': r3(lv.ProjectElevation, FT), 'storey': storey, 'unique_id': lv.UniqueId})\n    out.sort(key=lambda x: x['elevation_m'] or 0)\n    return out\n\n\ndef rooms(doc):\n    out, issues = [], {'unplaced': 0, 'not_enclosed': 0, 'redundant': 0}\n    b = bic('Rooms')\n    for r in FilteredElementCollector(doc).OfCategory(b).WhereElementIsNotElementType():\n        try:\n            if r.Location is None:\n                issues['unplaced'] += 1\n                continue\n            if not r.Area:\n                issues['not_enclosed'] += 1\n                continue\n            out.append({'number': txt(r.Number), 'name': pstr(r, BuiltInParameter.ROOM_NAME),\n                        'level': txt(r.Level.Name) if r.Level else u'', 'area_m2': round(r.Area * SQFT, 2),\n                        'department': pstr(r, BuiltInParameter.ROOM_DEPARTMENT), 'unique_id': r.UniqueId})\n        except Exception:\n            pass\n    return out, issues\n\n\ndef assets(d, source, out):\n    for cat, rx in ASSET_CATS:\n        b = bic(cat)\n        if b is None:\n            continue\n        for e in FilteredElementCollector(d).OfCategory(b).WhereElementIsNotElementType():\n            if len(out) >= MAX_ASSETS:\n                return True\n            if e.GetType().Name != 'FamilyInstance':\n                continue\n            try:\n                sym = e.Symbol\n                fam, typ = txt(sym.FamilyName), type_name(sym)\n                if rx and not re.search(rx, (fam + u' ' + typ).lower()):\n                    continue\n                lvl = u''\n                try:\n                    lv = d.GetElement(e.LevelId)\n                    lvl = txt(lv.Name) if lv else u''\n                except Exception:\n                    pass\n                if not lvl:\n                    lvl = pstr(e, BuiltInParameter.FAMILY_LEVEL_PARAM) or pstr(e, BuiltInParameter.INSTANCE_SCHEDULE_ONLY_LEVEL_PARAM)\n                rn = rname = u''\n                try:\n                    rm = e.Room or e.Space\n                    if rm:\n                        rn, rname = txt(rm.Number), pstr(rm, BuiltInParameter.ROOM_NAME)\n                except Exception:\n                    pass\n                out.append({'category': cat, 'family': fam, 'type': typ, 'mark': pstr(e, BuiltInParameter.ALL_MODEL_MARK),\n                            'level': lvl, 'room_number': rn, 'room_name': rname, 'unique_id': e.UniqueId, 'source': source})\n            except Exception:\n                pass\n    return False\n\n\ndef links(doc, asset_list):\n    out, truncated = [], False\n    inst_by_type = {}\n    for li in FilteredElementCollector(doc).OfClass(RevitLinkInstance):\n        inst_by_type.setdefault(li.GetTypeId().IntegerValue if hasattr(li.GetTypeId(), 'IntegerValue') else str(li.GetTypeId()), []).append(li)\n    for lt in FilteredElementCollector(doc).OfClass(RevitLinkType):\n        key = lt.Id.IntegerValue if hasattr(lt.Id, 'IntegerValue') else str(lt.Id)\n        insts = inst_by_type.get(key, [])\n        loaded = False\n        try:\n            loaded = RevitLinkType.IsLoaded(doc, lt.Id)\n        except Exception:\n            pass\n        rec = {'name': re.sub(r'\\.rvt$', '', elem_name(lt), flags=re.I), 'instances': len(insts), 'loaded': bool(loaded), 'categories': {}}\n        ldoc = None\n        for li in insts:\n            try:\n                ldoc = li.GetLinkDocument()\n            except Exception:\n                ldoc = None\n            if ldoc:\n                break\n        if ldoc:\n            rec['categories'] = count_categories(ldoc)\n            truncated = assets(ldoc, rec['name'], asset_list) or truncated\n        out.append(rec)\n    return out, truncated\n\n\ndef collect(doc):\n    data = {'schema': 'sd-bep-model-data/1', 'exported': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),\n            'file': file_info(doc), 'project_info': project_info(doc), 'site': site_info(doc), 'coordinates': coordinates(doc),\n            'levels': levels(doc), 'categories': count_categories(doc)}\n    data['rooms'], data['room_issues'] = rooms(doc)\n    asset_list = []\n    t1 = assets(doc, data['file']['title'], asset_list)\n    data['links'], t2 = links(doc, asset_list)\n    data['assets'], data['assets_truncated'] = asset_list, bool(t1 or t2)\n    data['grids'] = FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Grids).WhereElementIsNotElementType().GetElementCount()\n    data['phases'] = [txt(p.Name) for p in doc.Phases]\n    data['worksets'] = []\n    if doc.IsWorkshared:\n        try:\n            data['worksets'] = sorted(txt(w.Name) for w in FilteredWorksetCollector(doc).OfKind(WorksetKind.UserWorkset))\n        except Exception:\n            pass\n    data['sheets'] = FilteredElementCollector(doc).OfClass(ViewSheet).GetElementCount()\n    data['views'] = len([v for v in FilteredElementCollector(doc).OfClass(View) if not v.IsTemplate])\n    return data\n\n\n# ----------------------------------------------------------------- files, settings, build\ndef default_path(doc):\n    title = re.sub(r'[\\\\/:*?\"<>|]', '_', doc_title(doc))\n    folder = os.path.dirname(doc.PathName) if doc.PathName else ''\n    if not folder or not os.path.isdir(folder):\n        folder = os.path.join(os.environ.get('USERPROFILE', ''), 'Documents', 'SD_Tools_BEP')\n        if not os.path.isdir(folder):\n            os.makedirs(folder)\n    return os.path.join(folder, title + '_BEP-model-data.json')\n\n\ndef write_json(data, path):\n    with io.open(path, 'w', encoding='utf-8') as f:\n        f.write(txt(json.dumps(data, indent=1, ensure_ascii=True, sort_keys=False)))\n\n\ndef find_python():\n    for d in os.environ.get('PATH', '').split(os.pathsep):\n        exe = os.path.join(d.strip('\"'), 'python.exe')\n        if os.path.isfile(exe) and 'WindowsApps' not in exe:\n            return exe\n    base = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'Python')\n    if os.path.isdir(base):\n        for name in sorted(os.listdir(base), reverse=True):\n            exe = os.path.join(base, name, 'python.exe')\n            if os.path.isfile(exe):\n                return exe\n    return 'python'\n\n\ndef load_settings():\n    s = {}\n    try:\n        with io.open(SETTINGS, encoding='utf-8') as f:\n            s = json.load(f)\n    except Exception:\n        pass\n    s.setdefault('generator_dir', DEFAULT_GEN)\n    s.setdefault('python', find_python())\n    s.setdefault('last_project', '')\n    return s\n\n\ndef save_settings(s):\n    try:\n        d = os.path.dirname(SETTINGS)\n        if not os.path.isdir(d):\n            os.makedirs(d)\n        with io.open(SETTINGS, 'w', encoding='utf-8') as f:\n            f.write(txt(json.dumps(s, indent=1)))\n    except Exception:\n        pass\n\n\ndef generator_ok(s):\n    return os.path.isfile(os.path.join(s['generator_dir'], 'bep_generator.py'))\n\n\ndef run_console(commands, title):\n    \"\"\"Run generator commands in a visible console window (Revit is not blocked). commands = list of arg lists.\"\"\"\n    def q(a):\n        return '\"' + a + '\"'\n    parts = [' '.join(q(a) for a in cmd) for cmd in commands]\n    line = ' && '.join(parts) + ' & echo. & pause'\n    psi = ProcessStartInfo('cmd.exe', '/c \"title ' + title + ' & ' + line + '\"')\n    psi.UseShellExecute = True\n    Process.Start(psi)\n\n\ndef countries(s):\n    folder = os.path.join(s['generator_dir'], 'data', 'countries')\n    out = []\n    for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:\n        if f.endswith('.yaml') and not f.startswith('_'):\n            out.append(f[:-5])\n    return out\n\n\ndef summary(data, path):\n    pi = data['project_info']\n    return (u'Model data written to:\\n{0}\\n\\nProject: {1} ({2})\\nClient: {3}\\nLevels: {4}   Rooms: {5}   Links: {6}\\n'\n            u'Assets read: {7}{8}\\nUnplaced / not enclosed rooms: {9} / {10}').format(\n        path, pi['name'] or u'(Project Name empty)', pi['number'] or u'no number', pi['client_name'] or u'-',\n        len(data['levels']), len(data['rooms']), len(data['links']), len(data['assets']),\n        u' (truncated at {0})'.format(MAX_ASSETS) if data['assets_truncated'] else u'',\n        data['room_issues']['unplaced'], data['room_issues']['not_enclosed'])\n\n\n# =====================================================================\n#  DYNAMO / DYNAMO PLAYER PART  -  A06 BEP DATA FROM MODEL inputs:\n#    0  Output folder       blank = next to the model (same place the A06 button uses)\n#    1  Build the BEP package after the export   (False = only write the model data JSON)\n#    2  BEP project file    the .yaml of this project in BEP_Generator\\projects   (needed only when 1 = True)\n#    3  BEP_Generator folder   blank = the folder saved by the A06 button (4 Settings)\n#  Reads the open model only: no transaction, nothing in the model is changed.\n#  Same engine as SD Tools > Project Setup > A06 BEP Data.\n# =====================================================================\nimport traceback\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\ndoc = globals().get('doc')\nif DYNAMO:\n    try:\n        clr.AddReference('RevitServices')\n        from RevitServices.Persistence import DocumentManager\n        _dyn_doc = DocumentManager.Instance.CurrentDBDocument\n        if _dyn_doc is not None:\n            doc = _dyn_doc\n    except Exception:\n        pass\n    RAW = list(IN)\nelse:\n    RAW = list(globals().get('A06_INPUTS', []))\n\n\ndef _inp(i, default):\n    try:\n        v = RAW[i]\n    except Exception:\n        return default\n    if v is None or (isinstance(v, str) and (not v.strip() or v.strip().lower().startswith('no file selected'))):\n        return default\n    return v\n\n\ndef _flag(i, default):\n    v = _inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y')\n    return bool(v)\n\n\ndef a06_run(doc, folder, build, proj, gen_dir):\n    path = default_path(doc)\n    if folder:\n        if not os.path.isdir(folder):\n            raise Exception('Output folder not found: ' + folder)\n        path = os.path.join(folder, os.path.basename(path))\n    data = collect(doc)\n    write_json(data, path)\n    out = summary(data, path).split('\\n')\n    if not build:\n        return out + ['', 'Model data only. To build the BEP package set input 1 = True and pick the project .yaml in input 2.']\n    s = load_settings()\n    if gen_dir:\n        s['generator_dir'] = gen_dir\n    if not generator_ok(s):\n        return out + ['', 'BEP NOT BUILT: bep_generator.py not found in:', s['generator_dir'],\n                      'Pick the BEP_Generator folder in input 3.']\n    if not proj or not os.path.isfile(proj):\n        return out + ['', 'BEP NOT BUILT: pick the BEP project file (.yaml) in input 2.',\n                      'Project files are in: ' + os.path.join(s['generator_dir'], 'projects')]\n    run_console([[s['python'], os.path.join(s['generator_dir'], 'bep_generator.py'), 'build', proj, '--revit', path]], 'BEP build')\n    return out + ['', 'The BEP build is running in a console window (about a minute with PDFs).',\n                  'Output: ' + os.path.join(s['generator_dir'], 'output')]\n\n\nout = []\ntry:\n    if doc is None:\n        raise Exception('No Revit document.')\n    if doc.IsFamilyDocument:\n        raise Exception('Open a project (not a family) first.')\n    out = a06_run(doc, str(_inp(0, '')).strip(), _flag(1, False), str(_inp(2, '')).strip(), str(_inp(3, '')).strip())\nexcept Exception as ex:\n    out.append('FAILED: ' + str(ex))\n    try:\n        with open(os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'A06_bep_data_log.txt'), 'a') as _f:\n            _f.write(traceback.format_exc() + '\\n')\n    except Exception:\n        pass\nif DYNAMO and not globals().get('NO_DIALOG'):\n    try:\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog\n        td = TaskDialog('A06 BEP Data From Model')\n        td.MainInstruction = 'Failed' if any(l.startswith('FAILED') for l in out) else 'Model data written'\n        td.MainContent = '\\n'.join(out)[:1900]\n        td.GetType().GetMethod('Show', __import__('System').Type.EmptyTypes).Invoke(td, None)\n    except Exception:\n        pass\nOUT = out\n'''\n\n# ---------------------------------------------------------------- run the graph code\nimport io as _io\nimport datetime as _dt\nimport traceback as _tb\n_bi.__revit__ = _DM.Instance.CurrentUIApplication\n_g = {'__name__': '__main__', '__builtins__': _bi, 'IN': globals().get('IN', [])}\n_sdx_closer = _sdx_test_closer()\ntry:\n    exec(_sdx_compile(_SD_MAIN, 'A06_SETUP_BEP_Model_Data_Export_JSON_For_ISO19650_BEP_Generator', 'exec'), _g)\n    OUT = _g.get('OUT')\nexcept SystemExit:\n    OUT = _g.get('OUT')\nexcept Exception:\n    _error = _tb.format_exc()\n    _log = _os.path.join(_os.path.expanduser('~'), 'Documents', 'SD_Tools_Logs')\n    try:\n        if not _os.path.isdir(_log):\n            _os.makedirs(_log)\n        _log = _os.path.join(_log, '%s_%s.txt' % ('A06 BEP Model Data', _dt.datetime.now().strftime('%Y%m%d_%H%M%S')))\n        with _io.open(_log, 'w', encoding='utf-8') as _f:\n            _f.write(_error)\n    except Exception:\n        _log = ''\n    try:\n        from Autodesk.Revit.UI import TaskDialog as _TD\n        _TD.Show('A06 BEP Model Data', ('The tool stopped with an error (nothing more was done).\\nLog: %s\\n\\n%s' % (_log, _error))[-1800:])\n    except Exception:\n        pass\n    OUT = 'ERROR\\n' + _error\nif _sdx_closer:\n    _sdx_closer[0].Stop()\n    OUT = u'%s\\n[test mode] %s' % (OUT, ' | '.join(_sdx_closer[1]))\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "558b079634214e9caf0bad33cf1e3932",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "c97ac7287d3a4925adda1505e6a8ecf3",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f203a4e879264267b42f00a89c59bbc5",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0c3574a98fcb480a89466dfa204786fe",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1cae968409e84a2a8c9cfee47bcc40b2",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6ccdd7b184454c71b727dfaa4b1c8d03",
+          "Name": "OUT",
+          "Description": "Result of the Python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 760.0,
+      "WatchHeight": 520.0,
+      "Id": "aac4c80f28914492bccdf4a21f53c285",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "87d37a1fc5f146b088231b7a7e751197",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "d9dbebab9a41499ba150820a61b062e4",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "58ce606feaea474d92d9a05bbcb4aace",
+      "End": "c97ac7287d3a4925adda1505e6a8ecf3",
+      "Id": "850f55110dd04fa2b55bce069203aff2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "319158ac1a7b4b908d9f47263843bc4f",
+      "End": "f203a4e879264267b42f00a89c59bbc5",
+      "Id": "d65af0a3446b4a19bcbe3ff49fbcbcf7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ae92b851e2df4dbe80be2081622594fb",
+      "End": "0c3574a98fcb480a89466dfa204786fe",
+      "Id": "f4b395046d88407499d13dfb2c16cefa",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f14e2b10a0974d90b2e50c7e59a0a6df",
+      "End": "1cae968409e84a2a8c9cfee47bcc40b2",
+      "Id": "905b2019c574483e98500b7aa8cbbeb6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6ccdd7b184454c71b727dfaa4b1c8d03",
+      "End": "87d37a1fc5f146b088231b7a7e751197",
+      "Id": "097d1fae52a14d92b2ae2fa448877df3",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "d660afe29f6e4dbd92eb964185877c22",
+        "Name": "0  Output folder (blank = next to the model)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "f8e4152299d5444eb66aa8c8383ea01c",
+        "Name": "1  Build the BEP package after the export",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 0
+      },
+      {
+        "Id": "a3442bf915e84b8aa6000bf0070e707f",
+        "Name": "2  BEP project file .yaml (only when 1 = True)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 150
+      },
+      {
+        "Id": "c52fbd27ddcf45ffabe9d6feb6639ce8",
+        "Name": "3  BEP_Generator folder (blank = saved setting)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 300
+      },
+      {
+        "Id": "558b079634214e9caf0bad33cf1e3932",
+        "Name": "A06 BEP DATA ENGINE (reads the model only)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1260.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "aac4c80f28914492bccdf4a21f53c285",
+        "Name": "RESULT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1660.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "e3b689d810144ee1bdfc0ad5f4cc6601",
+        "Title": "1  MODEL DATA (JSON)",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "d660afe29f6e4dbd92eb964185877c22"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 580.0,
+        "Height": 285,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 190,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFB458"
+      },
+      {
+        "Id": "d71e2253ce284e1593ec527d18afc01a",
+        "Title": "2  BEP PACKAGE (optional)",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "f8e4152299d5444eb66aa8c8383ea01c",
+          "a3442bf915e84b8aa6000bf0070e707f",
+          "c52fbd27ddcf45ffabe9d6feb6639ce8"
+        ],
+        "HasNestedGroups": false,
+        "Left": 600.0,
+        "Top": -95.0,
+        "Width": 580.0,
+        "Height": 585,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 490,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "36f25a9902044167bdc6f6f5bdf9ff86",
+        "Title": "HOW TO USE:  press Run - the model data JSON is written next to the model (or in the folder of input 0). Nothing in the model is changed.  To also build the BEP package set 1 = True and pick the project .yaml in 2 (the build runs in its own console window).",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -420.0,
+        "Width": 1600.0,
+        "Height": 260.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -420.0,
+        "InitialHeight": 175.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

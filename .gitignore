@@ -6,3 +6,8 @@ next-env.d.ts
 *.tsbuildinfo
 npm-debug.log*
 .DS_Store
+
+# Inno Setup output (installer .exe built from revit/IandI.extension/setup.iss)
+revit/IandI.extension/Output/
+__pycache__/
+*.pyc

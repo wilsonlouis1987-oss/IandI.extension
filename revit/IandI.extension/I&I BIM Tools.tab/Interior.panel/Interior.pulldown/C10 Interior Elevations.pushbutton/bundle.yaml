@@ -1,0 +1,3 @@
+title: "C10 Interior Elevations"
+tooltip: "Interior elevations for rooms: one marker per room, views A-D (A looks North, clockwise), crop = room + offset, far clip, view template, scale, names, optional sheets + reference picture, editable Preview, Apply = one Undo, xlsx report, rerun rules."
+author: "I&I BIM Engineering Consultant"

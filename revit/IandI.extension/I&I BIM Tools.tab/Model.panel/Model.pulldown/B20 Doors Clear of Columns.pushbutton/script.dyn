@@ -1,0 +1,488 @@
+{
+  "Uuid": "01f8352c-f7ee-4beb-98b9-58571dd66fcd",
+  "IsCustomNode": false,
+  "Description": "OPENINGS CLEAR: doors / windows clashing with columns slide along their wall to the nearest free place",
+  "Name": "B20_MODEL_Doors_Windows_Clear_Of_Columns_Shift_Along_Wall",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "3cea2df3988f4f989eaefceac4224d51",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "330e9921b7624fcbbf230b7fc9b99097",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "VIEW"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "bc5af5251c1943e5acfb2f9fe2f1fa53",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9385e465dc9d412b9f563d00d84c7a16",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "100"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "269e905f88454b12beb256b7a5fc8864",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "cf42430d7a3d4f6fbad53d67ac757713",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "1200"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "5f113778df164967ba1dde09b7d6c428",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "308ee708093b4f8289d2bfeda057ccbd",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "19fd56b01cc24396a0de32889a5044cf",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8e46db7ee41142d088892132bbce52f6",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "1e5377d1962e474f9e0f6fcf6d4d7a7a",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4884492a23fa475894290d5398a44243",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\n# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('B20', 'B', 'B20 Doors Clear of Columns')\n_iandi_licence_check()\n# ---- end of licence check ----\n\n# B20_MODEL_Doors_Windows_Clear_Of_Columns_Shift_Along_Wall  (graph code unchanged below; the layer under this line adapts it to Dynamo CPython3)\n\n# ---------------------------------------------------------------- Dynamo CPython3 compatibility layer\n# The button code below was written for pyRevit (IronPython). Dynamo's CPython3 differs in a few places;\n# this layer adapts them while the code is loaded, so the button logic stays exactly as tested:\n#   XYZ + - * / and unary minus, Element.Name of types / rooms, enum .ToString(), ElementId(int),\n#   List[float], .NET classes made in Python (__namespace__), __revit__, pyRevit forms / script / revit.\nimport ast as _ast\nimport builtins as _bi\nimport os as _os\nimport sys as _sys\nimport time as _time\nimport types as _types\nimport uuid as _uuid\nimport clr as _clr\n_clr.AddReference('RevitAPI')\n_clr.AddReference('RevitAPIUI')\n_clr.AddReference('RevitServices')\nimport System as _System\nfrom Autodesk.Revit import DB as _DB\nfrom RevitServices.Persistence import DocumentManager as _DM\nfrom RevitServices.Transactions import TransactionManager as _TM\n\n\ndef _sdx_add(a, b):\n    try:\n        return a + b\n    except TypeError:\n        if hasattr(a, 'Add') and hasattr(a, 'CrossProduct'):\n            return a.Add(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__iadd__'):\n            return a.__iadd__(b)\n        raise\n\n\ndef _sdx_sub(a, b):\n    try:\n        return a - b\n    except TypeError:\n        if hasattr(a, 'Subtract') and hasattr(a, 'CrossProduct'):\n            return a.Subtract(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__isub__'):\n            return a.__isub__(b)\n        raise\n\n\ndef _sdx_mul(a, b):\n    try:\n        return a * b\n    except TypeError:\n        if hasattr(a, 'Multiply') and hasattr(a, 'CrossProduct'):\n            return a.Multiply(b)\n        if hasattr(b, 'Multiply') and hasattr(b, 'CrossProduct'):\n            return b.Multiply(a)\n        raise\n\n\ndef _sdx_div(a, b):\n    try:\n        return a / b\n    except TypeError:\n        if hasattr(a, 'Divide') and hasattr(a, 'CrossProduct'):\n            return a.Divide(b)\n        raise\n\n\ndef _sdx_neg(a):\n    try:\n        return -a\n    except TypeError:\n        if hasattr(a, 'Negate'):\n            return a.Negate()\n        raise\n\n\ndef _sdx_name(e):\n    try:\n        return e.Name\n    except (AttributeError, TypeError):\n        if isinstance(e, _DB.Element):\n            return _clr.GetClrType(_DB.Element).GetProperty('Name').GetValue(e, None)\n        raise\n\n\ndef _sdx_tostring(v, hint=None, member=None):\n    if member is not None and isinstance(v, int) and not isinstance(v, bool):\n        return member\n    if isinstance(v, int) and not isinstance(v, bool) and hint:\n        for ns in (_DB, _System):\n            cls = getattr(ns, hint, None)\n            if cls is not None:\n                try:\n                    name = _System.Enum.GetName(_clr.GetClrType(cls), v)\n                    if name:\n                        return name\n                except Exception:\n                    pass\n    try:\n        return v.ToString()\n    except AttributeError:\n        return str(v)\n\n\ndef _sdx_eid(v):\n    if isinstance(v, int) and not isinstance(v, bool):\n        return _DB.ElementId(_System.Int64(v))\n    return _DB.ElementId(v)\n\n\ndef _sdx_ns(name):\n    return 'SDDyn_%s_%s' % (name, _uuid.uuid4().hex)\n\n\n_NET_BASE = ('Form', 'UserControl', 'Window', 'Control', 'Panel')\n\n\nclass _SDFix(_ast.NodeTransformer):\n    @staticmethod\n    def _call(fn, args):\n        return _ast.Call(func=_ast.Name(id=fn, ctx=_ast.Load()), args=args, keywords=[])\n\n    @staticmethod\n    def _is_text(n):\n        return (isinstance(n, _ast.Constant) and isinstance(n.value, (str, bytes))) or isinstance(n, _ast.JoinedStr) \\\n            or (isinstance(n, _ast.BinOp) and isinstance(n.op, _ast.Mod))\n\n    def visit_BinOp(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or self._is_text(node.left) or self._is_text(node.right):\n            return node\n        num = lambda n: isinstance(n, _ast.Constant) and isinstance(n.value, (int, float))\n        if num(node.left) and num(node.right):\n            return node\n        return _ast.copy_location(self._call(fn, [node.left, node.right]), node)\n\n    def visit_AugAssign(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or not isinstance(node.target, _ast.Name) or self._is_text(node.value):\n            return node\n        load = _ast.Name(id=node.target.id, ctx=_ast.Load())\n        return _ast.copy_location(_ast.Assign(targets=[node.target], value=self._call(fn, [load, node.value])), node)\n\n    def visit_UnaryOp(self, node):\n        self.generic_visit(node)\n        if isinstance(node.op, _ast.USub) and not isinstance(node.operand, _ast.Constant):\n            return _ast.copy_location(self._call('_sdx_neg', [node.operand]), node)\n        return node\n\n    def visit_Attribute(self, node):\n        self.generic_visit(node)\n        if node.attr == 'Name' and isinstance(node.ctx, _ast.Load):\n            return _ast.copy_location(self._call('_sdx_name', [node.value]), node)\n        return node\n\n    def visit_Call(self, node):\n        f = node.func\n        if isinstance(f, _ast.Attribute) and f.attr == 'ToString' and not node.args and not node.keywords:\n            v = f.value\n            hint = member = None\n            if isinstance(v, _ast.Attribute):\n                if isinstance(v.value, _ast.Name) and v.value.id[:1].isupper() and v.value.id[1:2].islower():\n                    member = v.attr                                     # ViewType.FloorPlan.ToString()\n                else:\n                    hint = v.attr                                       # view.ViewType.ToString()\n            v = self.visit(v)\n            args = [v, _ast.Constant(value=hint), _ast.Constant(value=member)]\n            return _ast.copy_location(self._call('_sdx_tostring', args), node)\n        self.generic_visit(node)\n        name = f.id if isinstance(f, _ast.Name) else (f.attr if isinstance(f, _ast.Attribute) else '')\n        if name == 'ElementId' and len(node.args) == 1 and not node.keywords:\n            return _ast.copy_location(self._call('_sdx_eid', node.args), node)\n        if name == 'compile' and isinstance(f, _ast.Name) and len(node.args) >= 3:\n            return _ast.copy_location(self._call('_sdx_compile', node.args), node)\n        return node\n\n    def visit_Name(self, node):\n        if isinstance(node.ctx, _ast.Load) and node.id in ('unicode', 'basestring', 'long', 'xrange'):\n            return _ast.copy_location(_ast.Name(id={'unicode': '_sdx_str_', 'basestring': '_sdx_str_', 'long': '_sdx_int_',\n                                                   'xrange': '_sdx_range_'}[node.id], ctx=_ast.Load()), node)\n        return node\n\n    def visit_Subscript(self, node):\n        self.generic_visit(node)\n        if isinstance(node.value, _ast.Name) and node.value.id == 'List' and isinstance(node.slice, _ast.Name) \\\n                and node.slice.id == 'float':\n            node.slice = _ast.Name(id='_sdx_Double', ctx=_ast.Load())\n        return node\n\n    def visit_ClassDef(self, node):\n        self.generic_visit(node)\n        names = []\n        for b in node.bases:\n            names.append(b.id if isinstance(b, _ast.Name) else (b.attr if isinstance(b, _ast.Attribute) else ''))\n        net = [n for n in names if n in _NET_BASE or (len(n) > 2 and n[0] == 'I' and n[1].isupper() and n[2].islower())]\n        if not net:\n            return node\n        body = [s for s in node.body if not (isinstance(s, _ast.Assign) and any(\n            isinstance(t, _ast.Name) and t.id == '__namespace__' for t in s.targets))]\n        ns = _ast.Assign(targets=[_ast.Name(id='__namespace__', ctx=_ast.Store())],\n                         value=self._call('_sdx_ns', [_ast.Constant(value=node.name)]))\n        doc = body[:1] if body and isinstance(body[0], _ast.Expr) and isinstance(\n            getattr(body[0], 'value', None), _ast.Constant) else []\n        node.body = doc + [ns] + body[len(doc):] or [_ast.Pass()]\n        _ast.fix_missing_locations(node)\n        return node\n\n\ndef _sdx_compile(source, filename, mode, *rest, **kw):\n    if mode == 'exec' and isinstance(source, str):\n        tree = _ast.parse(source.lstrip('﻿'), filename, 'exec')\n        tree = _ast.fix_missing_locations(_SDFix().visit(tree))\n        return compile(tree, filename, 'exec')\n    return compile(source, filename, mode, *rest, **kw)\n\n\nfor _k, _v in list(globals().items()):\n    if _k.startswith('_sdx_'):\n        setattr(_bi, _k, _v)\n_bi._sdx_Double = _System.Double\n_bi._sdx_str_, _bi._sdx_int_, _bi._sdx_range_ = str, int, range\n\n\ndef _sdx_test_closer():\n    \"\"\"TEST MODE only (environment SD_DYN_TEST=1): every window the tool opens is closed after 2 s, like Cancel\"\"\"\n    if (_System.Environment.GetEnvironmentVariable('SD_DYN_TEST') or '') != '1':\n        return None\n    import ctypes\n    import System.Windows.Forms as _WF\n    user32 = ctypes.windll.user32\n    log = []\n    timer = _WF.Timer()\n    timer.Interval = 2000\n\n    quiet = [0]\n    pre = set()\n    try:\n        for f in list(_WF.Application.OpenForms):\n            pre.add(f.Handle.ToInt64())\n    except Exception:\n        pass\n\n    def tick(s, a):\n        n0 = len(log)\n        if n0 > 14:                                                     # the tool keeps opening windows: stop it\n            timer.Stop()\n            raise RuntimeError('SD test mode: more than 14 windows, stopped')\n        try:\n            for f in list(_WF.Application.OpenForms):\n                if not f.Visible or f.Handle.ToInt64() in pre:\n                    continue\n                log.append(u'window: %s' % f.Text)\n                f.DialogResult = _WF.DialogResult.Cancel\n                f.Close()\n            h = user32.GetForegroundWindow()\n            buf = ctypes.create_unicode_buffer(64)\n            user32.GetClassNameW(h, buf, 64)\n            if buf.value == '#32770':                                   # message box / task dialog\n                t = ctypes.create_unicode_buffer(256)\n                user32.GetWindowTextW(h, t, 256)\n                msg = []\n                c = user32.FindWindowExW(h, 0, 'Static', None)\n                while c and len(msg) < 6:\n                    s = ctypes.create_unicode_buffer(600)\n                    user32.GetWindowTextW(c, s, 600)\n                    if s.value:\n                        msg.append(s.value.replace('\\r', ' ').replace('\\n', ' '))\n                    c = user32.FindWindowExW(h, c, 'Static', None)\n                log.append(u'dialog: %s %s' % (t.value, (u'[' + u' / '.join(msg)[:400] + u']') if msg else u''))\n                user32.PostMessageW(h, 0x0111, 2, 0)                    # Cancel\n                user32.PostMessageW(h, 0x0111, 7, 0)                    # No\n            try:\n                from System.Windows.Interop import HwndSource as _HS\n                for src in list(_HS.CurrentSources):\n                    w = getattr(src, 'RootVisual', None)\n                    if w is not None and w.GetType().Name.endswith('Window') and getattr(w, 'IsVisible', False) \\\n                            and w.GetType().Namespace in ('System.Windows',):\n                        log.append(u'wpf window: %s' % w.Title)\n                        w.Close()\n            except Exception:\n                pass\n            quiet[0] = quiet[0] + 1 if len(log) == n0 else 0\n            if quiet[0] >= 2:                                           # e.g. Revit waits for a pick: press Esc\n                quiet[0] = 0\n                log.append(u'Esc')\n                user32.keybd_event(0x1B, 0, 0, 0)\n                user32.keybd_event(0x1B, 0, 2, 0)\n        except Exception as ex:\n            log.append(u'closer: %s' % ex)\n    timer.Tick += tick\n    timer.Start()\n    return timer, log\n\n\nclass _SDLoader(object):\n    \"\"\"imports the button's own modules from the copies inside this graph (adapted while loading)\"\"\"\n    def __init__(self, sources, files):\n        self.sources, self.files = sources, files\n\n    def find_module(self, name, path=None):\n        return self if name in self.sources else None\n\n    def find_spec(self, name, path=None, target=None):\n        if name not in self.sources:\n            return None\n        import importlib.util\n        return importlib.util.spec_from_loader(name, self, origin=self.files.get(name))\n\n    def create_module(self, spec):\n        return None\n\n    def is_package(self, name):\n        return name == 'pyrevit'\n\n    def exec_module(self, module):\n        name = module.__name__\n        module.__file__ = self.files.get(name, name + '.py')\n        if name == 'pyrevit' or name.startswith('pyrevit.'):\n            module.__path__ = []\n        exec(_sdx_compile(self.sources[name], module.__file__, 'exec'), module.__dict__)\n\n    def load_module(self, name):\n        module = _types.ModuleType(name)\n        _sys.modules[name] = module\n        self.exec_module(module)\n        return module\n\n# ======================================================= the graph code\n_SD_MAIN = r'''# ------------------------------------------------------------------ I&I button windows (added 2026-12-03)\n#  Run from the ribbon button there is no Dynamo window, so without these the user sees nothing at all.\ndef _ii_show(box):\n    \"\"\"box.Show() raises 'No method matches' in Dynamo CPython3 (and was swallowed: no window at all)\"\"\"\n    try:\n        from System import Array, Object, Type\n        return box.GetType().GetMethod('Show', Array[Type]([])).Invoke(box, Array[Object]([]))\n    except Exception as ex:\n        _ii_note('window failed: %s' % ex)\n        raise\n\n\ndef _ii_note(text):\n    \"\"\"why a window did not appear: %APPDATA%\\\\pyRevit\\\\ii_windows_log.txt\"\"\"\n    try:\n        import io, os, time\n        path = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'ii_windows_log.txt')\n        with io.open(path, 'a', encoding='utf-8') as f:\n            f.write(u'%s  %s\\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))\n    except Exception:\n        pass\n\n\ndef _ii_button():\n    \"\"\"True when run from the ribbon button (no visible Dynamo window in this Revit)\"\"\"\n    if globals().get('NO_DIALOG'):\n        return False\n    try:\n        import ctypes, os\n        user, pid, seen = ctypes.windll.user32, os.getpid(), []\n        def look(h, _):\n            owner = ctypes.c_ulong()\n            user.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(owner))\n            if owner.value == pid and user.IsWindowVisible(ctypes.c_void_p(h)):\n                text = ctypes.create_unicode_buffer(200)\n                user.GetWindowTextW(ctypes.c_void_p(h), text, 200)\n                if text.value == 'Dynamo' or text.value.startswith('Dynamo '):\n                    seen.append(1)\n            return True\n        callback = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(look)\n        user.EnumWindows(callback, None)\n        return not seen\n    except Exception:\n        return True\n\n\ndef _ii_apply(values, title, question, switches):\n    \"\"\"a preview-only switch cannot be changed from the button, so ask. Closing the box = preview.\"\"\"\n    if not _ii_button():\n        return values\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = question\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Yes - make the changes')\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, 'Preview only - change nothing')\n        if _ii_show(box) == TaskDialogResult.CommandLink1:\n            changed = list(values)\n            for index in switches:\n                changed[index] = True\n            return changed\n    except Exception as ex:\n        _ii_note('%s: question window: %s' % (title, ex))\n    return values\n\n\ndef _ii_report(title, result, note='', path=None, auto=False):\n    \"\"\"show what the tool did, or what is wrong\"\"\"\n    if not _ii_button():\n        _ii_note('%s: Dynamo window open or test run - no report window' % title)\n        return\n    import os\n    has_file = bool(path) and os.path.isfile(str(path))\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        parts = result if isinstance(result, (list, tuple)) else [result]\n        lines = '\\n'.join(str(p) for p in parts if p is not None).splitlines()\n        bad = any(l.lstrip().startswith(('FAILED', 'STOPPED')) for l in lines)\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = title + ('  -  something is wrong' if bad else '  -  finished')\n        text = '\\n'.join(lines[:30])[:2500] or 'The tool gave no message.'\n        box.MainContent = text + ('\\n\\n' + note if note else '')\n        if len(lines) > 30:\n            box.ExpandedContent = '\\n'.join(lines[30:])[:6000]\n        if has_file and not auto:\n            box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Open the Excel file')\n        if _ii_show(box) == TaskDialogResult.CommandLink1 and has_file and not auto:\n            os.startfile(str(path))\n    except Exception as ex:\n        _ii_note('%s: report window: %s' % (title, ex))\n    if auto and has_file:\n        try:\n            os.startfile(str(path))\n        except Exception as ex:\n            _ii_note('%s: could not open %s: %s' % (title, path, ex))\n# ------------------------------------------------------------------ end of I&I button windows\n\n\nIN = _ii_apply(IN, 'B20 Doors Clear of Columns', 'Move the doors / windows clear of the columns now?', [5])\n\n# -*- coding: utf-8 -*-\n# =====================================================================\n#  B20 DOORS + WINDOWS CLEAR OF COLUMNS   (Revit 2026)   v1\n#  Finds doors / windows whose opening (width + clearance) clashes with a column standing in the same wall at the same\n#  height, and slides them along their wall to the nearest free place:\n#    clear of every column (structural + architectural, any family), of the other openings in that wall and of the\n#    wall ends, and not further than the max shift.  No free place -> not moved, listed as CHECK.\n#  SCOPE  VIEW = doors / windows visible in the open plan,  ALL = the whole model.\n#  Run again = nothing moves once it is clean.  One undo.  PREVIEW (make = False) lists the clashes, moves nothing.\n#  Runs in pyRevit (IronPython 2.7) and Dynamo CPython3.\n# =====================================================================\nimport math, os\n\nimport clr\nclr.AddReference('RevitAPI')\nfrom Autodesk.Revit.DB import *                           # noqa\n\nMMF = 1.0 / 304.8\nLOG = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'B20_openings_log.txt')\n\n\ndef log(msg):\n    try:\n        with open(LOG, 'a') as f:\n            f.write(str(msg) + '\\n')\n    except Exception:\n        pass\n\n\ndef tname(o):\n    try:\n        return o.GetType().Name\n    except Exception:\n        return type(o).__name__\n\n\ndef idv(eid):\n    try:\n        return eid.Value\n    except Exception:\n        return eid.IntegerValue\n\n\ndef open_view(doc, uidoc):\n    try:\n        v = uidoc.ActiveView if uidoc is not None else doc.ActiveView\n    except Exception:\n        v = doc.ActiveView\n    if v is not None and tname(v) == 'ViewPlan' and not v.IsTemplate:\n        return v\n    try:\n        for uv in uidoc.GetOpenUIViews():\n            ov = doc.GetElement(uv.ViewId)\n            if ov is not None and tname(ov) == 'ViewPlan' and not ov.IsTemplate:\n                return ov\n    except Exception:\n        pass\n    return None\n\n\ndef opening_width(fi):\n    for bip in (BuiltInParameter.DOOR_WIDTH, BuiltInParameter.WINDOW_WIDTH, BuiltInParameter.FAMILY_WIDTH_PARAM,\n                BuiltInParameter.FAMILY_ROUGH_WIDTH_PARAM):\n        for src in (fi, fi.Symbol):\n            try:\n                p = src.get_Parameter(bip)\n                if p is not None and p.AsDouble() > 0:\n                    return p.AsDouble() / MMF\n            except Exception:\n                pass\n    for nm in ('Rough Width', 'Width'):\n        for src in (fi, fi.Symbol):\n            try:\n                p = src.LookupParameter(nm)\n                if p is not None and p.AsDouble() > 0:\n                    return p.AsDouble() / MMF\n            except Exception:\n                pass\n    return 900.0\n\n\ndef label(fi):\n    try:\n        m = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).AsString()\n    except Exception:\n        m = ''\n    try:\n        lv = fi.Document.GetElement(fi.LevelId).Name\n    except Exception:\n        lv = ''\n    kind = 'Door' if fi.Category is not None and idv(fi.Category.Id) == int(BuiltInCategory.OST_Doors) else 'Window'\n    return '{0} {1}{2}'.format(kind, m or '#' + str(idv(fi.Id)), ' ({0})'.format(lv) if lv else '')\n\n\ndef columns(doc):\n    \"\"\"[(xmin, ymin, xmax, ymax, zmin, zmax)] mm of every column (structural + architectural)\"\"\"\n    out = []\n    for bic in (BuiltInCategory.OST_StructuralColumns, BuiltInCategory.OST_Columns):\n        for e in FilteredElementCollector(doc).OfCategory(bic).WhereElementIsNotElementType():\n            try:\n                bb = e.get_BoundingBox(None)\n                if bb is not None:\n                    out.append((bb.Min.X / MMF, bb.Min.Y / MMF, bb.Max.X / MMF, bb.Max.Y / MMF, bb.Min.Z / MMF, bb.Max.Z / MMF))\n            except Exception:\n                pass\n    return out\n\n\ndef _merge(iv):\n    iv = sorted(iv)\n    out = []\n    for a, b in iv:\n        if out and a <= out[-1][1]:\n            out[-1] = (out[-1][0], max(out[-1][1], b))\n        else:\n            out.append((a, b))\n    return out\n\n\ndef wall_frame(w):\n    c = w.Location.Curve\n    if tname(c) != 'Line':\n        return None\n    a, b = c.GetEndPoint(0), c.GetEndPoint(1)\n    a2, b2 = (a.X / MMF, a.Y / MMF), (b.X / MMF, b.Y / MMF)\n    L = math.hypot(b2[0] - a2[0], b2[1] - a2[1])\n    if L < 1.0:\n        return None\n    d = ((b2[0] - a2[0]) / L, (b2[1] - a2[1]) / L)\n    return a2, d, L, w.Width / MMF\n\n\ndef blocked_on_wall(fr, cols, z0, z1):\n    \"\"\"intervals along the wall (mm) taken by columns standing in it between heights z0..z1\"\"\"\n    a, d, L, t = fr\n    nrm = (-d[1], d[0])\n    out = []\n    for x0, y0, x1, y1, c0, c1 in cols:\n        if c1 <= z0 + 1 or c0 >= z1 - 1:\n            continue\n        corners = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))\n        ts = [(p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] for p in corners]\n        ns = [(p[0] - a[0]) * nrm[0] + (p[1] - a[1]) * nrm[1] for p in corners]\n        if min(ns) > t / 2.0 + 25 or max(ns) < -t / 2.0 - 25:      # not in this wall\n            continue\n        if max(ts) < -t or min(ts) > L + t:\n            continue\n        out.append((min(ts), max(ts)))\n    return out\n\n\ndef free_spot(t0, half, blocked, lo, hi, max_shift):\n    \"\"\"nearest centre position to t0 where [c-half, c+half] misses every blocked interval, inside [lo, hi]\"\"\"\n    bad = _merge([(a - half, b + half) for a, b in blocked])\n    def ok(c):\n        return lo - 1e-6 <= c <= hi + 1e-6 and all(not (a + 1e-6 < c < b - 1e-6) for a, b in bad)\n    if ok(t0):\n        return t0\n    cands = [lo, hi] + [x for a, b in bad for x in (a, b)]\n    cands = sorted([c for c in cands if ok(c) and abs(c - t0) <= max_shift + 1e-6], key=lambda c: abs(c - t0))\n    return cands[0] if cands else None\n\n\ndef run(doc, uidoc, scope='VIEW', clearance=100.0, max_shift=1200.0, doors=True, windows=True, make=True):\n    clearance, max_shift = float(clearance or 0.0), float(max_shift or 1200.0)\n    view = open_view(doc, uidoc)\n    use_view = str(scope or 'VIEW').strip().upper().startswith('V') and view is not None\n    cats = []\n    if doors:\n        cats.append(BuiltInCategory.OST_Doors)\n    if windows:\n        cats.append(BuiltInCategory.OST_Windows)\n    if not cats:\n        raise Exception('Pick doors and / or windows.')\n    inserts = []\n    for bic in cats:\n        col = FilteredElementCollector(doc, view.Id) if use_view else FilteredElementCollector(doc)\n        for fi in col.OfCategory(bic).WhereElementIsNotElementType():\n            if tname(fi) == 'FamilyInstance' and fi.Host is not None and tname(fi.Host) == 'Wall':\n                inserts.append(fi)\n    cols = columns(doc)\n    out = ['{0} door(s) / window(s) checked in {1} against {2} column(s)'.format(\n        len(inserts), '\"{0}\"'.format(view.Name) if use_view else 'the whole model', len(cols))]\n    by_wall = {}\n    for fi in inserts:\n        by_wall.setdefault(idv(fi.Host.Id), []).append(fi)\n    plan, clash, stuck = [], 0, []\n    for wid, group in by_wall.items():\n        w = group[0].Host\n        fr = wall_frame(w)\n        if fr is None:\n            continue\n        a, d, L, t = fr\n        info = []\n        for fi in group:\n            try:\n                lp = fi.Location.Point\n                bb = fi.get_BoundingBox(None)\n                info.append([fi, (lp.X / MMF - a[0]) * d[0] + (lp.Y / MMF - a[1]) * d[1], opening_width(fi),\n                             bb.Min.Z / MMF if bb else 0.0, bb.Max.Z / MMF if bb else 1e9])\n            except Exception as ex:\n                log('insert: ' + str(ex))\n        for k, (fi, t0, wd, z0, z1) in enumerate(info):\n            colb = blocked_on_wall(fr, cols, z0, z1)\n            half = wd / 2.0 + clearance\n            hit = any(a_ - half < t0 < b_ + half for a_, b_ in colb)\n            if not hit:\n                continue\n            clash += 1\n            others = [(o[1] - o[2] / 2.0 - clearance, o[1] + o[2] / 2.0 + clearance) for j, o in enumerate(info) if j != k]\n            c = free_spot(t0, half, colb + others, half, L - half, max_shift)\n            if c is None:\n                stuck.append(label(fi))\n                continue\n            plan.append((fi, c - t0, d))\n            info[k][1] = c                                  # later openings in this wall see the new place\n    out.append('  {0} clash(es) with a column'.format(clash))\n    if not make:\n        out.insert(0, 'PREVIEW (RUN = False): nothing moved')\n        for fi, dt, d in plan:\n            out.append('  would move {0} by {1:+.0f} mm'.format(label(fi), dt))\n    else:\n        moved = []\n\n        def work():\n            for fi, dt, d in plan:\n                try:\n                    fi.Location.Move(XYZ(d[0] * dt * MMF, d[1] * dt * MMF, 0))\n                    moved.append('  moved {0} by {1:+.0f} mm'.format(label(fi), dt))\n                except Exception as ex:\n                    stuck.append('{0} ({1})'.format(label(fi), str(ex).splitlines()[0][:60]))\n        t = Transaction(doc, 'B20 Doors + windows clear of columns')\n        t.Start()\n        try:\n            work()\n        except Exception:\n            t.RollBack()\n            raise\n        t.Commit()\n        out.insert(0, 'Doors + windows moved clear of columns: {0}'.format(len(moved)))\n        out += moved[:25]\n        if len(moved) > 25:\n            out.append('  ... and {0} more'.format(len(moved) - 25))\n    for s in stuck[:15]:\n        out.append('CHECK no room to move {0} (within {1:.0f} mm) - move the column or the opening by hand'.format(s, max_shift))\n    if not clash:\n        out.append('All clear - no door or window touches a column.')\n    log('\\n'.join(out))\n    return out\n\n\n# =====================================================================\n#  DYNAMO / DYNAMO PLAYER PART  -  inputs:\n#    0  Scope            VIEW = doors / windows in the open plan,  ALL = whole model\n#    1  Clearance mm     100  (gap between opening and column, covers the frame)\n#    2  Max shift mm     1200 (further = not moved, listed to check)\n#    3  Doors            True\n#    4  Windows          True\n#    5  RUN              False = PREVIEW (lists the clashes),  True = move them\n#  Run again = nothing moves once clean.  Ctrl+Z in Revit undoes.\n# =====================================================================\nimport traceback\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\nTM = None\ndoc = globals().get('doc')\nuidoc = globals().get('uidoc')\nif DYNAMO:\n    try:\n        clr.AddReference('RevitServices')\n        from RevitServices.Persistence import DocumentManager\n        from RevitServices.Transactions import TransactionManager\n        _d = DocumentManager.Instance.CurrentDBDocument\n        if _d is not None:\n            doc = _d\n            try:\n                uidoc = DocumentManager.Instance.CurrentUIApplication.ActiveUIDocument\n            except Exception:\n                pass\n            TM = TransactionManager\n    except Exception:\n        pass\n    RAW = list(IN)\nelse:\n    RAW = list(globals().get('OPEN_INPUTS', []))\n\n\ndef _inp(i, default):\n    try:\n        v = RAW[i]\n    except Exception:\n        return default\n    if v is None or (isinstance(v, str) and not v.strip()):\n        return default\n    return v\n\n\ndef _num(i, default):\n    try:\n        return float(str(_inp(i, default)).lower().replace('mm', '').strip())\n    except Exception:\n        return float(default)\n\n\ndef _flag(i, default):\n    v = _inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y')\n    return bool(v)\n\n\nout = []\ntry:\n    if doc is None:\n        raise Exception('No Revit document.')\n    if TM is not None:\n        TM.Instance.ForceCloseTransaction()\n    out = run(doc, uidoc, str(_inp(0, 'VIEW')), _num(1, 100), _num(2, 1200), _flag(3, True), _flag(4, True), _flag(5, False))\nexcept Exception as ex:\n    out.append('FAILED: ' + str(ex))\n    log(traceback.format_exc())\nif DYNAMO and not globals().get('NO_DIALOG'):\n    try:\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog\n        td = TaskDialog('B20 Openings clear')\n        td.MainInstruction = 'Failed' if any(l.startswith('FAILED') for l in out) else (\n            'Preview - nothing moved' if out and out[0].startswith('PREVIEW') else 'Doors + windows clear')\n        td.MainContent = '\\n'.join(out)[:1900]\n        _ii_show(td)\n    except Exception:\n        pass\nOUT = out\n'''\n\n# ---------------------------------------------------------------- run the graph code\nimport io as _io\nimport datetime as _dt\nimport traceback as _tb\n_bi.__revit__ = _DM.Instance.CurrentUIApplication\n_g = {'__name__': '__main__', '__builtins__': _bi, 'IN': globals().get('IN', [])}\n_sdx_closer = _sdx_test_closer()\ntry:\n    exec(_sdx_compile(_SD_MAIN, 'B20_MODEL_Doors_Windows_Clear_Of_Columns_Shift_Along_Wall', 'exec'), _g)\n    OUT = _g.get('OUT')\nexcept SystemExit:\n    OUT = _g.get('OUT')\nexcept Exception:\n    _error = _tb.format_exc()\n    _log = _os.path.join(_os.path.expanduser('~'), 'Documents', 'SD_Tools_Logs')\n    try:\n        if not _os.path.isdir(_log):\n            _os.makedirs(_log)\n        _log = _os.path.join(_log, '%s_%s.txt' % ('B20 Doors Windows Clear', _dt.datetime.now().strftime('%Y%m%d_%H%M%S')))\n        with _io.open(_log, 'w', encoding='utf-8') as _f:\n            _f.write(_error)\n    except Exception:\n        _log = ''\n    try:\n        from Autodesk.Revit.UI import TaskDialog as _TD\n        _TD.Show('B20 Doors Windows Clear', ('The tool stopped with an error (nothing more was done).\\nLog: %s\\n\\n%s' % (_log, _error))[-1800:])\n    except Exception:\n        pass\n    OUT = 'ERROR\\n' + _error\nif _sdx_closer:\n    _sdx_closer[0].Stop()\n    OUT = u'%s\\n[test mode] %s' % (OUT, ' | '.join(_sdx_closer[1]))\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "a4c656d8342d430ba279de0855e3c082",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "80ce88d15c2043d091ce37d256ec4b22",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6a5f39dcebeb443bbbd93f82475362e8",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c93d9e08d1364bc0b0b5532791ad418a",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c41ee37b49bd4990baaa858239aae612",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "eb27d39fd4774d06a8c53365e65ae5e7",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "ec12f01d0a1045a580acc680a1c9b6e5",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "a0c136e3786c4d44a6c1a7e750d46c02",
+          "Name": "OUT",
+          "Description": "Result of the Python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 760.0,
+      "WatchHeight": 520.0,
+      "Id": "099905b02cbd47bab3370319c000a969",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "a246443f1fb84be48316d963fc165149",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "a93980fece024be59932d8825da8de4c",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "330e9921b7624fcbbf230b7fc9b99097",
+      "End": "80ce88d15c2043d091ce37d256ec4b22",
+      "Id": "a46979f64aec4aa7b6ec2374a04a72b4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9385e465dc9d412b9f563d00d84c7a16",
+      "End": "6a5f39dcebeb443bbbd93f82475362e8",
+      "Id": "296628c88bd44e1093a24124d879192d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "cf42430d7a3d4f6fbad53d67ac757713",
+      "End": "c93d9e08d1364bc0b0b5532791ad418a",
+      "Id": "8bad9759c67c420dbe82e2917a47bc4e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "308ee708093b4f8289d2bfeda057ccbd",
+      "End": "c41ee37b49bd4990baaa858239aae612",
+      "Id": "789d8b8fd7ed4d879cc93f6fac68e8a4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8e46db7ee41142d088892132bbce52f6",
+      "End": "eb27d39fd4774d06a8c53365e65ae5e7",
+      "Id": "dfe56ea1ecb54e70bc815e64a85e30db",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4884492a23fa475894290d5398a44243",
+      "End": "ec12f01d0a1045a580acc680a1c9b6e5",
+      "Id": "7998c2b020a64a348dfc53bb264e13c4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a0c136e3786c4d44a6c1a7e750d46c02",
+      "End": "a246443f1fb84be48316d963fc165149",
+      "Id": "25fcced00ce84622aeac7afd4c580bfe",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "3cea2df3988f4f989eaefceac4224d51",
+        "Name": "0  Scope: VIEW / ALL",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "bc5af5251c1943e5acfb2f9fe2f1fa53",
+        "Name": "1  Clearance mm",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 150
+      },
+      {
+        "Id": "269e905f88454b12beb256b7a5fc8864",
+        "Name": "2  Max shift mm",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 300
+      },
+      {
+        "Id": "5f113778df164967ba1dde09b7d6c428",
+        "Name": "3  Doors",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 0
+      },
+      {
+        "Id": "19fd56b01cc24396a0de32889a5044cf",
+        "Name": "4  Windows",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 150
+      },
+      {
+        "Id": "1e5377d1962e474f9e0f6fcf6d4d7a7a",
+        "Name": "5  RUN (False = preview)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 0
+      },
+      {
+        "Id": "a4c656d8342d430ba279de0855e3c082",
+        "Name": "B20 OPENINGS CLEAR ENGINE",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1700.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "099905b02cbd47bab3370319c000a969",
+        "Name": "RESULT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2050.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "4d5b0055a79a43239faac71c9ad329ad",
+        "Title": "1  CHECK",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "3cea2df3988f4f989eaefceac4224d51",
+          "bc5af5251c1943e5acfb2f9fe2f1fa53",
+          "269e905f88454b12beb256b7a5fc8864"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 585,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 490,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFB458"
+      },
+      {
+        "Id": "38bc022beeab4de98e9ceb0876ce9cee",
+        "Title": "2  WHAT TO MOVE",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "5f113778df164967ba1dde09b7d6c428",
+          "19fd56b01cc24396a0de32889a5044cf"
+        ],
+        "HasNestedGroups": false,
+        "Left": 540.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 435,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 340,
+        "TextblockHeight": 85.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "56cb4bee744d4ac7b21dd32f63375225",
+        "Title": "3  RUN",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "1e5377d1962e474f9e0f6fcf6d4d7a7a"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1100.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 285,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 190,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "53ccf4c192f7479fb06d4d2e3d84c537",
+        "Title": "HOW TO USE:  open the plan (or ALL = whole model).  Every door / window whose opening (width + clearance 1) touches a column in the same wall at the same height slides along its wall to the nearest free place - clear of columns, the other openings and the wall ends - not further than 2.  No room = not moved, listed as CHECK.  Works with any column family (B19 or your own).  RUN False = list the clashes only.  Run again = nothing moves once clean.",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -420.0,
+        "Width": 1600.0,
+        "Height": 260.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -420.0,
+        "InitialHeight": 175.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

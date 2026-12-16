@@ -1,0 +1,102 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Scripts List" Width="1180" Height="720" MinWidth="760" MinHeight="420"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False" FontFamily="Segoe UI" FontSize="13"
+        Background="White">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,5"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="12">
+        <!-- top: search + filters -->
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <TextBox x:Name="search_tb" Padding="6,4" VerticalContentAlignment="Center"/>
+                <TextBlock x:Name="search_hint" Text="Search: type a code or word (B36, stairs, wall, tag ...)"
+                           Foreground="#999" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
+                <TextBlock Text="Panel:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="panel_cb" Width="190"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="12,0,0,0">
+                <TextBlock Text="Kind:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="kind_cb" Width="130"/>
+            </StackPanel>
+            <TextBlock x:Name="count_tb" Grid.Column="3" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="#666"/>
+        </Grid>
+        <!-- bottom: buttons -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <Button x:Name="run_b" Content="Run" Background="#1E78E6" Foreground="White" FontWeight="Bold"/>
+                <Button x:Name="folder_b" Content="Open folder"/>
+                <Button x:Name="excel_b" Content="Save list to Excel"/>
+                <Button x:Name="close_b" Content="Close"/>
+            </StackPanel>
+            <TextBlock x:Name="status_tb" VerticalAlignment="Center" Foreground="#666" TextTrimming="CharacterEllipsis"
+                       Text="Double-click a row = Run.   NEW = made in the last 3 days."/>
+        </DockPanel>
+        <!-- middle: tabs with lists -->
+        <TabControl x:Name="tabs">
+            <TabItem x:Name="buttons_tab" Header="Ribbon buttons">
+                <ListView x:Name="buttons_lv" SelectionMode="Single" BorderThickness="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Code" Width="62" DisplayMemberBinding="{Binding Code}"/>
+                            <GridViewColumn Header="Button" Width="230">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Name}"/>
+                                            <Border Background="#F08214" CornerRadius="7" Padding="5,0" Margin="6,0,0,0"
+                                                    Visibility="{Binding NewVisible}">
+                                                <TextBlock Text="NEW" Foreground="White" FontSize="10" FontWeight="Bold"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Panel" Width="160" DisplayMemberBinding="{Binding Panel}"/>
+                            <GridViewColumn Header="Kind" Width="90" DisplayMemberBinding="{Binding Kind}"/>
+                            <GridViewColumn Header="What it does" Width="560" DisplayMemberBinding="{Binding Tip}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </TabItem>
+            <TabItem x:Name="library_tab" Header="Library scripts .dyn">
+                <ListView x:Name="library_lv" SelectionMode="Single" BorderThickness="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Code" Width="62" DisplayMemberBinding="{Binding Code}"/>
+                            <GridViewColumn Header="Graph" Width="430">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Name}"/>
+                                            <Border Background="#F08214" CornerRadius="7" Padding="5,0" Margin="6,0,0,0"
+                                                    Visibility="{Binding NewVisible}">
+                                                <TextBlock Text="NEW" Foreground="White" FontSize="10" FontWeight="Bold"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Stage" Width="90" DisplayMemberBinding="{Binding Panel}"/>
+                            <GridViewColumn Header="Button on this tab" Width="200" DisplayMemberBinding="{Binding Kind}"/>
+                            <GridViewColumn Header="Folder" Width="240" DisplayMemberBinding="{Binding Tip}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

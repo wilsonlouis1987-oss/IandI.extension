@@ -68,8 +68,8 @@ The API routes use Netlify Blobs, which only exists on Netlify. To run them loca
    itself once the record works (minutes to a few hours).
 6. **Razorpay webhook:** Razorpay → *Settings* → *Webhooks* → `https://store.i-and-i-bim.com/api/razorpay-webhook`, event
    `payment.captured`, secret = `RAZORPAY_WEBHOOK_SECRET`.
-7. **Revit extension:** in `lib/iilic_core.py` set `SERVER = u'https://store.i-and-i-bim.com'` and `PUBLIC_KEY_XML` to the
-   contents of `public_key.xml`, then build the installer.
+7. **Revit extension:** in `revit/IandI.extension/lib/iilic_core.py` (`SERVER` already points here) set `PUBLIC_KEY_XML` to
+   the contents of `public_key.xml`, then build the installer (GitHub *Actions → Build Revit installer*).
 8. **Installer download:** put it at `public/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe` (the Download buttons link
    there) and push.
 9. **Test purchase** in Razorpay Test mode on `/buy`: the key email should arrive within a minute; activate it in Revit,

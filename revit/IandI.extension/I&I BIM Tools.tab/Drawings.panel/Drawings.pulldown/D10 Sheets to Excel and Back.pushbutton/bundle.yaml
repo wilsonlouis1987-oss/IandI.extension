@@ -1,0 +1,3 @@
+title: "D10 Sheets to Excel and Back"
+tooltip: "SHEETS <-> EXCEL: export every sheet (number, name, title block, editable sheet parameters, views on sheet) to Excel; edit it; import it back - renumber / rename (swaps OK), parameters, title blocks, new sheets. Never deletes sheets"
+author: "I&I BIM Engineering Consultant"

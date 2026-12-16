@@ -1,0 +1,3 @@
+title: "A06 BEP Data from Model"
+tooltip: "BEP DATA: reads the open model (read only) - project information, site, base / survey point, true north, levels, rooms, links, worksets, element counts and maintainable equipment - into <model>_BEP-model-data.json for the ISO 19650 BEP generator; can start the BEP build"
+author: "I&I BIM Engineering Consultant"

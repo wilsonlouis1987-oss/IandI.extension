@@ -1,0 +1,3 @@
+title: "D20 Colour Pattern Manager"
+tooltip: "Selected Element Colour and Pattern Manager: surface / cut pattern + colour, line colour / weight / pattern, transparency, halftone for the selected elements. Modes: element override (default, active view), material update (warns first), view filter standard (asks first). Preview, Apply = one Undo, Reset, xlsx report, pattern mapping per project + building."
+author: "I&I BIM Engineering Consultant"

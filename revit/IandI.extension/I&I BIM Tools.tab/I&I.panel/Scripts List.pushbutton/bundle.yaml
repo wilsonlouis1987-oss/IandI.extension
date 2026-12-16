@@ -1,0 +1,3 @@
+title: "Scripts List"
+tooltip: "Scripts List - every button of this tab (and the Dynamo library) in one searchable list. Run any of them from here. The list is read from the button folders each time you click, so new scripts / buttons appear by themselves. Reads files only; Run starts the chosen button exactly as its ribbon button does."
+author: "I&I BIM Engineering Consultant"

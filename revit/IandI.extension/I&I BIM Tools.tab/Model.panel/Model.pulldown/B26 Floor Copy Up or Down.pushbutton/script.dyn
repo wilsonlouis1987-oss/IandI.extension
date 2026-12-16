@@ -1,0 +1,1087 @@
+{
+  "Uuid": "071af772-953e-4c3b-84b8-957fc85c938d",
+  "IsCustomNode": false,
+  "Description": "FLOOR COPY: copies the elements of one floor to the floors above or below - all elements or floors, walls, doors + windows, columns + beams, structural, furniture, MEP, or the selection - with duplicate check, vertical offset and a copied / skipped / failed report",
+  "Name": "B26_MODEL_Floor_Copy_Elements_To_Levels_Above_Or_Below_All_Or_By_Category",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.Levels, DSRevitNodesUI",
+      "SelectedIndex": -1,
+      "SelectedString": "",
+      "Id": "9c4bb54ff1144fe6af277c99065062fd",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f3b2f6480bc4468aacde9107cff411c9",
+          "Name": "Levels",
+          "Description": "The selected Levels",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select a level in the active document"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "e5ad0f50cc8540a0b967ed310ec24eef",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "1f89739a0cd647f187758c145bb59b2a",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "0acea0bd45af45258a8987902d6a5d5a",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7e2ad3223acd4e978361881bf7175892",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "761e7a96bb8d4e259148f20c5fd00987",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a91fcb086337411fb2c66ffd9dda9ed6",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "NEXT"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "3f597378331b4e56b692c76ee671d45e",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "77abf2d98b324d12b42ab36af801f1a9",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "a6ebf2a888bd4a058acc9adcd584461b",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "5c335adce9554a8cbedd5535ee5b1806",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "0d6e720b61894c1dbe716a67610b7e6d",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "22a2337bbd084acf8561a7c246e26a0d",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "d76a65f78c2b47698a2e7163ce4ca7ab",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "0049734d38254118b468051e859eb61b",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "87ad9653d0ef4737aeacefffb8090bcb",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "bab315b5f27d4d43b88e7ab11ec58582",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "37f7eb42af164aa2be7b8211f07bae30",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4c901945aaaf4da3bb99c570fd1ae458",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "1e95cd852d6c48208797e244236651f1",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "18a31d9e965b4534aa3b42966787f745",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "567345e41ebc44a8907b626d9b20e110",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a5eed0586416428b922d93341c38d70b",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "8a1f386d7f8c4e43ad8222f6c3817699",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "b602bd31acb04f0482c0903bdfe0f96a",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "bce13578a3074e8e8bbc79b1c0c920cc",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8862197506e44385871196caa6dba187",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "ad1bff9b67d54aca981df56359789a5e",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a85f6858501041349c7f7875786a269c",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "349bd5b1841b4525832ac1506bfbd513",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "570cc0418fd24bedaa59e75506729edc",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "82dd9b760e7d4b7bac553641fb56512d",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4a9e2491b793429face043302f5289d0",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "0"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "583fee62df304b1e932e02d0dece0341",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "49b0e3077ccc4bd59b0f613ee9b29713",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "SKIP"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "0e3681909d774222b57a9a533a93a3c1",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c91d489e87a548719e04a56b797ddf57",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\n# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('B26', 'B', 'B26 Floor Copy Up or Down')\n_iandi_licence_check()\n# ---- end of licence check ----\n\n# B26_MODEL_Floor_Copy_Elements_To_Levels_Above_Or_Below_All_Or_By_Category  (graph code unchanged below; the layer under this line adapts it to Dynamo CPython3)\n\n# ---------------------------------------------------------------- Dynamo CPython3 compatibility layer\n# The button code below was written for pyRevit (IronPython). Dynamo's CPython3 differs in a few places;\n# this layer adapts them while the code is loaded, so the button logic stays exactly as tested:\n#   XYZ + - * / and unary minus, Element.Name of types / rooms, enum .ToString(), ElementId(int),\n#   List[float], .NET classes made in Python (__namespace__), __revit__, pyRevit forms / script / revit.\nimport ast as _ast\nimport builtins as _bi\nimport os as _os\nimport sys as _sys\nimport time as _time\nimport types as _types\nimport uuid as _uuid\nimport clr as _clr\n_clr.AddReference('RevitAPI')\n_clr.AddReference('RevitAPIUI')\n_clr.AddReference('RevitServices')\nimport System as _System\nfrom Autodesk.Revit import DB as _DB\nfrom RevitServices.Persistence import DocumentManager as _DM\nfrom RevitServices.Transactions import TransactionManager as _TM\n\n\ndef _sdx_add(a, b):\n    try:\n        return a + b\n    except TypeError:\n        if hasattr(a, 'Add') and hasattr(a, 'CrossProduct'):\n            return a.Add(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__iadd__'):\n            return a.__iadd__(b)\n        raise\n\n\ndef _sdx_sub(a, b):\n    try:\n        return a - b\n    except TypeError:\n        if hasattr(a, 'Subtract') and hasattr(a, 'CrossProduct'):\n            return a.Subtract(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__isub__'):\n            return a.__isub__(b)\n        raise\n\n\ndef _sdx_mul(a, b):\n    try:\n        return a * b\n    except TypeError:\n        if hasattr(a, 'Multiply') and hasattr(a, 'CrossProduct'):\n            return a.Multiply(b)\n        if hasattr(b, 'Multiply') and hasattr(b, 'CrossProduct'):\n            return b.Multiply(a)\n        raise\n\n\ndef _sdx_div(a, b):\n    try:\n        return a / b\n    except TypeError:\n        if hasattr(a, 'Divide') and hasattr(a, 'CrossProduct'):\n            return a.Divide(b)\n        raise\n\n\ndef _sdx_neg(a):\n    try:\n        return -a\n    except TypeError:\n        if hasattr(a, 'Negate'):\n            return a.Negate()\n        raise\n\n\ndef _sdx_name(e):\n    try:\n        return e.Name\n    except (AttributeError, TypeError):\n        if isinstance(e, _DB.Element):\n            return _clr.GetClrType(_DB.Element).GetProperty('Name').GetValue(e, None)\n        raise\n\n\ndef _sdx_tostring(v, hint=None, member=None):\n    if member is not None and isinstance(v, int) and not isinstance(v, bool):\n        return member\n    if isinstance(v, int) and not isinstance(v, bool) and hint:\n        for ns in (_DB, _System):\n            cls = getattr(ns, hint, None)\n            if cls is not None:\n                try:\n                    name = _System.Enum.GetName(_clr.GetClrType(cls), v)\n                    if name:\n                        return name\n                except Exception:\n                    pass\n    try:\n        return v.ToString()\n    except AttributeError:\n        return str(v)\n\n\ndef _sdx_eid(v):\n    if isinstance(v, int) and not isinstance(v, bool):\n        return _DB.ElementId(_System.Int64(v))\n    return _DB.ElementId(v)\n\n\ndef _sdx_ns(name):\n    return 'SDDyn_%s_%s' % (name, _uuid.uuid4().hex)\n\n\n_NET_BASE = ('Form', 'UserControl', 'Window', 'Control', 'Panel')\n\n\nclass _SDFix(_ast.NodeTransformer):\n    @staticmethod\n    def _call(fn, args):\n        return _ast.Call(func=_ast.Name(id=fn, ctx=_ast.Load()), args=args, keywords=[])\n\n    @staticmethod\n    def _is_text(n):\n        return (isinstance(n, _ast.Constant) and isinstance(n.value, (str, bytes))) or isinstance(n, _ast.JoinedStr) \\\n            or (isinstance(n, _ast.BinOp) and isinstance(n.op, _ast.Mod))\n\n    def visit_BinOp(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or self._is_text(node.left) or self._is_text(node.right):\n            return node\n        num = lambda n: isinstance(n, _ast.Constant) and isinstance(n.value, (int, float))\n        if num(node.left) and num(node.right):\n            return node\n        return _ast.copy_location(self._call(fn, [node.left, node.right]), node)\n\n    def visit_AugAssign(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or not isinstance(node.target, _ast.Name) or self._is_text(node.value):\n            return node\n        load = _ast.Name(id=node.target.id, ctx=_ast.Load())\n        return _ast.copy_location(_ast.Assign(targets=[node.target], value=self._call(fn, [load, node.value])), node)\n\n    def visit_UnaryOp(self, node):\n        self.generic_visit(node)\n        if isinstance(node.op, _ast.USub) and not isinstance(node.operand, _ast.Constant):\n            return _ast.copy_location(self._call('_sdx_neg', [node.operand]), node)\n        return node\n\n    def visit_Attribute(self, node):\n        self.generic_visit(node)\n        if node.attr == 'Name' and isinstance(node.ctx, _ast.Load):\n            return _ast.copy_location(self._call('_sdx_name', [node.value]), node)\n        return node\n\n    def visit_Call(self, node):\n        f = node.func\n        if isinstance(f, _ast.Attribute) and f.attr == 'ToString' and not node.args and not node.keywords:\n            v = f.value\n            hint = member = None\n            if isinstance(v, _ast.Attribute):\n                if isinstance(v.value, _ast.Name) and v.value.id[:1].isupper() and v.value.id[1:2].islower():\n                    member = v.attr                                     # ViewType.FloorPlan.ToString()\n                else:\n                    hint = v.attr                                       # view.ViewType.ToString()\n            v = self.visit(v)\n            args = [v, _ast.Constant(value=hint), _ast.Constant(value=member)]\n            return _ast.copy_location(self._call('_sdx_tostring', args), node)\n        self.generic_visit(node)\n        name = f.id if isinstance(f, _ast.Name) else (f.attr if isinstance(f, _ast.Attribute) else '')\n        if name == 'ElementId' and len(node.args) == 1 and not node.keywords:\n            return _ast.copy_location(self._call('_sdx_eid', node.args), node)\n        if name == 'compile' and isinstance(f, _ast.Name) and len(node.args) >= 3:\n            return _ast.copy_location(self._call('_sdx_compile', node.args), node)\n        return node\n\n    def visit_Name(self, node):\n        if isinstance(node.ctx, _ast.Load) and node.id in ('unicode', 'basestring', 'long', 'xrange'):\n            return _ast.copy_location(_ast.Name(id={'unicode': '_sdx_str_', 'basestring': '_sdx_str_', 'long': '_sdx_int_',\n                                                   'xrange': '_sdx_range_'}[node.id], ctx=_ast.Load()), node)\n        return node\n\n    def visit_Subscript(self, node):\n        self.generic_visit(node)\n        if isinstance(node.value, _ast.Name) and node.value.id == 'List' and isinstance(node.slice, _ast.Name) \\\n                and node.slice.id == 'float':\n            node.slice = _ast.Name(id='_sdx_Double', ctx=_ast.Load())\n        return node\n\n    def visit_ClassDef(self, node):\n        self.generic_visit(node)\n        names = []\n        for b in node.bases:\n            names.append(b.id if isinstance(b, _ast.Name) else (b.attr if isinstance(b, _ast.Attribute) else ''))\n        net = [n for n in names if n in _NET_BASE or (len(n) > 2 and n[0] == 'I' and n[1].isupper() and n[2].islower())]\n        if not net:\n            return node\n        body = [s for s in node.body if not (isinstance(s, _ast.Assign) and any(\n            isinstance(t, _ast.Name) and t.id == '__namespace__' for t in s.targets))]\n        ns = _ast.Assign(targets=[_ast.Name(id='__namespace__', ctx=_ast.Store())],\n                         value=self._call('_sdx_ns', [_ast.Constant(value=node.name)]))\n        doc = body[:1] if body and isinstance(body[0], _ast.Expr) and isinstance(\n            getattr(body[0], 'value', None), _ast.Constant) else []\n        node.body = doc + [ns] + body[len(doc):] or [_ast.Pass()]\n        _ast.fix_missing_locations(node)\n        return node\n\n\ndef _sdx_compile(source, filename, mode, *rest, **kw):\n    if mode == 'exec' and isinstance(source, str):\n        tree = _ast.parse(source.lstrip('﻿'), filename, 'exec')\n        tree = _ast.fix_missing_locations(_SDFix().visit(tree))\n        return compile(tree, filename, 'exec')\n    return compile(source, filename, mode, *rest, **kw)\n\n\nfor _k, _v in list(globals().items()):\n    if _k.startswith('_sdx_'):\n        setattr(_bi, _k, _v)\n_bi._sdx_Double = _System.Double\n_bi._sdx_str_, _bi._sdx_int_, _bi._sdx_range_ = str, int, range\n\n\ndef _sdx_test_closer():\n    \"\"\"TEST MODE only (environment SD_DYN_TEST=1): every window the tool opens is closed after 2 s, like Cancel\"\"\"\n    if (_System.Environment.GetEnvironmentVariable('SD_DYN_TEST') or '') != '1':\n        return None\n    import ctypes\n    import System.Windows.Forms as _WF\n    user32 = ctypes.windll.user32\n    log = []\n    timer = _WF.Timer()\n    timer.Interval = 2000\n\n    quiet = [0]\n    pre = set()\n    try:\n        for f in list(_WF.Application.OpenForms):\n            pre.add(f.Handle.ToInt64())\n    except Exception:\n        pass\n\n    def tick(s, a):\n        n0 = len(log)\n        if n0 > 14:                                                     # the tool keeps opening windows: stop it\n            timer.Stop()\n            raise RuntimeError('SD test mode: more than 14 windows, stopped')\n        try:\n            for f in list(_WF.Application.OpenForms):\n                if not f.Visible or f.Handle.ToInt64() in pre:\n                    continue\n                log.append(u'window: %s' % f.Text)\n                f.DialogResult = _WF.DialogResult.Cancel\n                f.Close()\n            h = user32.GetForegroundWindow()\n            buf = ctypes.create_unicode_buffer(64)\n            user32.GetClassNameW(h, buf, 64)\n            if buf.value == '#32770':                                   # message box / task dialog\n                t = ctypes.create_unicode_buffer(256)\n                user32.GetWindowTextW(h, t, 256)\n                msg = []\n                c = user32.FindWindowExW(h, 0, 'Static', None)\n                while c and len(msg) < 6:\n                    s = ctypes.create_unicode_buffer(600)\n                    user32.GetWindowTextW(c, s, 600)\n                    if s.value:\n                        msg.append(s.value.replace('\\r', ' ').replace('\\n', ' '))\n                    c = user32.FindWindowExW(h, c, 'Static', None)\n                log.append(u'dialog: %s %s' % (t.value, (u'[' + u' / '.join(msg)[:400] + u']') if msg else u''))\n                user32.PostMessageW(h, 0x0111, 2, 0)                    # Cancel\n                user32.PostMessageW(h, 0x0111, 7, 0)                    # No\n            try:\n                from System.Windows.Interop import HwndSource as _HS\n                for src in list(_HS.CurrentSources):\n                    w = getattr(src, 'RootVisual', None)\n                    if w is not None and w.GetType().Name.endswith('Window') and getattr(w, 'IsVisible', False) \\\n                            and w.GetType().Namespace in ('System.Windows',):\n                        log.append(u'wpf window: %s' % w.Title)\n                        w.Close()\n            except Exception:\n                pass\n            quiet[0] = quiet[0] + 1 if len(log) == n0 else 0\n            if quiet[0] >= 2:                                           # e.g. Revit waits for a pick: press Esc\n                quiet[0] = 0\n                log.append(u'Esc')\n                user32.keybd_event(0x1B, 0, 0, 0)\n                user32.keybd_event(0x1B, 0, 2, 0)\n        except Exception as ex:\n            log.append(u'closer: %s' % ex)\n    timer.Tick += tick\n    timer.Start()\n    return timer, log\n\n\nclass _SDLoader(object):\n    \"\"\"imports the button's own modules from the copies inside this graph (adapted while loading)\"\"\"\n    def __init__(self, sources, files):\n        self.sources, self.files = sources, files\n\n    def find_module(self, name, path=None):\n        return self if name in self.sources else None\n\n    def find_spec(self, name, path=None, target=None):\n        if name not in self.sources:\n            return None\n        import importlib.util\n        return importlib.util.spec_from_loader(name, self, origin=self.files.get(name))\n\n    def create_module(self, spec):\n        return None\n\n    def is_package(self, name):\n        return name == 'pyrevit'\n\n    def exec_module(self, module):\n        name = module.__name__\n        module.__file__ = self.files.get(name, name + '.py')\n        if name == 'pyrevit' or name.startswith('pyrevit.'):\n            module.__path__ = []\n        exec(_sdx_compile(self.sources[name], module.__file__, 'exec'), module.__dict__)\n\n    def load_module(self, name):\n        module = _types.ModuleType(name)\n        _sys.modules[name] = module\n        self.exec_module(module)\n        return module\n\n# ======================================================= the graph code\n_SD_MAIN = r'''# -*- coding: utf-8 -*-\n# =====================================================================\n#  B26 FLOOR COPY  -  copy the elements of one floor to other floors   (Revit 2026)   v1\n#  Source level -> one or many target levels, UP (floors above) or DOWN (floors below), same X,Y, moved by the\n#  level difference (+ optional vertical offset).\n#  What travels: all elements, or floors / walls / doors + windows / columns + beams / structural / furniture +\n#  fixtures / MEP / stairs + railings / ceilings + roofs / rooms, or only the elements you selected.\n#    * doors + windows travel WITH their wall; if only the door is copied and the same wall already stands on the\n#      target level, the door is placed on that wall; otherwise it is skipped and reported (never an orphan)\n#    * duplicate check: same category + same type at the same place on the target = already there -> skipped\n#    * copies are moved onto the target level (base / top level, offsets), then height and level are checked\n#    * Check only = does the work, reports it, rolls everything back.  One transaction group = one Ctrl+Z.\n#    * nothing is ever deleted and no parameter of the copy is used as a tag (Comments stay as they are)\n#  Runs in pyRevit (IronPython 2.7) and Dynamo CPython3.  No XYZ operators, no f-strings.\n#  Engine grown from B23 Copy To Levels Above.\n# =====================================================================\nimport math, os, re\n\ntry:\n    import clr\n    clr.AddReference('RevitAPI')\n    from Autodesk.Revit.DB import *                           # noqa\n    clr.AddReference('System')\n    import System\n    from System.Collections.Generic import List\n    from Autodesk.Revit.DB.Structure import StructuralType\n    REVIT = True\nexcept Exception:                                             # plain Python: only the pure logic is usable (tests)\n    REVIT = False\n\nLOG = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'B26_floor_copy_log.txt')\nTITLE = 'B26 Floor Copy'\n\n# key, label, built-in categories\nKEYCATS = [\n    ('FLOORS', 'Floors', ['OST_Floors']),\n    ('WALLS', 'Walls', ['OST_Walls']),\n    ('DOORS', 'Doors', ['OST_Doors']),\n    ('WINDOWS', 'Windows', ['OST_Windows']),\n    ('COLUMNS', 'Columns (architectural)', ['OST_Columns']),\n    ('SCOLUMNS', 'Structural columns', ['OST_StructuralColumns']),\n    ('BEAMS', 'Beams', ['OST_StructuralFraming']),\n    ('FOUND', 'Foundations', ['OST_StructuralFoundation']),\n    ('STRUCT', 'Other structural', ['OST_StructuralTruss', 'OST_StructuralStiffener', 'OST_StructConnections',\n                                    'OST_StructuralFramingSystem']),\n    ('FURN', 'Furniture and fixtures', ['OST_Furniture', 'OST_FurnitureSystems', 'OST_Casework', 'OST_PlumbingFixtures',\n                                        'OST_SpecialityEquipment', 'OST_LightingFixtures', 'OST_ElectricalFixtures',\n                                        'OST_Entourage', 'OST_Planting', 'OST_FoodServiceEquipment',\n                                        'OST_MedicalEquipment', 'OST_Signage', 'OST_AudioVisualDevices']),\n    ('MEP', 'MEP', ['OST_DuctCurves', 'OST_DuctFitting', 'OST_DuctAccessory', 'OST_DuctTerminal', 'OST_FlexDuctCurves',\n                    'OST_PipeCurves', 'OST_PipeFitting', 'OST_PipeAccessory', 'OST_FlexPipeCurves',\n                    'OST_MechanicalEquipment', 'OST_PlumbingEquipment', 'OST_Sprinklers', 'OST_CableTray',\n                    'OST_CableTrayFitting', 'OST_Conduit', 'OST_ConduitFitting', 'OST_ElectricalEquipment',\n                    'OST_LightingDevices', 'OST_DataDevices', 'OST_FireAlarmDevices', 'OST_CommunicationDevices',\n                    'OST_SecurityDevices', 'OST_NurseCallDevices', 'OST_TelephoneDevices', 'OST_FireProtection',\n                    'OST_MechanicalControlDevices']),\n    ('STAIRS', 'Stairs', ['OST_Stairs']),\n    ('RAILINGS', 'Railings', ['OST_StairsRailing']),\n    ('CEILINGS', 'Ceilings', ['OST_Ceilings']),\n    ('ROOFS', 'Roofs', ['OST_Roofs']),\n    ('ROOMS', 'Rooms', ['OST_Rooms']),\n    ('GENERIC', 'Generic models', ['OST_GenericModel']),\n    ('GROUPS', 'Model groups', ['OST_IOSModelGroups']),\n    ('OTHER', 'Other model elements', []),\n]\nLABEL = dict((c[0], c[1]) for c in KEYCATS)\nALL_KEYS = [c[0] for c in KEYCATS]\n\n# what the user ticks: option key, label, element keys it switches on (None = special)\nOPTIONS = [\n    ('ALL', 'All elements', list(ALL_KEYS)),\n    ('FLOORS', 'Floors', ['FLOORS']),\n    ('WALLS', 'Walls (curtain walls too)', ['WALLS']),\n    ('DOORWIN', 'Doors and windows', ['DOORS', 'WINDOWS']),\n    ('COLBEAM', 'Columns and beams', ['COLUMNS', 'SCOLUMNS', 'BEAMS']),\n    ('STRUCT', 'Structural elements', ['SCOLUMNS', 'BEAMS', 'FOUND', 'STRUCT']),\n    ('FURN', 'Furniture and fixtures', ['FURN']),\n    ('MEP', 'MEP elements', ['MEP']),\n    ('STAIRS', 'Stairs and railings', ['STAIRS', 'RAILINGS']),\n    ('CEILROOF', 'Ceilings and roofs', ['CEILINGS', 'ROOFS']),\n    ('ROOMS', 'Rooms', ['ROOMS']),\n    ('SELECTED', 'Only the elements I selected', None),\n]\nOPTION_KEYS = [o[0] for o in OPTIONS]\nOPTION_LABEL = dict((o[0], o[1]) for o in OPTIONS)\n\n# model categories that never travel on their own (datum, links, parts of other elements ...)\nDENY = ['OST_Levels', 'OST_Grids', 'OST_RvtLinks', 'OST_Cameras', 'OST_CLines', 'OST_VolumeOfInterest',\n        'OST_ShaftOpening', 'OST_CurtainWallPanels', 'OST_CurtainWallMullions', 'OST_CurtainGrids', 'OST_CurtaSystem',\n        'OST_StairsRuns', 'OST_StairsLandings', 'OST_StairsStringerCarriage', 'OST_StairsSupports',\n        'OST_RailingTopRail', 'OST_RailingHandRail', 'OST_StairsRailingBaluster', 'OST_RailingSupport',\n        'OST_RailingTermination', 'OST_Areas', 'OST_Topography', 'OST_Toposolid', 'OST_Site', 'OST_Parts', 'OST_Lines',\n        'OST_ProjectBasePoint', 'OST_SharedBasePoint', 'OST_MEPSpaces', 'OST_HVAC_Zones', 'OST_DuctInsulations',\n        'OST_PipeInsulations', 'OST_DuctLinings', 'OST_Rebar', 'OST_AreaRein', 'OST_PathRein', 'OST_FabricAreas',\n        'OST_FabricReinforcement', 'OST_Materials', 'OST_ProjectInformation', 'OST_Sheets', 'OST_Views',\n        'OST_RoomSeparationLines', 'OST_SketchLines', 'OST_SWallRectOpening', 'OST_FloorOpening', 'OST_RoofOpening',\n        'OST_CeilingOpening', 'OST_ArcWallRectOpening', 'OST_DormerOpeningIncomplete', 'OST_Coordination_Model',\n        'OST_PointClouds', 'OST_Mass']\nDENY_CLASSES = ('ImportInstance', 'RevitLinkInstance', 'Opening', 'SketchPlane', 'Sketch', 'ModelLine', 'ModelArc',\n                'ModelCurve', 'ModelNurbSpline', 'ModelEllipse', 'ModelHermiteSpline', 'CurtainGridLine')\n\n# parameters that carry the level of a category: (base level, base offset, top level, top offset)\nRELEVEL = {\n    'COLUMNS': ('FAMILY_BASE_LEVEL_PARAM', 'FAMILY_BASE_LEVEL_OFFSET_PARAM', 'FAMILY_TOP_LEVEL_PARAM', 'FAMILY_TOP_LEVEL_OFFSET_PARAM'),\n    'SCOLUMNS': ('FAMILY_BASE_LEVEL_PARAM', 'FAMILY_BASE_LEVEL_OFFSET_PARAM', 'FAMILY_TOP_LEVEL_PARAM', 'FAMILY_TOP_LEVEL_OFFSET_PARAM'),\n    'STAIRS': ('STAIRS_BASE_LEVEL_PARAM', 'STAIRS_BASE_OFFSET', 'STAIRS_TOP_LEVEL_PARAM', 'STAIRS_TOP_OFFSET'),\n    'ROOFS': ('ROOF_BASE_LEVEL_PARAM', 'ROOF_LEVEL_OFFSET_PARAM', None, None),\n    'FLOORS': ('LEVEL_PARAM', 'FLOOR_HEIGHTABOVELEVEL_PARAM', None, None),\n    'CEILINGS': ('LEVEL_PARAM', 'CEILING_HEIGHTABOVELEVEL_PARAM', None, None),\n    'BEAMS': ('INSTANCE_REFERENCE_LEVEL_PARAM', None, None, None),\n    'DOORS': ('FAMILY_LEVEL_PARAM', 'INSTANCE_SILL_HEIGHT_PARAM', None, None),\n    'WINDOWS': ('FAMILY_LEVEL_PARAM', 'INSTANCE_SILL_HEIGHT_PARAM', None, None),\n    'GROUPS': ('GROUP_LEVEL', 'GROUP_OFFSET_FROM_LEVEL', None, None),\n}\n# everything else: the first pair whose level parameter is set on the element\nGENERIC_PAIRS = [('FAMILY_LEVEL_PARAM', 'INSTANCE_ELEVATION_PARAM'), ('FAMILY_LEVEL_PARAM', 'INSTANCE_FREE_HOST_OFFSET_PARAM'),\n                 ('INSTANCE_SCHEDULE_ONLY_LEVEL_PARAM', 'INSTANCE_FREE_HOST_OFFSET_PARAM'),\n                 ('SCHEDULE_LEVEL_PARAM', 'INSTANCE_FREE_HOST_OFFSET_PARAM'), ('RBS_START_LEVEL_PARAM', None),\n                 ('LEVEL_PARAM', None)]\nLEVEL_BIPS = ['WALL_BASE_CONSTRAINT', 'FAMILY_BASE_LEVEL_PARAM', 'INSTANCE_REFERENCE_LEVEL_PARAM', 'STAIRS_BASE_LEVEL_PARAM',\n              'ROOF_BASE_LEVEL_PARAM', 'LEVEL_PARAM', 'FAMILY_LEVEL_PARAM', 'SCHEDULE_LEVEL_PARAM',\n              'INSTANCE_SCHEDULE_ONLY_LEVEL_PARAM', 'RBS_START_LEVEL_PARAM', 'GROUP_LEVEL', 'ROOM_LEVEL_ID']\nHOST_KEYS = ('WALLS', 'FLOORS', 'ROOFS', 'CEILINGS', 'STAIRS')\nDUP_WHY = 'already there (same type at the same place)'\n\n\ndef log(msg):\n    try:\n        with open(LOG, 'a') as f:\n            f.write(str(msg) + '\\n')\n    except Exception:\n        pass\n\n\n# ===================================================================== pure logic (tested with a fake model)\ndef keys_for(options):\n    \"\"\"ticked option keys -> (set of element keys, structural walls/floors too?, selection only?)\"\"\"\n    opts = [str(o).upper() for o in (options or [])]\n    keys, struct, selected = set(), False, False\n    for o in opts:\n        if o == 'SELECTED':\n            selected = True\n            continue\n        for ok, label, ks in OPTIONS:\n            if ok == o and ks:\n                keys.update(ks)\n        if o == 'STRUCT':\n            struct = True\n    if selected:\n        keys = set(ALL_KEYS)\n        struct = False\n    elif 'ALL' in opts:\n        struct = False\n    return keys, struct, selected\n\n\ndef find_level(name, levels):\n    n = str(name or '').strip()\n    hit = [l for l in levels if l.Name.strip().upper() == n.upper()]\n    if not hit:\n        hit = [l for l in levels if n.upper() in l.Name.upper()]\n        if len(hit) > 1:\n            raise Exception('\"{0}\" matches more than one level ({1}) - type the full name.'.format(\n                n, ', '.join(l.Name for l in hit)))\n    if not hit:\n        raise Exception('No level \"{0}\". Levels: {1}'.format(n, ', '.join(l.Name for l in levels)))\n    return hit[0]\n\n\ndef side_levels(levels, src, direction):\n    \"\"\"levels a copy may go to: UP = above the source, DOWN = below, ANY = every other level\"\"\"\n    eps = 1e-6\n    d = str(direction or 'UP').upper()\n    if d.startswith('D'):\n        return [l for l in levels if l.Elevation < src.Elevation - eps]\n    if d.startswith('A'):\n        return [l for l in levels if abs(l.Elevation - src.Elevation) > eps]\n    return [l for l in levels if l.Elevation > src.Elevation + eps]\n\n\ndef parse_targets(spec, levels, src, direction):\n    \"\"\"spec: list of level names, or text  NEXT | ALL | 'L2, L3' | range 'L2..L5' ('L2 to L5').\n    levels: sorted by elevation, objects with Name + Elevation.  -> (targets sorted by elevation, notes)\"\"\"\n    side = side_levels(levels, src, direction)\n    d = str(direction or 'UP').upper()\n    word = 'below' if d.startswith('D') else ('other than' if d.startswith('A') else 'above')\n    if isinstance(spec, (list, tuple)):\n        parts = [str(s).strip() for s in spec if str(s).strip()]\n        text = ''\n    else:\n        text = str(spec or '').strip()\n        parts = None\n    if parts is None:\n        if not text:\n            raise Exception('Choose the target level(s): NEXT, ALL, or names like L2, L3, or a range L2..L5.')\n        up = text.upper()\n        if up in ('ALL', 'ALL ABOVE', 'ALL BELOW', 'ABOVE', 'BELOW'):\n            return list(side), []\n        if up in ('NEXT', 'NEXT ABOVE', 'NEXT BELOW', 'ONE', '1'):\n            if d.startswith('A'):\n                raise Exception('NEXT needs a direction (up or down). Name the target level instead.')\n            if not side:\n                return [], []\n            return [min(side, key=lambda l: abs(l.Elevation - src.Elevation))], []\n    out, notes, names = [], [], set()\n    eps = 1e-6\n    side_names = set(l.Name for l in side)\n    rng_re = re.compile(r'\\s*(?:\\.\\.|\\bto\\b)\\s*', re.I)\n    if parts is None:\n        parts = [p.strip() for p in re.split(r'[,;|]+', text) if p.strip()]\n        ranged = True\n    else:\n        ranged = False\n    for part in parts:\n        ends = rng_re.split(part) if ranged else [part]\n        if len(ends) == 2 and ends[0].strip() and ends[1].strip():\n            a, b = find_level(ends[0], levels), find_level(ends[1], levels)\n            lo, hi = min(a.Elevation, b.Elevation), max(a.Elevation, b.Elevation)\n            picked = [l for l in levels if lo - eps <= l.Elevation <= hi + eps]\n        else:\n            picked = [find_level(part, levels)]\n        for l in picked:\n            if l.Name not in side_names:\n                if abs(l.Elevation - src.Elevation) <= eps:\n                    note = 'level {0} is the source level - ignored'.format(l.Name)\n                else:\n                    note = 'level {0} is not {1} {2} - ignored (change the copy direction)'.format(l.Name, word, src.Name)\n                if note not in notes:\n                    notes.append(note)\n            elif l.Name not in names:\n                names.add(l.Name)\n                out.append(l)\n    out.sort(key=lambda l: l.Elevation)\n    return out, notes\n\n\ndef name_matches(name, text):\n    \"\"\"wall type name filter: 'EXTERNAL' / 'EXTERNAL, 300' (any) / '!INTERNAL' (exclude).  blank = all.\"\"\"\n    t = str(text or '').strip()\n    if not t:\n        return True\n    n = str(name or '').upper()\n    inc, exc = [], []\n    for p in re.split(r'[,;|]+', t):\n        p = p.strip()\n        if not p:\n            continue\n        if p.startswith('!'):\n            if p[1:].strip():\n                exc.append(p[1:].strip().upper())\n        else:\n            inc.append(p.upper())\n    if any(x in n for x in exc):\n        return False\n    return (not inc) or any(x in n for x in inc)\n\n\ndef plan_target(items, dup, dup_mode):\n    \"\"\"items: dicts with id, key, host (source id of the host or None), host_key.\n    dup: {source id: id of the same element already standing on the target}.  dup_mode SKIP | ALLOW.\n    -> dict(copy=[bulk items], solo=[items copied one by one], rehost=[doors / windows put on an existing wall],\n            skip=[(item, reason)])\"\"\"\n    allow = str(dup_mode or 'SKIP').upper().startswith('A')\n    skip, cand = [], []\n    for it in items:\n        if (not allow) and it['id'] in dup:\n            skip.append((it, DUP_WHY))\n        else:\n            cand.append(it)\n    cand_ids = set(i['id'] for i in cand)\n    copy, solo, rehost = [], [], []\n    for it in cand:\n        h = it.get('host')\n        hk = it.get('host_key')\n        if h is None or h in cand_ids:\n            copy.append(it)\n        elif it['key'] in ('DOORS', 'WINDOWS'):\n            if h in dup and hk == 'WALLS':\n                rehost.append(it)\n            else:\n                skip.append((it, 'its wall is not copied and is not on the target level (tick Walls)'))\n        elif it['key'] == 'RAILINGS' and hk == 'STAIRS':\n            skip.append((it, 'its stair is not copied (tick Stairs and railings)'))\n        elif hk == 'WALLS':\n            solo.append(it)            # wall-hosted fixture without its wall: tried alone, reported if Revit refuses\n        else:\n            copy.append(it)            # stands on a floor / ceiling / roof: copies fine on its own\n    return {'copy': copy, 'solo': solo, 'rehost': rehost, 'skip': skip}\n\n\ndef _xyd(a, b, dz, use_z):\n    dx, dy = b[0] - a[0], b[1] - a[1]\n    dzz = (b[2] - (a[2] + dz)) if use_z else 0.0\n    return math.sqrt(dx * dx + dy * dy + dzz * dzz)\n\n\ndef _cell(v, size):\n    return int(math.floor(v / size))\n\n\ndef _grid(lst, size, with_type):\n    g = {}\n    for j, n in enumerate(lst):\n        k = (n['cat'], n['type'] if with_type else 0, _cell(n['pt'][0], size), _cell(n['pt'][1], size))\n        g.setdefault(k, []).append(j)\n    return g\n\n\ndef _near(grid, s, size, with_type):\n    cx, cy = _cell(s['pt'][0], size), _cell(s['pt'][1], size)\n    t = s['type'] if with_type else 0\n    for ax in (-1, 0, 1):\n        for ay in (-1, 0, 1):\n            for j in grid.get((s['cat'], t, cx + ax, cy + ay), ()):\n                yield j\n\n\ndef match_pairs(src_list, new_list, dz, tol=0.5):\n    \"\"\"src_list / new_list: dicts with cat, type, pt (x, y, z).  Pairs one-to-one, nearest first, in 3 stages:\n    1 same category + type at (x, y, z + dz)   2 same category + type, x y only (some families report a Location z that\n    ignores the offset, e.g. columns)   3 same category, x y only (type changed by Revit).\n    Stacked source elements at the same x y are paired one by one.  -> {index in src_list: index in new_list}\"\"\"\n    out, used = {}, set()\n    g_type = _grid(new_list, tol, True)\n    g_cat = _grid(new_list, tol, False)\n    for same_type, use_z in ((True, True), (True, False), (False, False)):\n        grid = g_type if same_type else g_cat\n        cands = []\n        for i, sdict in enumerate(src_list):\n            if i in out:\n                continue\n            for j in _near(grid, sdict, tol, same_type):\n                if j in used:\n                    continue\n                d = _xyd(sdict['pt'], new_list[j]['pt'], dz, use_z)\n                if d <= tol:\n                    cands.append((d, i, j))\n        cands.sort()\n        for d, i, j in cands:\n            if i in out or j in used:\n                continue\n            out[i] = j\n            used.add(j)\n    return out\n\n\ndef why_unmatched(s, new_list, dz):\n    \"\"\"text for a source element that found no partner among the new elements\"\"\"\n    same = [n for n in new_list if n['cat'] == s['cat']]\n    if not new_list:\n        return 'Revit returned no new elements'\n    if not same:\n        return 'none of the {0} new elements is in its category'.format(len(new_list))\n    best = min(same, key=lambda n: _xyd(s['pt'], n['pt'], dz, False))\n    return 'nearest new element of its category is {0:.0f} mm away in plan, {1:.0f} mm in height, {2}'.format(\n        float(_xyd(s['pt'], best['pt'], dz, False) * 304.8), float(abs(best['pt'][2] - (s['pt'][2] + dz)) * 304.8),\n        'same type' if best['type'] == s['type'] else 'different type')\n\n\ndef pair_existing(src_list, exist_list, dz, tol_xy=0.05, tol_z=0.5):\n    \"\"\"elements already standing where a copy would go: same category + type, x y within 15 mm, base height within\n    150 mm, same length for walls / beams / pipes.  one-to-one.  -> {index in src_list: index in exist_list}\"\"\"\n    size = 1.0\n    grid = _grid(exist_list, size, True)\n    cands = []\n    for i, sdict in enumerate(src_list):\n        for j in _near(grid, sdict, size, True):\n            n = exist_list[j]\n            d = _xyd(sdict['pt'], n['pt'], dz, False)\n            if d > tol_xy:\n                continue\n            if sdict.get('minz') is not None and n.get('minz') is not None and abs(n['minz'] - (sdict['minz'] + dz)) > tol_z:\n                continue\n            if sdict.get('len') is not None and n.get('len') is not None and abs(n['len'] - sdict['len']) > tol_xy:\n                continue\n            cands.append((d, i, j))\n    cands.sort()\n    out, used = {}, set()\n    for d, i, j in cands:\n        if i in out or j in used:\n            continue\n        out[i] = j\n        used.add(j)\n    return out\n\n\ndef shift_level(levels, lvl, shift):\n    \"\"\"level 'shift' places above (+) / below (-) lvl in the sorted list, or None\"\"\"\n    if lvl is None:\n        return None\n    idx = None\n    for k, l in enumerate(levels):\n        if idv(l.Id) == idv(lvl.Id):\n            idx = k\n    if idx is None or idx + shift < 0 or idx + shift >= len(levels):\n        return None\n    return levels[idx + shift]\n\n\ndef idv(eid):\n    try:\n        return eid.Value\n    except Exception:\n        try:\n            return eid.IntegerValue\n        except Exception:\n            return eid\n\n\nclass Report(object):\n    \"\"\"counts per target level and element key\"\"\"\n\n    def __init__(self):\n        self.t = {}\n        self.order = []\n\n    def _c(self, tgt, key):\n        if tgt not in self.t:\n            self.t[tgt] = {}\n            if tgt not in self.order:\n                self.order.append(tgt)\n        d = self.t[tgt]\n        if key not in d:\n            d[key] = {'copied': 0, 'rehost': 0, 'skip': {}, 'fail': [], 'notes': []}\n        return d[key]\n\n    def copied(self, tgt, key, n=1):\n        self._c(tgt, key)['copied'] += n\n\n    def rehosted(self, tgt, key, n=1):\n        self._c(tgt, key)['rehost'] += n\n\n    def skipped(self, tgt, key, why, n=1):\n        d = self._c(tgt, key)['skip']\n        d[why] = d.get(why, 0) + n\n\n    def note(self, tgt, key, text):\n        n = self._c(tgt, key)['notes']\n        if text not in n:\n            n.append(text)\n\n    def failed(self, tgt, key, msg):\n        self._c(tgt, key)['fail'].append(msg)\n\n    def totals(self):\n        \"\"\"-> (copied, skipped, failed)\"\"\"\n        c = s = f = 0\n        for tgt in self.order:\n            for k, d in self.t[tgt].items():\n                c += d['copied']\n                s += sum(d['skip'].values())\n                f += len(d['fail'])\n        return c, s, f\n\n    def lines(self, verb):\n        out = []\n        for tgt in self.order:\n            tc = sum(d['copied'] for d in self.t[tgt].values())\n            ts = sum(sum(d['skip'].values()) for d in self.t[tgt].values())\n            tf = sum(len(d['fail']) for d in self.t[tgt].values())\n            out.append('{0}:  {1} {2}, {3} skipped, {4} failed'.format(tgt, tc, verb, ts, tf))\n            for k in ALL_KEYS:\n                c = self.t[tgt].get(k)\n                if not c:\n                    continue\n                bits = []\n                if c['copied']:\n                    bits.append('{0} {1}'.format(c['copied'], verb))\n                if c['rehost']:\n                    bits.append('{0} of them put on the wall that already stands there'.format(c['rehost']))\n                for why, n in sorted(c['skip'].items()):\n                    bits.append('{0} skipped ({1})'.format(n, why))\n                if c['fail']:\n                    bits.append('{0} FAILED'.format(len(c['fail'])))\n                if not bits and not c['notes']:\n                    continue\n                out.append('  {0}: {1}'.format(LABEL[k], ', '.join(bits) if bits else '-'))\n                for nt in c['notes'][:4]:\n                    out.append('     note: ' + nt)\n                for f in c['fail'][:5]:\n                    out.append('     FAILED: ' + f)\n                if len(c['fail']) > 5:\n                    out.append('     ... {0} more failures (see the log)'.format(len(c['fail']) - 5))\n        return out\n\n\n# ===================================================================== Revit helpers\ndef tname_of(o):\n    try:\n        return o.GetType().Name\n    except Exception:\n        return type(o).__name__\n\n\ndef mkid(n):\n    try:\n        return ElementId(System.Int64(int(n)))\n    except Exception:\n        return ElementId(int(n))\n\n\ndef same_enum(a, b):\n    try:\n        if a == b:\n            return True\n    except Exception:\n        pass\n    try:\n        return int(a) == int(b)\n    except Exception:\n        return str(a) == str(b)\n\n\ndef ename(e):\n    for bip in (BuiltInParameter.SYMBOL_NAME_PARAM, BuiltInParameter.ALL_MODEL_TYPE_NAME):\n        try:\n            p = e.get_Parameter(bip)\n            if p is not None and p.AsString():\n                return p.AsString()\n        except Exception:\n            pass\n    try:\n        return Element.Name.GetValue(e)\n    except Exception:\n        pass\n    try:\n        return Element.Name.__get__(e)\n    except Exception:\n        return ''\n\n\ndef type_name(doc, e):\n    try:\n        te = doc.GetElement(e.GetTypeId())\n        if te is not None:\n            return ename(te) or ''\n    except Exception:\n        pass\n    return ''\n\n\ndef plan_view(doc, uidoc):\n    try:\n        v = uidoc.ActiveView if uidoc is not None else doc.ActiveView\n    except Exception:\n        v = doc.ActiveView\n    if v is not None and tname_of(v) == 'ViewPlan' and not v.IsTemplate and v.GenLevel is not None:\n        return v\n    try:\n        for uv in uidoc.GetOpenUIViews():\n            ov = doc.GetElement(uv.ViewId)\n            if ov is not None and tname_of(ov) == 'ViewPlan' and not ov.IsTemplate and ov.GenLevel is not None:\n                return ov\n    except Exception:\n        pass\n    return None\n\n\ndef levels_of(doc):\n    return sorted(FilteredElementCollector(doc).OfClass(Level), key=lambda l: l.Elevation)\n\n\ndef P(e, name):\n    bip = getattr(BuiltInParameter, name, None)\n    if bip is None:\n        return None\n    try:\n        return e.get_Parameter(bip)\n    except Exception:\n        return None\n\n\ndef get_id(e, name):\n    p = P(e, name)\n    if p is None:\n        return None\n    try:\n        return p.AsElementId()\n    except Exception:\n        return None\n\n\ndef get_dbl(e, name):\n    p = P(e, name)\n    if p is None:\n        return None\n    try:\n        return p.AsDouble()\n    except Exception:\n        return None\n\n\ndef get_int(e, name):\n    p = P(e, name)\n    if p is None:\n        return None\n    try:\n        return p.AsInteger()\n    except Exception:\n        return None\n\n\ndef set_p(e, name, value):\n    p = P(e, name)\n    if p is None:\n        return False\n    try:\n        if p.IsReadOnly:\n            return False\n        return bool(p.Set(value))\n    except Exception:\n        return False\n\n\ndef valid_id(i):\n    try:\n        return i is not None and idv(i) > 0\n    except Exception:\n        return False\n\n\ndef level_id_of(e):\n    for n in LEVEL_BIPS:\n        i = get_id(e, n)\n        if valid_id(i):\n            return i\n    try:\n        i = e.LevelId\n        if valid_id(i):\n            return i\n    except Exception:\n        pass\n    return None\n\n\ndef ref_point(e):\n    try:\n        loc = e.Location\n        if loc is not None:\n            n = tname_of(loc)\n            if n == 'LocationPoint':\n                p = loc.Point\n                return (p.X, p.Y, p.Z)\n            if n == 'LocationCurve':\n                c = loc.Curve\n                a, b = c.GetEndPoint(0), c.GetEndPoint(1)\n                return ((a.X + b.X) / 2.0, (a.Y + b.Y) / 2.0, (a.Z + b.Z) / 2.0)\n    except Exception:\n        pass\n    try:\n        bb = e.get_BoundingBox(None)\n        if bb is not None:\n            return ((bb.Min.X + bb.Max.X) / 2.0, (bb.Min.Y + bb.Max.Y) / 2.0, (bb.Min.Z + bb.Max.Z) / 2.0)\n    except Exception:\n        pass\n    return (0.0, 0.0, 0.0)\n\n\ndef curve_len(e):\n    try:\n        loc = e.Location\n        if loc is not None and tname_of(loc) == 'LocationCurve':\n            return loc.Curve.Length\n    except Exception:\n        pass\n    return None\n\n\ndef bbox_of(e):\n    try:\n        bb = e.get_BoundingBox(None)\n        if bb is not None:\n            return (bb.Min.X, bb.Min.Y, bb.Min.Z, bb.Max.X, bb.Max.Y, bb.Max.Z)\n    except Exception:\n        pass\n    return None\n\n\ndef min_z(e):\n    b = bbox_of(e)\n    return b[2] if b is not None else None\n\n\n_CAT, _DENY = {}, {}\n\n\ndef _bic_id(name):\n    bic = getattr(BuiltInCategory, name, None)\n    if bic is None:\n        return None\n    try:\n        return idv(ElementId(bic))\n    except Exception:\n        try:\n            return int(bic)\n        except Exception:\n            return None\n\n\ndef cat_map():\n    if not _CAT:\n        for key, label, names in KEYCATS:\n            for n in names:\n                i = _bic_id(n)\n                if i is not None:\n                    _CAT[i] = key\n    return _CAT\n\n\ndef deny_map():\n    if not _DENY:\n        for n in DENY:\n            i = _bic_id(n)\n            if i is not None:\n                _DENY[i] = n\n        _DENY[0] = 'none'\n    return _DENY\n\n\ndef key_of(e):\n    \"\"\"element key, None if it never travels on its own\"\"\"\n    try:\n        cat = e.Category\n        if cat is None:\n            return None\n        cid = idv(cat.Id)\n    except Exception:\n        return None\n    cls = tname_of(e)\n    if cls in DENY_CLASSES:\n        return None\n    try:\n        if e.ViewSpecific:\n            return None\n    except Exception:\n        pass\n    if cls == 'FamilyInstance':\n        try:\n            if e.SuperComponent is not None:\n                return None                      # nested: comes with its parent family\n        except Exception:\n            pass\n    k = cat_map().get(cid)\n    if k == 'WALLS':\n        try:\n            if e.IsStackedWallMember:\n                return None\n        except Exception:\n            pass\n    if k is not None:\n        return k\n    if cid in deny_map():\n        return None\n    try:\n        if not same_enum(cat.CategoryType, CategoryType.Model):\n            return None\n    except Exception:\n        return None\n    return 'OTHER'\n\n\ndef is_structural(e, key):\n    if key == 'WALLS':\n        return get_int(e, 'WALL_STRUCTURAL_SIGNIFICANT') == 1\n    if key == 'FLOORS':\n        return get_int(e, 'FLOOR_PARAM_IS_STRUCTURAL') == 1\n    return False\n\n\ndef host_of(doc, e):\n    \"\"\"-> (host source id, host key) of a hosted element, (None, None) when it has no element host we track\"\"\"\n    h = None\n    try:\n        h = e.Host\n    except Exception:\n        h = None\n    if h is None:\n        try:\n            hid = e.HostId\n            if valid_id(hid):\n                h = doc.GetElement(hid)\n        except Exception:\n            h = None\n    if h is None:\n        return None, None\n    k = key_of(h)\n    if k is None or k not in HOST_KEYS:\n        return None, None\n    return idv(h.Id), k\n\n\ndef snapshot(doc, e, key, levels):\n    d = {'id': idv(e.Id), 'eid': e.Id, 'el': e, 'key': key, 'type': idv(e.GetTypeId()), 'tname': type_name(doc, e),\n         'pt': ref_point(e), 'bb': bbox_of(e), 'len': curve_len(e), 'cat': idv(e.Category.Id), 'host': None, 'host_key': None}\n    d['minz'] = d['bb'][2] if d['bb'] is not None else None\n    cls = tname_of(e)\n    if cls == 'FamilyInstance' or key == 'RAILINGS':\n        d['host'], d['host_key'] = host_of(doc, e)\n    byid = dict((idv(l.Id), l) for l in levels)\n    sp = {}\n    if key == 'WALLS':\n        bl = get_id(e, 'WALL_BASE_CONSTRAINT')\n        tl = get_id(e, 'WALL_HEIGHT_TYPE')\n        sp['base'] = byid.get(idv(bl)) if valid_id(bl) else None\n        sp['top'] = byid.get(idv(tl)) if valid_id(tl) else None\n        sp['boff'] = get_dbl(e, 'WALL_BASE_OFFSET') or 0.0\n        sp['toff'] = get_dbl(e, 'WALL_TOP_OFFSET') or 0.0\n        if sp['top'] is not None and sp['base'] is not None:\n            sp['h'] = (sp['top'].Elevation + sp['toff']) - (sp['base'].Elevation + sp['boff'])\n        else:\n            sp['h'] = get_dbl(e, 'WALL_USER_HEIGHT_PARAM')\n    else:\n        rl = RELEVEL.get(key)\n        if rl is not None and not valid_id(get_id(e, rl[0])):\n            rl = None\n        if rl is None:\n            for ln, on in GENERIC_PAIRS:\n                if valid_id(get_id(e, ln)) and (on is None or P(e, on) is not None):\n                    rl = (ln, on, None, None)\n                    break\n        if rl is not None:\n            bl_n, bo_n, tl_n, to_n = rl\n            sp['rl'] = rl\n            bl = get_id(e, bl_n)\n            sp['base'] = byid.get(idv(bl)) if valid_id(bl) else None\n            sp['boff'] = get_dbl(e, bo_n) if bo_n else None\n            if tl_n:\n                tl = get_id(e, tl_n)\n                sp['top'] = byid.get(idv(tl)) if valid_id(tl) else None\n                sp['toff'] = get_dbl(e, to_n) or 0.0\n    d['spec'] = sp\n    return d\n\n\ndef _bic_list(keys):\n    bics = List[BuiltInCategory]()\n    seen = set()\n    for key, label, names in KEYCATS:\n        if key not in keys:\n            continue\n        for n in names:\n            b = getattr(BuiltInCategory, n, None)\n            if b is not None and n not in seen:\n                seen.add(n)\n                bics.Add(b)\n    return bics\n\n\ndef collect_sources(doc, src, levels, keys, struct, sel_ids, name_filter):\n    \"\"\"-> (items to copy, {reason: count} of what was left out)\"\"\"\n    notes = {}\n\n    def note(why):\n        notes[why] = notes.get(why, 0) + 1\n\n    used_sel = sel_ids is not None\n    if used_sel:\n        pool = [doc.GetElement(i) for i in sel_ids]\n        pool = [e for e in pool if e is not None]\n    else:\n        scan = set(keys)\n        if struct:\n            scan.update(['WALLS', 'FLOORS'])\n        if 'OTHER' in scan:\n            col = FilteredElementCollector(doc).WhereElementIsNotElementType()\n            try:\n                col = col.WhereElementIsViewIndependent()\n            except Exception:\n                pass\n        else:\n            col = FilteredElementCollector(doc).WherePasses(ElementMulticategoryFilter(_bic_list(scan))).WhereElementIsNotElementType()\n        pool = list(col)\n    items = []\n    sid = idv(src.Id)\n    for e in pool:\n        k = key_of(e)\n        if k is None:\n            if used_sel:\n                note('cannot be copied on its own (datum, annotation, part of another element)')\n            continue\n        if not used_sel:\n            lid = level_id_of(e)\n            if lid is None or idv(lid) != sid:\n                continue\n            if k not in keys and not (struct and is_structural(e, k)):\n                continue\n        try:\n            if valid_id(e.GroupId):\n                note('inside a model group - the group itself is copied with \"All elements\"')\n                continue\n        except Exception:\n            pass\n        if k == 'WALLS' and not name_matches(type_name(doc, e), name_filter):\n            note('wall type name filter')\n            continue\n        if k == 'ROOMS':\n            try:\n                if e.Location is None or e.Area <= 0:\n                    note('room not placed / not enclosed')\n                    continue\n            except Exception:\n                continue\n        try:\n            items.append(snapshot(doc, e, k, levels))\n        except Exception as ex:\n            note('could not be read')\n            log('snapshot {0}: {1}'.format(idv(e.Id), ex))\n    return items, notes\n\n\ndef find_dups(doc, items, dz):\n    \"\"\"{source id: id of an identical element already at the target position}\"\"\"\n    boxes = [d['bb'] for d in items if d.get('bb') is not None]\n    if not boxes:\n        return {}\n    cats = List[ElementId]()\n    seen = set()\n    for d in items:\n        if d['cat'] not in seen:\n            seen.add(d['cat'])\n            cats.Add(mkid(d['cat']))\n    pad = 1.0\n    mn = XYZ(min(b[0] for b in boxes) - pad, min(b[1] for b in boxes) - pad, min(b[2] for b in boxes) + dz - pad)\n    mx = XYZ(max(b[3] for b in boxes) + pad, max(b[4] for b in boxes) + pad, max(b[5] for b in boxes) + dz + pad)\n    col = (FilteredElementCollector(doc).WherePasses(ElementMulticategoryFilter(cats))\n           .WherePasses(BoundingBoxIntersectsFilter(Outline(mn, mx))).WhereElementIsNotElementType())\n    own = set(d['id'] for d in items)\n    exist = []\n    for e in col:\n        try:\n            i = idv(e.Id)\n            if i in own or e.Category is None:\n                continue\n            b = bbox_of(e)\n            exist.append({'id': i, 'cat': idv(e.Category.Id), 'type': idv(e.GetTypeId()), 'pt': ref_point(e),\n                          'minz': b[2] if b is not None else None, 'len': curve_len(e)})\n        except Exception:\n            pass\n    pairs = pair_existing(items, exist, dz)\n    return dict((items[i]['id'], exist[j]['id']) for i, j in pairs.items())\n\n\nERRORS = []\n\ntry:\n    class _Cap(IFailuresPreprocessor):\n        __namespace__ = 'B26_FLOOR_COPY'\n\n        def PreprocessFailures(self, fa):\n            for f in fa.GetFailureMessages():\n                try:\n                    if same_enum(f.GetSeverity(), FailureSeverity.Warning):\n                        fa.DeleteWarning(f)\n                    else:\n                        t = f.GetDescriptionText()\n                        if t and t not in ERRORS:\n                            ERRORS.append(t)\n                except Exception:\n                    pass\n            return FailureProcessingResult.Continue\nexcept Exception:\n    _Cap = None\n\n\ndef new_tx(doc, name):\n    t = Transaction(doc, name)\n    if _Cap is not None:\n        try:\n            o = t.GetFailureHandlingOptions()\n            o.SetFailuresPreprocessor(_Cap())\n            t.SetFailureHandlingOptions(o)\n        except Exception:\n            pass\n    return t\n\n\ndef committed(status):\n    try:\n        return same_enum(status, TransactionStatus.Committed)\n    except Exception:\n        return 'ommitted' in str(status)\n\n\ndef ids_list(ids):\n    lst = List[ElementId]()\n    for i in ids:\n        lst.Add(i)\n    return lst\n\n\ndef level_params(ne, d, shift, levels, dz, off, wall_mode):\n    \"\"\"move the copy's base / top level to the new level (offsets kept, + the extra offset).  returns notes.\"\"\"\n    notes = []\n    key, sp = d['key'], d['spec']\n    base = sp.get('base')\n    base_t = shift_level(levels, base, shift) if base is not None else None\n    if key == 'WALLS':\n        if base_t is None or sp.get('h') is None:\n            return notes\n        h = sp['h']\n        top_t = shift_level(levels, sp.get('top'), shift) if (wall_mode == 'NEXT' and sp.get('top') is not None) else None\n        set_p(ne, 'WALL_HEIGHT_TYPE', ElementId.InvalidElementId)\n        set_p(ne, 'WALL_USER_HEIGHT_PARAM', h)\n        if set_p(ne, 'WALL_BASE_CONSTRAINT', base_t.Id):\n            set_p(ne, 'WALL_BASE_OFFSET', sp['boff'] + off)\n        if top_t is not None:\n            if not (set_p(ne, 'WALL_HEIGHT_TYPE', top_t.Id) and set_p(ne, 'WALL_TOP_OFFSET', sp['toff'] + off)):\n                notes.append('top constraint not set (kept as height)')\n        elif wall_mode == 'NEXT' and sp.get('top') is not None:\n            notes.append('no level beyond the target for the top constraint - kept the source height')\n        return notes\n    rl = sp.get('rl')\n    if rl is None or base_t is None:\n        return notes\n    bl_n, bo_n, tl_n, to_n = rl\n    top = sp.get('top')\n    if tl_n and top is not None:\n        top_t = shift_level(levels, top, shift) if wall_mode == 'NEXT' else None\n        if top_t is not None:\n            set_p(ne, tl_n, top_t.Id)\n            set_p(ne, to_n, (sp.get('toff') or 0.0) + off)\n        else:\n            set_p(ne, tl_n, base_t.Id)\n            set_p(ne, to_n, (top.Elevation + (sp.get('toff') or 0.0) + dz) - base_t.Elevation)\n    if set_p(ne, bl_n, base_t.Id):\n        if bo_n and sp.get('boff') is not None:\n            set_p(ne, bo_n, sp['boff'] + off)\n    return notes\n\n\ndef copy_ids(doc, ids, dz):\n    res = ElementTransformUtils.CopyElements(doc, ids_list(ids), XYZ(0, 0, dz))\n    return [i for i in res]\n\n\ndef sub_copy(doc, ids, dz):\n    st = SubTransaction(doc)\n    st.Start()\n    try:\n        new = copy_ids(doc, ids, dz)\n        st.Commit()\n        return new, None\n    except Exception as ex:\n        try:\n            st.RollBack()\n        except Exception:\n            pass\n        return [], (str(ex).splitlines() or ['?'])[0][:160]\n\n\ndef place_copy(doc, d_items, new_ids, tgt, dz, rep, newmap):\n    \"\"\"match the new elements to the source items -> [(source item, new element)]\"\"\"\n    news = []\n    for i in new_ids:\n        ne = doc.GetElement(i)\n        if ne is None or ne.Category is None:\n            continue\n        news.append({'cat': idv(ne.Category.Id), 'type': idv(ne.GetTypeId()), 'pt': ref_point(ne), 'el': ne})\n    pairs = match_pairs(d_items, news, dz)\n    done = []\n    for i, j in pairs.items():\n        d, ne = d_items[i], news[j]['el']\n        newmap[d['id']] = ne.Id\n        done.append((d, ne))\n    for i, d in enumerate(d_items):\n        if i not in pairs:\n            rep.failed(tgt.Name, d['key'], '{0} {1} ({2}): Revit made no copy that could be found again - {3}'.format(\n                LABEL[d['key']].lower(), d['id'], d.get('tname') or 'type ?', why_unmatched(d, news, dz)))\n    return done\n\n\ndef fix_levels(doc, done, tgt, shift, levels, dz, off, wall_mode, rep):\n    \"\"\"levels + offsets of the copies, then height check (hosts first), then a count of what sits on the right level\"\"\"\n    for d, ne in done:\n        try:\n            for note in level_params(ne, d, shift, levels, dz, off, wall_mode):\n                rep.note(tgt.Name, d['key'], note)\n        except Exception as ex:\n            log('level_params {0}: {1}'.format(d['id'], ex))\n    for hosts in (True, False):\n        try:\n            doc.Regenerate()\n        except Exception:\n            pass\n        for d, ne in done:\n            if (d['key'] in HOST_KEYS) != hosts or d['minz'] is None:\n                continue\n            try:\n                z = min_z(ne)\n                if z is None:\n                    continue\n                diff = (d['minz'] + dz) - z\n                if abs(diff) > 0.004:\n                    ElementTransformUtils.MoveElement(doc, ne.Id, XYZ(0, 0, diff))\n            except Exception as ex:\n                log('height fix {0}: {1}'.format(d['id'], ex))\n    try:\n        doc.Regenerate()\n    except Exception:\n        pass\n    bad_z, bad_l = {}, {}\n    for d, ne in done:\n        try:\n            if d['minz'] is not None:\n                z = min_z(ne)\n                if z is not None and abs((d['minz'] + dz) - z) > 0.02:\n                    bad_z[d['key']] = bad_z.get(d['key'], 0) + 1\n            base = d['spec'].get('base')\n            want = shift_level(levels, base, shift) if base is not None else None\n            if want is not None:\n                lid = level_id_of(ne)\n                if lid is not None and idv(lid) != idv(want.Id):\n                    bad_l[d['key']] = bad_l.get(d['key'], 0) + 1\n        except Exception:\n            pass\n    for k, n in bad_z.items():\n        rep.note(tgt.Name, k, 'CHECK: {0} copies are not at the expected height'.format(n))\n    for k, n in bad_l.items():\n        rep.note(tgt.Name, k, '{0} copies keep their old Level name (Revit does not allow a change) - the height is right'.format(n))\n\n\ndef rehost_one(doc, d, host_id, tgt, dz):\n    e = d['el']\n    host = doc.GetElement(host_id)\n    sym = doc.GetElement(e.GetTypeId())\n    p = e.Location.Point\n    pt = XYZ(p.X, p.Y, p.Z + dz)\n    try:\n        if not sym.IsActive:\n            sym.Activate()\n    except Exception:\n        pass\n    ni = doc.Create.NewFamilyInstance(pt, sym, host, tgt, StructuralType.NonStructural)\n    try:\n        if e.FacingFlipped != ni.FacingFlipped:\n            ni.flipFacing()\n        if e.HandFlipped != ni.HandFlipped:\n            ni.flipHand()\n    except Exception:\n        pass\n    return ni\n\n\ndef room_copy(doc, d, tgt):\n    e = d['el']\n    p = e.Location.Point\n    try:\n        old = doc.GetRoomAtPoint(XYZ(p.X, p.Y, tgt.Elevation + 1.0))\n    except Exception:\n        old = None\n    if old is not None:\n        return None\n    r = doc.Create.NewRoom(tgt, UV(p.X, p.Y))\n    for n in ('ROOM_NAME', 'ROOM_DEPARTMENT', 'ROOM_OCCUPANCY'):\n        try:\n            v = P(e, n).AsString()\n            if v:\n                set_p(r, n, v)\n        except Exception:\n            pass\n    return r\n\n\n# ===================================================================== the run\ndef run(doc, uidoc, opts):\n    \"\"\"opts: source (level name, '' = level of the open plan), direction UP | DOWN | ANY,\n    targets (list of level names, or text NEXT / ALL / 'L2, L3' / 'L2..L5'), options (list of OPTION_KEYS),\n    offset_mm, dups SKIP | ALLOW, wall_mode NEXT | HEIGHT, name_filter, make (False = check only),\n    sel_ids (ElementIds, else the Revit selection)\"\"\"\n    make = bool(opts.get('make', True))\n    wall_mode = 'HEIGHT' if str(opts.get('wall_mode', 'NEXT')).upper().startswith('H') else 'NEXT'\n    dup_mode = 'ALLOW' if str(opts.get('dups', 'SKIP')).upper()[:1] in ('A', 'C') else 'SKIP'\n    direction = str(opts.get('direction', 'UP')).upper()\n    try:\n        off = float(opts.get('offset_mm', 0) or 0) / 304.8\n    except Exception:\n        off = 0.0\n    keys, struct, selected = keys_for(opts.get('options') or ['ALL'])\n    if not keys:\n        raise Exception('Nothing is ticked - tick what should be copied.')\n    levels = levels_of(doc)\n    sname = str(opts.get('source') or '').strip()\n    if sname:\n        src = find_level(sname, levels)\n    else:\n        view = plan_view(doc, uidoc)\n        if view is None:\n            raise Exception('Choose the source level, or open the floor plan of the level to copy from.')\n        src = view.GenLevel\n    targets, tnotes = parse_targets(opts.get('targets', 'NEXT'), levels, src, direction)\n    if not targets:\n        raise Exception('No target level. {0}'.format('; '.join(tnotes) if tnotes else\n                                                       'There is no level in that direction from {0}.'.format(src.Name)))\n    sel_ids = None\n    if selected:\n        sel_ids = opts.get('sel_ids')\n        if sel_ids is None and uidoc is not None:\n            try:\n                sel_ids = [i for i in uidoc.Selection.GetElementIds()]\n            except Exception:\n                sel_ids = None\n        if not sel_ids:\n            raise Exception('\"Only the elements I selected\" is ticked but nothing is selected in Revit.')\n    items, notes = collect_sources(doc, src, levels, keys, struct, sel_ids, opts.get('name_filter', ''))\n    out = []\n    out.append('{0}: {1} -> {2}'.format('COPY' if make else 'CHECK ONLY - nothing is changed', src.Name,\n                                        ', '.join(l.Name for l in targets)))\n    what = 'your selection' if selected else ', '.join(OPTION_LABEL[o] for o in OPTION_KEYS\n                                                         if o in [str(x).upper() for x in (opts.get('options') or ['ALL'])])\n    out.append('Source: {0} - {1} element(s) to copy'.format(what, len(items)))\n    if abs(off) > 1e-9:\n        out.append('Vertical offset: {0:.0f} mm'.format(float(off * 304.8)))\n    for why, n in sorted(notes.items()):\n        out.append('  left out: {0} ({1})'.format(n, why))\n    for n in tnotes:\n        out.append('  note: ' + n)\n    if not items:\n        out.append('Nothing to copy: no element of the ticked kinds belongs to level {0}.'.format(src.Name))\n        out.append('RESULT: 0 copied, 0 skipped, 0 failed')\n        return out\n    rep = Report()\n    by_id = dict((d['id'], d) for d in items)\n    si = [k for k, l in enumerate(levels) if idv(l.Id) == idv(src.Id)][0]\n    tg = TransactionGroup(doc, TITLE)\n    tg.Start()\n    try:\n        for tgt in targets:\n            dz = tgt.Elevation - src.Elevation + off\n            ti = [k for k, l in enumerate(levels) if idv(l.Id) == idv(tgt.Id)][0]\n            dup = {}\n            if dup_mode == 'SKIP':\n                try:\n                    dup = find_dups(doc, items, dz)\n                except Exception as ex:\n                    rep.note(tgt.Name, items[0]['key'], 'duplicate check could not run: ' + (str(ex).splitlines() or ['?'])[0][:120])\n                    log('find_dups {0}: {1}'.format(tgt.Name, ex))\n            plan = plan_target(items, dup, dup_mode)\n            for it, why in plan['skip']:\n                rep.skipped(tgt.Name, it['key'], why)\n            del ERRORS[:]\n            t = new_tx(doc, 'B26 copy to ' + tgt.Name)\n            t.Start()\n            try:\n                work_target(doc, tgt, dz, off, ti - si, plan, dup, levels, wall_mode, rep, by_id)\n                st = t.Commit()\n                if not committed(st):\n                    rep.t.pop(tgt.Name, None)\n                    rep.failed(tgt.Name, items[0]['key'], 'Revit rejected the changes of this level, nothing was copied to it{0}'.format(\n                        ': ' + ' | '.join(ERRORS[:3])[:300] if ERRORS else ''))\n            except Exception as ex:\n                if t.HasStarted() and not t.HasEnded():\n                    t.RollBack()\n                rep.t.pop(tgt.Name, None)\n                rep.failed(tgt.Name, items[0]['key'], 'level failed, nothing was copied to it: ' + (str(ex).splitlines() or ['?'])[0][:160])\n                log('target {0}: {1}'.format(tgt.Name, ex))\n    except Exception:\n        tg.RollBack()\n        raise\n    if make:\n        tg.Assimilate()\n    else:\n        tg.RollBack()\n    out += rep.lines('copied' if make else 'would be copied')\n    c, s, f = rep.totals()\n    out.append('RESULT: {0} {1}, {2} skipped, {3} failed'.format(c, 'copied' if make else 'would be copied', s, f))\n    if not make:\n        out.append('Nothing was changed. Press COPY to do it.')\n    else:\n        out.append('Ctrl+Z undoes this whole run in one step.')\n    return out\n\n\ndef work_target(doc, tgt, dz, off, shift, plan, dup, levels, wall_mode, rep, by_id):\n    copy = plan['copy']\n    newmap = {}\n    plain = [d for d in copy if d['key'] not in ('STAIRS', 'ROOMS') and not (d['key'] == 'RAILINGS' and d.get('host_key') == 'STAIRS')]\n    stairs = [d for d in copy if d['key'] == 'STAIRS']\n    stair_rails = [d for d in copy if d['key'] == 'RAILINGS' and d.get('host_key') == 'STAIRS']\n    rooms = [d for d in copy if d['key'] == 'ROOMS']\n    done_all = []\n    late = []                                   # doors / windows to put on a wall after the bulk copy\n    # 1 one CopyElements for everything that is not a stair / room: doors + windows travel with their wall\n    if plain:\n        new, err = sub_copy(doc, [d['eid'] for d in plain], dz)\n        if err is None:\n            done = place_copy(doc, plain, new, tgt, dz, rep, newmap)\n            done_all += done\n            for d, ne in done:\n                rep.copied(tgt.Name, d['key'])\n        else:\n            rep.note(tgt.Name, plain[0]['key'], 'Revit refused the copy in one go (' + err + ') - copied one by one')\n            free = [d for d in plain if d.get('host') is None or d['host'] not in by_id or d.get('host_key') != 'WALLS']\n            hosted = [d for d in plain if d not in free]\n            for d in free:\n                new1, err1 = sub_copy(doc, [d['eid']], dz)\n                if err1:\n                    rep.failed(tgt.Name, d['key'], '{0} {1} ({2}): {3}'.format(LABEL[d['key']].lower(), d['id'], d.get('tname') or '', err1))\n                    continue\n                done = place_copy(doc, [d], new1, tgt, dz, rep, newmap)\n                done_all += done\n                for dd, ne in done:\n                    rep.copied(tgt.Name, dd['key'])\n            came = {}                           # did the wall's own copy bring its doors / windows along?\n            if hosted:\n                try:\n                    doc.Regenerate()\n                    came = find_dups(doc, hosted, dz)\n                except Exception as ex:\n                    log('hosted check: {0}'.format(ex))\n            for d in hosted:\n                if newmap.get(d['host']) is None:\n                    rep.failed(tgt.Name, d['key'], '{0} {1}: its wall could not be copied'.format(LABEL[d['key']].lower(), d['id']))\n                elif d['id'] in came:\n                    ne = doc.GetElement(mkid(came[d['id']]))\n                    if ne is not None:\n                        done_all.append((d, ne))\n                    rep.copied(tgt.Name, d['key'])\n                elif d['key'] in ('DOORS', 'WINDOWS'):\n                    late.append(d)\n                else:\n                    rep.failed(tgt.Name, d['key'], '{0} {1}: did not come along with its wall'.format(LABEL[d['key']].lower(), d['id']))\n    # 2 wall-hosted fixtures whose wall is not part of this run: one by one\n    for d in plan['solo']:\n        new1, err1 = sub_copy(doc, [d['eid']], dz)\n        if err1:\n            rep.skipped(tgt.Name, d['key'], 'needs its wall - tick Walls too')\n            continue\n        done = place_copy(doc, [d], new1, tgt, dz, rep, newmap)\n        done_all += done\n        for dd, ne in done:\n            rep.copied(tgt.Name, dd['key'])\n    # 3 stairs one by one (each with its railings): they have their own base / top level\n    for d in stairs:\n        rails = [r for r in stair_rails if r['host'] == d['id']]\n        new1, err1 = sub_copy(doc, [d['eid']] + [r['eid'] for r in rails], dz)\n        if err1:\n            rep.failed(tgt.Name, 'STAIRS', 'stair {0}: Revit could not copy it ({1}). Copy it by hand: Paste > Aligned to Selected Levels'.format(\n                d['id'], err1))\n            for r in rails:\n                rep.skipped(tgt.Name, 'RAILINGS', 'its stair could not be copied')\n            continue\n        done = place_copy(doc, [d] + rails, new1, tgt, dz, rep, newmap)\n        done_all += done\n        for dd, ne in done:\n            rep.copied(tgt.Name, dd['key'])\n    # 4 rooms: new rooms at the same X,Y (name copied, number left to Revit)\n    for d in rooms:\n        try:\n            r = room_copy(doc, d, tgt)\n            if r is None:\n                rep.skipped(tgt.Name, 'ROOMS', 'a room is already there')\n            else:\n                rep.copied(tgt.Name, 'ROOMS')\n        except Exception as ex:\n            rep.failed(tgt.Name, 'ROOMS', 'room {0}: {1}'.format(d['id'], (str(ex).splitlines() or ['?'])[0][:120]))\n    if rooms:\n        rep.note(tgt.Name, 'ROOMS', 'room names are copied; room numbers are new - renumber them')\n    fix_levels(doc, done_all, tgt, shift, levels, dz, off, wall_mode, rep)\n    # 5 doors / windows onto the same wall that already stands on the target level\n    for d in plan['rehost'] + late:\n        hid = newmap.get(d['host'])\n        if hid is None and dup.get(d['host']) is not None:\n            hid = mkid(dup[d['host']])\n        if hid is None or doc.GetElement(hid) is None:\n            rep.failed(tgt.Name, d['key'], '{0} {1}: the wall on the target level was not found'.format(LABEL[d['key']].lower(), d['id']))\n            continue\n        try:\n            rehost_one(doc, d, hid, tgt, dz)\n            rep.copied(tgt.Name, d['key'])\n            rep.rehosted(tgt.Name, d['key'])\n        except Exception as ex:\n            rep.failed(tgt.Name, d['key'], '{0} {1}: could not be placed on the wall - {2}'.format(\n                LABEL[d['key']].lower(), d['id'], (str(ex).splitlines() or ['?'])[0][:100]))\n\n\n# =====================================================================\n#  DYNAMO / DYNAMO PLAYER PART  -  B26 FLOOR COPY inputs:\n#    0  Source level        dropdown of the project's levels\n#    1  Source level name   text; blank = the dropdown (0), and if that is empty the level of the open floor plan\n#    2  Copy UP             True = to floors above the source, False = to floors below\n#    3  Target levels       NEXT = the next floor, ALL = every floor in that direction, or names \"L2, L3\", or \"L2..L5\"\n#    4  All elements        5 Floors   6 Walls   7 Doors and windows   8 Columns and beams   9 Structural elements\n#   10  Furniture and fixtures   11 MEP elements   12 Stairs and railings   13 Ceilings and roofs   14 Rooms\n#   15  Only the elements I selected in Revit (select them BEFORE Run)\n#   16  Vertical offset mm  0 = exactly on the target level\n#   17  If already there    SKIP = do not double it, COPY = copy anyway\n#   18  COPY                True = copy.  False = check only: does it, reports it, rolls everything back\n#  Ctrl+Z in Revit undoes the whole run.\n# =====================================================================\nimport traceback\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\nTM = None\ndoc = globals().get('doc')\nuidoc = globals().get('uidoc')\nif DYNAMO:\n    try:\n        clr.AddReference('RevitServices')\n        from RevitServices.Persistence import DocumentManager\n        from RevitServices.Transactions import TransactionManager\n        _dyn_doc = DocumentManager.Instance.CurrentDBDocument\n        if _dyn_doc is not None:\n            doc = _dyn_doc\n            try:\n                uidoc = DocumentManager.Instance.CurrentUIApplication.ActiveUIDocument\n            except Exception:\n                pass\n            TM = TransactionManager\n    except Exception:\n        pass\n    RAW = list(IN)\nelse:\n    RAW = list(globals().get('B26_INPUTS', []))\n\n\ndef _inp(i, default):\n    try:\n        v = RAW[i]\n    except Exception:\n        return default\n    if v is None or (isinstance(v, str) and not v.strip()):\n        return default\n    return v\n\n\ndef _flag(i, default):\n    v = _inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y')\n    return bool(v)\n\n\ndef _level_name(v):\n    \"\"\"Dynamo level dropdown hands over a wrapped Level (or a list with one)\"\"\"\n    if v is None:\n        return ''\n    if isinstance(v, (list, tuple)):\n        v = v[0] if v else None\n        if v is None:\n            return ''\n    if isinstance(v, str):\n        return v.strip()\n    for attr in ('Name',):\n        try:\n            n = getattr(v, attr)\n            if n:\n                return str(n)\n        except Exception:\n            pass\n    try:\n        return str(v.InternalElement.Name)\n    except Exception:\n        return ''\n\n\nout = []\nOPT_ORDER = ['ALL', 'FLOORS', 'WALLS', 'DOORWIN', 'COLBEAM', 'STRUCT', 'FURN', 'MEP', 'STAIRS', 'CEILROOF', 'ROOMS', 'SELECTED']\ntry:\n    if doc is None:\n        raise Exception('No Revit document.')\n    if TM is not None:\n        TM.Instance.ForceCloseTransaction()\n    source = str(_inp(1, '')).strip() or _level_name(_inp(0, None))\n    options = [k for i, k in enumerate(OPT_ORDER) if _flag(i + 4, k == 'ALL')]\n    if 'SELECTED' in options:\n        options = ['SELECTED']\n    out = run(doc, uidoc, {'source': source, 'direction': 'UP' if _flag(2, True) else 'DOWN',\n                           'targets': str(_inp(3, 'NEXT')).strip(), 'options': options,\n                           'offset_mm': str(_inp(16, '0')).lower().replace('mm', '').strip() or '0',\n                           'dups': str(_inp(17, 'SKIP')).strip(), 'make': _flag(18, False)})\nexcept Exception as ex:\n    out.append('FAILED: ' + str(ex))\n    log(traceback.format_exc())\nlog('\\n'.join(out))\nif DYNAMO and not globals().get('NO_DIALOG'):\n    try:\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog\n        td = TaskDialog('B26 Floor Copy')\n        td.MainInstruction = 'Failed' if any(l.startswith('FAILED') for l in out) else (\n            [l for l in out if l.startswith('RESULT')] or ['Done'])[0]\n        td.MainContent = '\\n'.join(out)[:1900]\n        td.GetType().GetMethod('Show', __import__('System').Type.EmptyTypes).Invoke(td, None)\n    except Exception:\n        pass\nOUT = out\n'''\n\n# ---------------------------------------------------------------- run the graph code\nimport io as _io\nimport datetime as _dt\nimport traceback as _tb\n_bi.__revit__ = _DM.Instance.CurrentUIApplication\n_g = {'__name__': '__main__', '__builtins__': _bi, 'IN': globals().get('IN', [])}\n_sdx_closer = _sdx_test_closer()\ntry:\n    exec(_sdx_compile(_SD_MAIN, 'B26_MODEL_Floor_Copy_Elements_To_Levels_Above_Or_Below_All_Or_By_Category', 'exec'), _g)\n    OUT = _g.get('OUT')\nexcept SystemExit:\n    OUT = _g.get('OUT')\nexcept Exception:\n    _error = _tb.format_exc()\n    _log = _os.path.join(_os.path.expanduser('~'), 'Documents', 'SD_Tools_Logs')\n    try:\n        if not _os.path.isdir(_log):\n            _os.makedirs(_log)\n        _log = _os.path.join(_log, '%s_%s.txt' % ('B26 Floor Copy Elements', _dt.datetime.now().strftime('%Y%m%d_%H%M%S')))\n        with _io.open(_log, 'w', encoding='utf-8') as _f:\n            _f.write(_error)\n    except Exception:\n        _log = ''\n    try:\n        from Autodesk.Revit.UI import TaskDialog as _TD\n        _TD.Show('B26 Floor Copy Elements', ('The tool stopped with an error (nothing more was done).\\nLog: %s\\n\\n%s' % (_log, _error))[-1800:])\n    except Exception:\n        pass\n    OUT = 'ERROR\\n' + _error\nif _sdx_closer:\n    _sdx_closer[0].Stop()\n    OUT = u'%s\\n[test mode] %s' % (OUT, ' | '.join(_sdx_closer[1]))\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "fd35d8f5b69641ba97dad2bb57888dc3",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "f5fbbb84da0c478bb136e3acefe463e8",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "62410255a8284867b3ec2352db3450ca",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a6674be13e2240af83202d3c7d9bcd9e",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b8a49a0742a742bcb4b1ea3f0f023af2",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d13952345f5b48978929dd01ceac87c8",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "aa8058e959e941fda1fc969c73081b30",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9745104e2f2d4a7d9ebff2e6504fc296",
+          "Name": "IN[6]",
+          "Description": "Input #6",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "707f132d5e404274bbc54af65d1f5952",
+          "Name": "IN[7]",
+          "Description": "Input #7",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d64b94bd0ea44aa68a79323a39a74d95",
+          "Name": "IN[8]",
+          "Description": "Input #8",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d0ffaf0fa77a4abdb76d87b3274ea48d",
+          "Name": "IN[9]",
+          "Description": "Input #9",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9925d208eb85406992eae7c7ecf157ee",
+          "Name": "IN[10]",
+          "Description": "Input #10",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "188f3610aa874c598aab27079eea08c0",
+          "Name": "IN[11]",
+          "Description": "Input #11",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "5731fb8a35194808819ffbee9e01399c",
+          "Name": "IN[12]",
+          "Description": "Input #12",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "acf9e21d71fb4e41804cbdfd31d7995b",
+          "Name": "IN[13]",
+          "Description": "Input #13",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1682659d3d81475e91a4e199f445a649",
+          "Name": "IN[14]",
+          "Description": "Input #14",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "08f72bb073f04199afc9de79d33d8782",
+          "Name": "IN[15]",
+          "Description": "Input #15",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fdfb03366ecd41f6a82c1e967f2a14ac",
+          "Name": "IN[16]",
+          "Description": "Input #16",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "97457aa71790494baeaf04aecc4c9c0c",
+          "Name": "IN[17]",
+          "Description": "Input #17",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e3d065192a884443878b46ba53e9657d",
+          "Name": "IN[18]",
+          "Description": "Input #18",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "bb2609a801dc47f9984c6eb618abc437",
+          "Name": "OUT",
+          "Description": "Result of the Python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 760.0,
+      "WatchHeight": 520.0,
+      "Id": "112bb8f73acb4973a17dc2eb2f848cba",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "f9ec912fc58e4f6299e2cf1308c28aa5",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ea7a6c8bad3a49998adc35c174de4eac",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "f3b2f6480bc4468aacde9107cff411c9",
+      "End": "f5fbbb84da0c478bb136e3acefe463e8",
+      "Id": "aebdc288fd79405dbb815ed3a456aa2a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1f89739a0cd647f187758c145bb59b2a",
+      "End": "62410255a8284867b3ec2352db3450ca",
+      "Id": "7eeb371d82b24652a43d352f59c081e4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7e2ad3223acd4e978361881bf7175892",
+      "End": "a6674be13e2240af83202d3c7d9bcd9e",
+      "Id": "5dc9862aaab6432a837945c0c1afa707",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a91fcb086337411fb2c66ffd9dda9ed6",
+      "End": "b8a49a0742a742bcb4b1ea3f0f023af2",
+      "Id": "1b90094426ce46e894678b2db1ea96b3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "77abf2d98b324d12b42ab36af801f1a9",
+      "End": "d13952345f5b48978929dd01ceac87c8",
+      "Id": "19e4f143e7a347968623d67dda39c6a5",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5c335adce9554a8cbedd5535ee5b1806",
+      "End": "aa8058e959e941fda1fc969c73081b30",
+      "Id": "4ce70247d49c4423970b964033370974",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "22a2337bbd084acf8561a7c246e26a0d",
+      "End": "9745104e2f2d4a7d9ebff2e6504fc296",
+      "Id": "25e4be5943014989ac8ac921deff0c8a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0049734d38254118b468051e859eb61b",
+      "End": "707f132d5e404274bbc54af65d1f5952",
+      "Id": "bf59e059730840a193a5c19f8cd3663d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "bab315b5f27d4d43b88e7ab11ec58582",
+      "End": "d64b94bd0ea44aa68a79323a39a74d95",
+      "Id": "c2cca25639ad45e6b06a3272946aa495",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4c901945aaaf4da3bb99c570fd1ae458",
+      "End": "d0ffaf0fa77a4abdb76d87b3274ea48d",
+      "Id": "03e2ab48da074558b922029dad6a160d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "18a31d9e965b4534aa3b42966787f745",
+      "End": "9925d208eb85406992eae7c7ecf157ee",
+      "Id": "d3b906be47a64d1faf8bacc004c2b09e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a5eed0586416428b922d93341c38d70b",
+      "End": "188f3610aa874c598aab27079eea08c0",
+      "Id": "52f10ec0d0b442cd8c3a6f2f1cfdb79f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b602bd31acb04f0482c0903bdfe0f96a",
+      "End": "5731fb8a35194808819ffbee9e01399c",
+      "Id": "71a977e4e3244af2b93a5dd159a00347",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8862197506e44385871196caa6dba187",
+      "End": "acf9e21d71fb4e41804cbdfd31d7995b",
+      "Id": "d5230e7f770442bcb27c4a9998f23872",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a85f6858501041349c7f7875786a269c",
+      "End": "1682659d3d81475e91a4e199f445a649",
+      "Id": "0fdba97aa9ab45d1aad6dbf96c1c6cfc",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "570cc0418fd24bedaa59e75506729edc",
+      "End": "08f72bb073f04199afc9de79d33d8782",
+      "Id": "5abe558526bb43b393d1711bb54f5570",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4a9e2491b793429face043302f5289d0",
+      "End": "fdfb03366ecd41f6a82c1e967f2a14ac",
+      "Id": "ec23196a56364b5d8b37aebca91289b7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "49b0e3077ccc4bd59b0f613ee9b29713",
+      "End": "97457aa71790494baeaf04aecc4c9c0c",
+      "Id": "debfa8a64c974647aa638076ee6b23c6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c91d489e87a548719e04a56b797ddf57",
+      "End": "e3d065192a884443878b46ba53e9657d",
+      "Id": "2c17cf2bd3e946b69662253d7392166f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "bb2609a801dc47f9984c6eb618abc437",
+      "End": "f9ec912fc58e4f6299e2cf1308c28aa5",
+      "Id": "94c3af02da1f46878b669518e36e72d9",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "9c4bb54ff1144fe6af277c99065062fd",
+        "Name": "00 Source floor (level to copy FROM)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "e5ad0f50cc8540a0b967ed310ec24eef",
+        "Name": "01 or type the source level name (blank = dropdown above / open plan)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 150
+      },
+      {
+        "Id": "0acea0bd45af45258a8987902d6a5d5a",
+        "Name": "02 Copy UP to floors above (False = DOWN to floors below)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 300
+      },
+      {
+        "Id": "761e7a96bb8d4e259148f20c5fd00987",
+        "Name": "03 Target floors: NEXT / ALL / names L2, L3 / range L2..L5",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 450
+      },
+      {
+        "Id": "3f597378331b4e56b692c76ee671d45e",
+        "Name": "04 All elements",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 0
+      },
+      {
+        "Id": "a6ebf2a888bd4a058acc9adcd584461b",
+        "Name": "05 Floors",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 150
+      },
+      {
+        "Id": "0d6e720b61894c1dbe716a67610b7e6d",
+        "Name": "06 Walls",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 300
+      },
+      {
+        "Id": "d76a65f78c2b47698a2e7163ce4ca7ab",
+        "Name": "07 Doors and windows",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 450
+      },
+      {
+        "Id": "87ad9653d0ef4737aeacefffb8090bcb",
+        "Name": "08 Columns and beams",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 600
+      },
+      {
+        "Id": "37f7eb42af164aa2be7b8211f07bae30",
+        "Name": "09 Structural elements",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 750
+      },
+      {
+        "Id": "1e95cd852d6c48208797e244236651f1",
+        "Name": "10 Furniture and fixtures",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 900
+      },
+      {
+        "Id": "567345e41ebc44a8907b626d9b20e110",
+        "Name": "11 MEP elements",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 1050
+      },
+      {
+        "Id": "8a1f386d7f8c4e43ad8222f6c3817699",
+        "Name": "12 Stairs and railings",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 1200
+      },
+      {
+        "Id": "bce13578a3074e8e8bbc79b1c0c920cc",
+        "Name": "13 Ceilings and roofs",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 1350
+      },
+      {
+        "Id": "ad1bff9b67d54aca981df56359789a5e",
+        "Name": "14 Rooms",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 1500
+      },
+      {
+        "Id": "349bd5b1841b4525832ac1506bfbd513",
+        "Name": "15 Only the elements I selected in Revit",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 620,
+        "Y": 1650
+      },
+      {
+        "Id": "82dd9b760e7d4b7bac553641fb56512d",
+        "Name": "16 Vertical offset mm (0 = none)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1240,
+        "Y": 0
+      },
+      {
+        "Id": "583fee62df304b1e932e02d0dece0341",
+        "Name": "17 If already there: SKIP (no doubles) / COPY (copy anyway)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1240,
+        "Y": 150
+      },
+      {
+        "Id": "0e3681909d774222b57a9a533a93a3c1",
+        "Name": "18 COPY (False = check only, changes nothing)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1240,
+        "Y": 300
+      },
+      {
+        "Id": "fd35d8f5b69641ba97dad2bb57888dc3",
+        "Name": "B26 FLOOR COPY ENGINE",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1880.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "112bb8f73acb4973a17dc2eb2f848cba",
+        "Name": "RESULT (copied / skipped / failed)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2230.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "61bfeafeedd64122b814670dfc033784",
+        "Title": "1  FROM WHICH FLOOR, TO WHICH FLOORS",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "9c4bb54ff1144fe6af277c99065062fd",
+          "e5ad0f50cc8540a0b967ed310ec24eef",
+          "0acea0bd45af45258a8987902d6a5d5a",
+          "761e7a96bb8d4e259148f20c5fd00987"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 580.0,
+        "Height": 735,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 640,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFB458"
+      },
+      {
+        "Id": "8a2fc358ff8748f39c068ae63efc8614",
+        "Title": "2  WHAT TO COPY (True / False)",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "3f597378331b4e56b692c76ee671d45e",
+          "a6ebf2a888bd4a058acc9adcd584461b",
+          "0d6e720b61894c1dbe716a67610b7e6d",
+          "d76a65f78c2b47698a2e7163ce4ca7ab",
+          "87ad9653d0ef4737aeacefffb8090bcb",
+          "37f7eb42af164aa2be7b8211f07bae30",
+          "1e95cd852d6c48208797e244236651f1",
+          "567345e41ebc44a8907b626d9b20e110",
+          "8a1f386d7f8c4e43ad8222f6c3817699",
+          "bce13578a3074e8e8bbc79b1c0c920cc",
+          "ad1bff9b67d54aca981df56359789a5e",
+          "349bd5b1841b4525832ac1506bfbd513"
+        ],
+        "HasNestedGroups": false,
+        "Left": 600.0,
+        "Top": -95.0,
+        "Width": 580.0,
+        "Height": 1935,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 1840,
+        "TextblockHeight": 85.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "f3cb1e3fdb054127973c25d3027bf4d0",
+        "Title": "3  OPTIONS + RUN",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "82dd9b760e7d4b7bac553641fb56512d",
+          "583fee62df304b1e932e02d0dece0341",
+          "0e3681909d774222b57a9a533a93a3c1"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1220.0,
+        "Top": -95.0,
+        "Width": 580.0,
+        "Height": 585,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 490,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "bc710ca0b4734fe2afeae565ac9632c6",
+        "Title": "HOW TO USE:  00 = the floor to copy FROM.  02 = True copies UP to the floors above, False copies DOWN to the floors below.  03 = NEXT (one floor), ALL, or level names.  04-14 = what to copy (\"All elements\" contains the others).  15 = only what you selected in Revit before Run.  Keep 18 = False first: it reports what WOULD be copied and changes nothing.  Then set 18 = True.  Elements already on the target floor are skipped (17).  Ctrl+Z in Revit undoes a run.",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -420.0,
+        "Width": 1800.0,
+        "Height": 260.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -420.0,
+        "InitialHeight": 175.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

@@ -1,0 +1,1059 @@
+{
+  "Uuid": "62a3122f-055a-53db-ae4d-c725c70590f1",
+  "IsCustomNode": false,
+  "Description": "Wall to Wall Dimensions in the open plan. One job only, made from D16 Auto Dimension (same code, the other jobs switched off).",
+  "Name": "D16a_DRAWINGS_Grid_To_Grid_Dimensions",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "1fbb9bbb54974f8faa1a8e0689edef67",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "cc7feedc39c344b7900d96f245136222",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "f3d00105243f45df85274786ed43c2f1",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f1855059d07b41799bf741c8ededc326",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "2244a58c03ca44dda33458cbeaed7300",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "69f272ce909940c69afb740ebf561935",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "fc93166ab8154e0880d78ffc8300c42a",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "57f995c9101b47698b34d9df71e1a0bd",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "100f9c4ec5dd48fd8d4c1380dfdeebd6",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2bec7055049f4f2b91698394f5cedd50",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "f2377e9c33bc4ff48e38d3f0473e2bab",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d8232471246b4843b36eb2418f5e8d81",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "eba42304882e43d0bce1d260c749bc86",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e2b0ac9501a64de98bd2785038e22d8b",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "d944930ed3984fed971cab6d6c2ab930",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "20950a6a1ab24baabd571b976642a025",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "VIEW"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "6b3458c674cd49e4abfe428fea8c7fcb",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ec8f36937ba1497a803af881279f3ff3",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "BOTH"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "5400d0fb6b26499e8f2e3ac467b94b8b",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ecd1008afc9242aaa32bedda25883903",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "BOTTOM-LEFT"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "89e36c76b2fb4beeb6caa6ff59aa4942",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e9944f6e10b04d76bef7471a8d426ccd",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "10"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "13809157fe3f488ab37836f63fa994fd",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "89a73fd8bc744b018b35ad8725b9e6e8",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "7"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "d679d2785a434e40bc62572e2baabf66",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9803ae93a707455d99cac66e54b468ae",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "ISO"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "2ac3d728cf3844f0a410bf9b9d9083a4",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "040d8dbd7bfd42b7bc0e487614b7dbe9",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "30"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "d906ed8dc56a42819eafa7baa5222413",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d1dc71260f254f61850a51994e2b8416",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "2c0f35d8efae4d85a8350ad574d101cf",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9f9370b8ab5b4c17b1b8480c37e9b01c",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "23a9e0e8d9064bfbb1eb8ac96a70acad",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "58704a3a4eac46cba2e281cbc1901472",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "2.5"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('D16b', 'D', 'D16b Wall to Wall Dimensions')\n_iandi_licence_check()\n# ---- end of licence check ----\n\n# ------------------------------------------------------------------ I&I button windows (added 2026-12-03)\n#  Run from the ribbon button there is no Dynamo window, so without these the user sees nothing at all.\ndef _ii_show(box):\n    \"\"\"box.Show() raises 'No method matches' in Dynamo CPython3 (and was swallowed: no window at all)\"\"\"\n    try:\n        from System import Array, Object, Type\n        return box.GetType().GetMethod('Show', Array[Type]([])).Invoke(box, Array[Object]([]))\n    except Exception as ex:\n        _ii_note('window failed: %s' % ex)\n        raise\n\n\ndef _ii_note(text):\n    \"\"\"why a window did not appear: %APPDATA%\\\\pyRevit\\\\ii_windows_log.txt\"\"\"\n    try:\n        import io, os, time\n        path = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'ii_windows_log.txt')\n        with io.open(path, 'a', encoding='utf-8') as f:\n            f.write(u'%s  %s\\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))\n    except Exception:\n        pass\n\n\ndef _ii_button():\n    \"\"\"True when run from the ribbon button (no visible Dynamo window in this Revit)\"\"\"\n    if globals().get('NO_DIALOG'):\n        return False\n    try:\n        import ctypes, os\n        user, pid, seen = ctypes.windll.user32, os.getpid(), []\n        def look(h, _):\n            owner = ctypes.c_ulong()\n            user.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(owner))\n            if owner.value == pid and user.IsWindowVisible(ctypes.c_void_p(h)):\n                text = ctypes.create_unicode_buffer(200)\n                user.GetWindowTextW(ctypes.c_void_p(h), text, 200)\n                if text.value == 'Dynamo' or text.value.startswith('Dynamo '):\n                    seen.append(1)\n            return True\n        callback = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(look)\n        user.EnumWindows(callback, None)\n        return not seen\n    except Exception:\n        return True\n\n\ndef _ii_apply(values, title, question, switches):\n    \"\"\"a preview-only switch cannot be changed from the button, so ask. Closing the box = preview.\"\"\"\n    if not _ii_button():\n        return values\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = question\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Yes - make the changes')\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, 'Preview only - change nothing')\n        if _ii_show(box) == TaskDialogResult.CommandLink1:\n            changed = list(values)\n            for index in switches:\n                changed[index] = True\n            return changed\n    except Exception as ex:\n        _ii_note('%s: question window: %s' % (title, ex))\n    return values\n\n\ndef _ii_report(title, result, note='', path=None, auto=False):\n    \"\"\"show what the tool did, or what is wrong\"\"\"\n    if not _ii_button():\n        _ii_note('%s: Dynamo window open or test run - no report window' % title)\n        return\n    import os\n    has_file = bool(path) and os.path.isfile(str(path))\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        parts = result if isinstance(result, (list, tuple)) else [result]\n        lines = '\\n'.join(str(p) for p in parts if p is not None).splitlines()\n        bad = any(l.lstrip().startswith(('FAILED', 'STOPPED')) for l in lines)\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = title + ('  -  something is wrong' if bad else '  -  finished')\n        text = '\\n'.join(lines[:30])[:2500] or 'The tool gave no message.'\n        box.MainContent = text + ('\\n\\n' + note if note else '')\n        if len(lines) > 30:\n            box.ExpandedContent = '\\n'.join(lines[30:])[:6000]\n        if has_file and not auto:\n            box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Open the Excel file')\n        if _ii_show(box) == TaskDialogResult.CommandLink1 and has_file and not auto:\n            os.startfile(str(path))\n    except Exception as ex:\n        _ii_note('%s: report window: %s' % (title, ex))\n    if auto and has_file:\n        try:\n            os.startfile(str(path))\n        except Exception as ex:\n            _ii_note('%s: could not open %s: %s' % (title, path, ex))\n# ------------------------------------------------------------------ end of I&I button windows\n\n\n# -*- coding: utf-8 -*-\n# =====================================================================\n#  D16 AUTO DIMENSION   (Revit 2026)   v1\n#  Automatic, tidy dimension strings in the open PLAN view:\n#    GRID        grid-to-grid chain + overall grid dimension\n#    WALL_WALL   wall faces: spans between walls on the outside + room widths / lengths inside + overall building\n#    DOOR        wall face (or opening edge) -> door opening edges -> wall face, along each host wall\n#    WINDOW      same for windows\n#    THICK       thickness of the walls on the outside string\n#  Every dimension string sits on its own parallel line, the same distance apart (paper mm), outside the building:\n#    closest = openings (door / window), then wall string, then grid string, outermost = overall.\n#  Every dimension made here carries a hidden tag (extensible storage)  D16 AUTO|<kind>.  Run again = the earlier D16 dimensions of\n#  the ticked kinds in this view are replaced (no doubles).  Delete = removes only D16 dimensions.  One undo (Ctrl+Z).\n#  Engine = pure Revit API, works in pyRevit (IronPython 2.7) and Dynamo CPython3.  No f-strings, no generator\n#  expressions (they fail inside long functions on Revit 2026's IronPython).\n# =====================================================================\nimport clr\nimport math\nimport traceback\nclr.AddReference('RevitAPI')\nfrom Autodesk.Revit.DB import (FilteredElementCollector, BuiltInCategory, BuiltInParameter, Wall, WallKind, Grid, Line, XYZ,\n                               Reference, ReferenceArray, Dimension, DimensionType, DimensionStyleType, ElementTypeGroup,\n                               HostObjectUtils, ShellLayerType, Options, ViewPlan, ViewType, Transaction, TransactionGroup,\n                               FamilyInstance, FamilyInstanceReferenceType, SpatialElementBoundaryOptions,\n                               SpatialElementBoundaryLocation, PlanarFace, Solid, IFailuresPreprocessor, FailureSeverity,\n                               FailureProcessingResult, Curve, ElementId, ElementType, FormatOptions, UnitTypeId,\n                               TransactionStatus)\nfrom System.Collections.Generic import List\nfrom System import Guid, String\nfrom Autodesk.Revit.DB.ExtensibleStorage import Schema, SchemaBuilder, Entity, AccessLevel\n\nD16_TITLE = 'D16 Auto Dimension'\nD16_TAG = 'D16 AUTO'\nMMF = 1.0 / 304.8\n\nD16_DEFAULTS = {\n    'grid': True,          # grid-to-grid chain + overall\n    'wall_wall': True,     # wall faces: spans outside, room widths inside, overall building\n    'door': True,          # wall -> door opening -> wall\n    'window': True,        # wall -> window opening -> wall\n    'thick': True,         # wall thickness\n    'overall': True,       # overall dimension string (outermost)\n    'rooms': True,         # internal room width / length (part of wall_wall)\n    'scope': 'VIEW',       # VIEW = everything in the open view, SELECTED = only the selected elements\n    'direction': 'BOTH',   # BOTH / HORIZONTAL / VERTICAL\n    'side': 'BOTTOM-LEFT',  # side of the building for the grid / wall / overall strings: BOTTOM-LEFT or TOP-RIGHT\n    'offset': 10.0,        # paper mm: building face -> first string\n    'spacing': 7.0,        # paper mm between strings\n    'dim_type': 'ISO',     # 'ISO' = ISO 129 / ISO 3098 style (made once from the project default), a style NAME, or '' = project default\n    'text_mm': 2.5,        # ISO text height in paper mm\n    'tidy_text': True,     # move dimension texts that would overlap (short spans) up / out so every number can be read\n    'min_len': 30.0,       # model mm: shorter spans are not dimensioned\n    'delete_only': False,  # only delete the D16 dimensions of this view\n}\n\n# Wall-to-Wall and Wall thickness share the wall string (run together = one continuous chain), so either one replaces the other's earlier output\nKINDS_OF = {'grid': ['GRID', 'GRID_ALL'], 'wall_wall': ['WALL', 'ROOM', 'BUILDING', 'THICK'], 'door': ['DOOR'], 'window': ['WINDOW'],\n            'thick': ['THICK', 'WALL']}\nORDER = ['OPEN', 'WOPEN', 'WALL', 'OVERALL', 'GRID', 'GOVERALL']      # outward from the building: doors, windows, walls, overall, grids, grid overall\n\n\ndef idv(eid):\n    try:\n        return int(eid.Value)\n    except Exception:\n        return int(eid.IntegerValue)\n\n\ndef tname(e):\n    try:\n        return e.GetType().Name\n    except Exception:\n        return ''\n\n\ndef type_name(t):\n    if t is None:\n        return ''\n    for bip in (BuiltInParameter.SYMBOL_NAME_PARAM, BuiltInParameter.ALL_MODEL_TYPE_NAME):\n        try:\n            p = t.get_Parameter(bip)\n            if p is not None and p.AsString():\n                return p.AsString()\n        except Exception:\n            pass\n    return ''\n\n\ndef comment_of(e):\n    try:\n        p = e.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)\n        return (p.AsString() or '') if p is not None else ''\n    except Exception:\n        return ''\n\n\ndef set_comment(e, txt):\n    try:\n        p = e.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)\n        if p is not None and not p.IsReadOnly:\n            p.Set(txt)\n    except Exception:\n        pass\n\n\n# ------------------------------------------------------------------ tag stored IN the dimension (Dimension has no Comments parameter)\n_SCHEMA = [None]\n_SCHEMA_GUID = Guid('6f8d2a3e-1c44-4b7e-9d10-5a2e7b8c9d16')\n\n\ndef get_schema():\n    if _SCHEMA[0] is not None:\n        return _SCHEMA[0]\n    sc = Schema.Lookup(_SCHEMA_GUID)\n    if sc is None:\n        b = SchemaBuilder(_SCHEMA_GUID)\n        b.SetSchemaName('SD_D16_AutoDim')\n        try:\n            b.SetReadAccessLevel(AccessLevel.Public)\n        except Exception:\n            pass\n        try:\n            b.SetWriteAccessLevel(AccessLevel.Public)\n        except Exception:\n            pass\n        b.AddSimpleField('Tag', clr.GetClrType(String))\n        sc = b.Finish()\n    _SCHEMA[0] = sc\n    return sc\n\n\ndef _entity_call(ent, name, *args):\n    \"\"\"Entity.Get<String> / Set<String>(Field, ...). Dynamo CPython3 only tries the first Set Revit lists, which wants\n    a third value, so ent.Set[String](field, text) says \"No method matches\": pick the method ourselves.\"\"\"\n    from System import Array, Object\n    for m in clr.GetClrType(Entity).GetMethods():\n        p = m.GetParameters()\n        if m.Name == name and len(p) == len(args) and p[0].ParameterType.Name == 'Field':\n            return m.MakeGenericMethod(clr.GetClrType(String)).Invoke(ent, Array[Object](list(args)))\n    raise Exception('Entity.%s(Field) not found' % name)\n\n\n_TAG_LOGGED = []\n\n\ndef set_tag(d, text):\n    step = 'schema'\n    try:\n        sc = get_schema()\n        step = 'entity'\n        ent = Entity(sc)\n        step = 'value'\n        _entity_call(ent, 'Set', sc.GetField('Tag'), text)\n        step = 'store'\n        d.SetEntity(ent)\n        return True\n    except Exception as ex:\n        _ERR.append('tag at %s: %s' % (step, str(ex)[:120]))\n        if not _TAG_LOGGED:                                # the full error once, for finding the cause\n            _TAG_LOGGED.append(1)\n            try:\n                import io, os, traceback\n                path = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'D16_autodim_log.txt')\n                with io.open(path, 'a', encoding='utf-8') as f:\n                    f.write(u'TAG FAILED at step %s\\n%s\\n' % (step, traceback.format_exc()))\n            except Exception:\n                pass\n        return False\n\n\ndef get_tag(d):\n    try:\n        ent = d.GetEntity(get_schema())\n        if ent is None or not ent.IsValid():\n            return ''\n        return _entity_call(ent, 'Get', get_schema().GetField('Tag')) or ''\n    except Exception:\n        return ''\n\n\n# ------------------------------------------------------------------ failures: never a dialog\n_ERR = []\ntry:\n    import uuid as _uuid\n\n    class _Quiet(IFailuresPreprocessor):\n        __namespace__ = 'D16_' + _uuid.uuid4().hex[:10]\n\n        def PreprocessFailures(self, fa):\n            err = False\n            try:\n                for m in fa.GetFailureMessages():\n                    if m.GetSeverity() == FailureSeverity.Warning:\n                        fa.DeleteWarning(m)\n                    else:\n                        err = True\n                        try:\n                            _ERR.append(m.GetDescriptionText())\n                        except Exception:\n                            _ERR.append('Revit error')\n            except Exception:\n                pass\n            if err:\n                return FailureProcessingResult.ProceedWithRollBack\n            return FailureProcessingResult.Continue\nexcept Exception:\n    _Quiet = None\n\n\ndef _tx(doc, name):\n    t = Transaction(doc, name)\n    try:\n        if _Quiet is not None:\n            o = t.GetFailureHandlingOptions()\n            o.SetFailuresPreprocessor(_Quiet())\n            t.SetFailureHandlingOptions(o)\n    except Exception:\n        pass\n    return t\n\n\n# ------------------------------------------------------------------ view / dimension type\ndef plan_view(doc, uidoc):\n    v = None\n    try:\n        v = uidoc.ActiveView if uidoc is not None else doc.ActiveView\n    except Exception:\n        v = doc.ActiveView\n    if v is None or not isinstance(v, ViewPlan) or v.IsTemplate:\n        return None\n    return v\n\n\ndef level_z(view):\n    try:\n        return view.GenLevel.Elevation\n    except Exception:\n        return 0.0\n\n\ndef linear_types(doc):\n    out = []\n    for t in FilteredElementCollector(doc).OfClass(DimensionType):\n        try:\n            if t.StyleType == DimensionStyleType.Linear:\n                out.append(t)\n        except Exception:\n            pass\n    return out\n\n\nISO_STYLE = 'SD ISO 129 Linear'\n\n\ndef iso_style(doc, text_mm):\n    \"\"\"ISO 129 / ISO 3098 drafting style: text 2.5 mm (paper) Arial, text offset 1 mm, witness line gap 2 mm / extension 2 mm,\n    oblique tick, millimetres. Made once (duplicate of the project's default linear style); existing style reused.\"\"\"\n    types = linear_types(doc)\n    name = '%s %.1f mm' % (ISO_STYLE, text_mm)\n    for t in types:\n        if type_name(t) == name:\n            return t, 'ISO style \"%s\" (existing)' % name\n    base = None\n    try:\n        base = doc.GetElement(doc.GetDefaultElementTypeId(ElementTypeGroup.LinearDimensionType))\n    except Exception:\n        base = None\n    if base is None:\n        if not types:\n            return None, 'no linear dimension style to copy'\n        base = types[0]\n    dt = base.Duplicate(name)\n\n    def sp(pname, val):\n        try:\n            p = dt.LookupParameter(pname)\n            if p is not None and not p.IsReadOnly:\n                p.Set(val)\n        except Exception:\n            pass\n    sp('Text Size', text_mm * MMF)\n    sp('Text Font', 'Arial')\n    sp('Width Factor', 1.0)\n    sp('Text Offset', 1.0 * MMF)\n    sp('Witness Line Gap to Element', 2.0 * MMF)\n    sp('Witness Line Extension', 2.0 * MMF)\n    sp('Dimension Line Extension', 2.0 * MMF)\n    try:\n        ticks = []\n        for a in FilteredElementCollector(doc).OfClass(ElementType):\n            try:\n                if a.Category is None and 'DIAGONAL' in type_name(a).upper():\n                    ticks.append(a)\n            except Exception:\n                pass\n        ticks.sort(key=lambda a: ('3MM' not in type_name(a).upper().replace(' ', ''), len(type_name(a))))\n        if ticks:\n            sp('Tick Mark', ticks[0].Id)\n    except Exception:\n        pass\n    try:\n        fo = FormatOptions(UnitTypeId.Millimeters)\n        fo.UseDefault = False\n        fo.Accuracy = 1.0\n        dt.SetUnitsFormatOptions(fo)\n    except Exception:\n        pass\n    return dt, 'ISO style \"%s\" made: text %.1f mm Arial, oblique tick, witness gap / extension 2 mm, millimetres' % (name, text_mm)\n\n\ndef pick_dim_type(doc, name, text_mm=2.5):\n    \"\"\"-> (DimensionType, message). A named type if it exists, else the project's default linear type.\"\"\"\n    types = linear_types(doc)\n    key = (name or '').strip().lower()\n    if key == 'iso':\n        try:\n            return iso_style(doc, text_mm)\n        except Exception as ex:\n            return None, 'ISO style could not be made (%s) - project default used' % str(ex)[:60]\n    if key:\n        for t in types:\n            if type_name(t).lower() == key:\n                return t, 'dimension style \"%s\"' % type_name(t)\n        for t in types:\n            if key in type_name(t).lower():\n                return t, 'dimension style \"%s\" (closest to \"%s\")' % (type_name(t), name)\n    try:\n        tid = doc.GetDefaultElementTypeId(ElementTypeGroup.LinearDimensionType)\n        t = doc.GetElement(tid)\n        if t is not None:\n            note = 'dimension style \"%s\" (project default)' % type_name(t)\n            if key:\n                note += ' - \"%s\" not found' % name\n            return t, note\n    except Exception:\n        pass\n    if types:\n        return types[0], 'dimension style \"%s\" (first linear style)' % type_name(types[0])\n    return None, 'no linear dimension style in the project'\n\n\ndef type_names(doc):\n    return sorted(set([type_name(t) for t in linear_types(doc)]))\n\n\n# ------------------------------------------------------------------ geometry helpers (all internal units = feet)\ndef wall_axis(w):\n    \"\"\"-> ('V'|'H', centre line coordinate, run start, run end) for an orthogonal straight wall, else None.\n    'H' runs along X (centre = Y), 'V' runs along Y (centre = X).\"\"\"\n    try:\n        loc = w.Location\n        c = loc.Curve\n        if tname(c) != 'Line':\n            return None\n        p, q = c.GetEndPoint(0), c.GetEndPoint(1)\n    except Exception:\n        return None\n    dx, dy = q.X - p.X, q.Y - p.Y\n    L = math.sqrt(dx * dx + dy * dy)\n    if L < 1e-6:\n        return None\n    if abs(dy) / L < 0.0005:\n        return ('H', (p.Y + q.Y) / 2.0, min(p.X, q.X), max(p.X, q.X))\n    if abs(dx) / L < 0.0005:\n        return ('V', (p.X + q.X) / 2.0, min(p.Y, q.Y), max(p.Y, q.Y))\n    return None\n\n\ndef face_pos(w, ref, axis):\n    try:\n        g = w.GetGeometryObjectFromReference(ref)\n        if g is not None and hasattr(g, 'Origin'):\n            return g.Origin.X if axis == 'X' else g.Origin.Y\n    except Exception:\n        pass\n    return None\n\n\ndef side_faces(w, axis):\n    \"\"\"the two side faces of a wall -> [(pos, ref), (pos, ref)] sorted by position along `axis` ('X' or 'Y')\"\"\"\n    res = []\n    for shell in (ShellLayerType.Exterior, ShellLayerType.Interior):\n        try:\n            refs = HostObjectUtils.GetSideFaces(w, shell)\n            refs = list(refs) if refs is not None else []     # Dynamo CPython3 gives a Python list (no .Count)\n            if refs:\n                r = refs[0]\n                pos = face_pos(w, r, axis)\n                if pos is not None:\n                    res.append((pos, r))\n        except Exception:\n            pass\n    if len(res) != 2 or abs(res[0][0] - res[1][0]) < 1e-6:\n        return None\n    res.sort(key=lambda x: x[0])\n    return res\n\n\ndef end_face(w, axis, at_min):\n    \"\"\"reference of the wall END face (normal along `axis`) at the lower / higher end -> (pos, ref) or None\"\"\"\n    try:\n        o = Options()\n        o.ComputeReferences = True\n        o.IncludeNonVisibleObjects = False\n        best = None\n        for g in w.get_Geometry(o):\n            solids = []\n            if tname(g) == 'Solid':\n                solids.append(g)\n            else:\n                try:\n                    for gg in g.GetInstanceGeometry():\n                        if tname(gg) == 'Solid':\n                            solids.append(gg)\n                except Exception:\n                    pass\n            for s in solids:\n                for f in s.Faces:\n                    if tname(f) != 'PlanarFace':\n                        continue\n                    n = f.FaceNormal\n                    comp = n.X if axis == 'X' else n.Y\n                    if abs(comp) < 0.999:\n                        continue\n                    pos = f.Origin.X if axis == 'X' else f.Origin.Y\n                    if best is None or (at_min and pos < best[0]) or ((not at_min) and pos > best[0]):\n                        if f.Reference is not None:\n                            best = (pos, f.Reference)\n        return best\n    except Exception:\n        return None\n\n\ndef opening_width(fi):\n    names = ['DOOR_WIDTH', 'WINDOW_WIDTH', 'FAMILY_WIDTH_PARAM']\n    for src in (fi, getattr(fi, 'Symbol', None)):\n        if src is None:\n            continue\n        for n in names:\n            try:\n                bip = getattr(BuiltInParameter, n)\n                p = src.get_Parameter(bip)\n                if p is not None and p.AsDouble() > 1e-6:\n                    return p.AsDouble()\n            except Exception:\n                pass\n        for n in ('Width', 'Rough Width'):\n            try:\n                p = src.LookupParameter(n)\n                if p is not None and p.AsDouble() > 1e-6:\n                    return p.AsDouble()\n            except Exception:\n                pass\n    return None\n\n\ndef wall_faces_along(w, axis):\n    \"\"\"all planar faces of the wall whose normal runs along `axis` -> [(pos, ref, ymin, ymax)] (pos along axis)\"\"\"\n    res = []\n    try:\n        o = Options()\n        o.ComputeReferences = True\n        for g in w.get_Geometry(o):\n            solids = []\n            if tname(g) == 'Solid':\n                solids.append(g)\n            else:\n                try:\n                    for gg in g.GetInstanceGeometry():\n                        if tname(gg) == 'Solid':\n                            solids.append(gg)\n                except Exception:\n                    pass\n            for sd in solids:\n                for f in sd.Faces:\n                    if tname(f) != 'PlanarFace' or f.Reference is None:\n                        continue\n                    n = f.FaceNormal\n                    comp = n.X if axis == 'X' else n.Y\n                    if abs(comp) < 0.999:\n                        continue\n                    pos = f.Origin.X if axis == 'X' else f.Origin.Y\n                    res.append((pos, f.Reference))\n    except Exception:\n        pass\n    return res\n\n\ndef opening_edges(fi, axis, host=None):\n    \"\"\"-> [(pos_low, ref_low), (pos_high, ref_high)] of the opening edges, or None.\n    1st choice: the family's Left / Right references.  2nd: the faces of the host wall that form the opening.\"\"\"\n    try:\n        w = opening_width(fi)\n        if w is None:\n            return None\n        pt = fi.Location.Point\n        bx = fi.GetTransform().BasisX\n        comp = bx.X if axis == 'X' else bx.Y\n        c = pt.X if axis == 'X' else pt.Y\n        if abs(comp) < 0.5:\n            return None\n        lr = fi.GetReferences(FamilyInstanceReferenceType.Left)\n        rr = fi.GetReferences(FamilyInstanceReferenceType.Right)\n        lr = list(lr) if lr is not None else []\n        rr = list(rr) if rr is not None else []\n        if lr and rr:\n            pair = [(c - comp * w / 2.0, lr[0]), (c + comp * w / 2.0, rr[0])]\n            pair.sort(key=lambda x: x[0])\n            return pair\n        if host is None:\n            return None\n        faces = wall_faces_along(host, axis)\n        tol = 120.0 * MMF\n        lo_t, hi_t = c - w / 2.0, c + w / 2.0\n        best_lo, best_hi = None, None\n        for pos, ref in faces:\n            if abs(pos - lo_t) <= tol and (best_lo is None or abs(pos - lo_t) < abs(best_lo[0] - lo_t)):\n                best_lo = (pos, ref)\n            if abs(pos - hi_t) <= tol and (best_hi is None or abs(pos - hi_t) < abs(best_hi[0] - hi_t)):\n                best_hi = (pos, ref)\n        if best_lo is None or best_hi is None or best_hi[0] - best_lo[0] < 1e-6:\n            return None\n        return [best_lo, best_hi]\n    except Exception:\n        return None\n\n\n# ------------------------------------------------------------------ collecting\ndef selected_ids(uidoc):\n    out = set()\n    try:\n        for i in uidoc.Selection.GetElementIds():\n            out.add(idv(i))\n    except Exception:\n        pass\n    return out\n\n\ndef collect(doc, uidoc, view, S, skipped):\n    sel = selected_ids(uidoc) if S['scope'] == 'SELECTED' else set()\n    use_sel = (S['scope'] == 'SELECTED') and len(sel) > 0\n\n    def ok(e):\n        return (not use_sel) or (idv(e.Id) in sel)\n\n    D = {'walls': [], 'grids': [], 'doors': [], 'windows': [], 'rooms': []}\n    for w in FilteredElementCollector(doc, view.Id).OfClass(Wall):\n        if not ok(w):\n            continue\n        try:\n            if w.WallType.Kind != WallKind.Basic:\n                skipped.append('Wall id %d: curtain or stacked wall - not dimensioned' % idv(w.Id))\n                continue\n        except Exception:\n            pass\n        ax = wall_axis(w)\n        if ax is None:\n            skipped.append('Wall id %d: curved or not parallel to the axes - not dimensioned' % idv(w.Id))\n            continue\n        kind, c, a0, a1 = ax\n        measure = 'X' if kind == 'V' else 'Y'\n        faces = side_faces(w, measure)\n        if faces is None:\n            skipped.append('Wall id %d: side faces not available' % idv(w.Id))\n            continue\n        D['walls'].append({'w': w, 'id': idv(w.Id), 'run': kind, 'm': measure, 'c': c, 'a0': a0, 'a1': a1,\n                           'lo': faces[0], 'hi': faces[1], 't': faces[1][0] - faces[0][0]})\n    for g in FilteredElementCollector(doc, view.Id).OfClass(Grid):\n        if not ok(g):\n            continue\n        try:\n            c = g.Curve\n            if tname(c) != 'Line':\n                skipped.append('Grid \"%s\": curved grid - not dimensioned' % g.Name)\n                continue\n            p, q = c.GetEndPoint(0), c.GetEndPoint(1)\n            dx, dy = q.X - p.X, q.Y - p.Y\n            L = math.sqrt(dx * dx + dy * dy)\n            if abs(dx) / L < 0.0005:\n                D['grids'].append({'g': g, 'm': 'X', 'pos': (p.X + q.X) / 2.0, 'ref': Reference(g), 'name': g.Name,\n                                   'a0': min(p.Y, q.Y), 'a1': max(p.Y, q.Y)})\n            elif abs(dy) / L < 0.0005:\n                D['grids'].append({'g': g, 'm': 'Y', 'pos': (p.Y + q.Y) / 2.0, 'ref': Reference(g), 'name': g.Name,\n                                   'a0': min(p.X, q.X), 'a1': max(p.X, q.X)})\n            else:\n                skipped.append('Grid \"%s\": not parallel to the axes - not dimensioned' % g.Name)\n        except Exception as ex:\n            skipped.append('Grid id %d: %s' % (idv(g.Id), str(ex)[:60]))\n    for cat, key in ((BuiltInCategory.OST_Doors, 'doors'), (BuiltInCategory.OST_Windows, 'windows')):\n        for fi in FilteredElementCollector(doc, view.Id).OfCategory(cat).WhereElementIsNotElementType():\n            if not isinstance(fi, FamilyInstance) or not ok(fi):\n                continue\n            D[key].append(fi)\n    if S['rooms']:\n        for r in FilteredElementCollector(doc, view.Id).OfCategory(BuiltInCategory.OST_Rooms).WhereElementIsNotElementType():\n            try:\n                if r.Area > 1e-6 and ok(r):\n                    D['rooms'].append(r)\n            except Exception:\n                pass\n    return D\n\n\ndef extents(D):\n    \"\"\"-> (walls extent, extent of walls + grids).  Either may be None.\"\"\"\n    xs, ys = [], []\n    for e in D['walls']:\n        if e['run'] == 'V':\n            xs += [e['lo'][0], e['hi'][0]]\n            ys += [e['a0'], e['a1']]\n        else:\n            ys += [e['lo'][0], e['hi'][0]]\n            xs += [e['a0'], e['a1']]\n    ew = None\n    if xs and ys:\n        ew = {'xmin': min(xs), 'xmax': max(xs), 'ymin': min(ys), 'ymax': max(ys)}\n    for g in D['grids']:\n        if g['m'] == 'X':\n            xs.append(g['pos'])\n        else:\n            ys.append(g['pos'])\n    eu = None\n    if xs and ys:\n        eu = {'xmin': min(xs), 'xmax': max(xs), 'ymin': min(ys), 'ymax': max(ys)}\n    return ew, eu\n\n\n# ------------------------------------------------------------------ jobs (planned dimension strings)\nclass Job(object):\n    def __init__(self, kind, m, refs, line, slot=None, side=None, label=''):\n        self.kind = kind          # GRID, GRID_ALL, WALL, THICK, ROOM, BUILDING, DOOR, WINDOW\n        self.m = m                # 'X' = measured along X (horizontal dimension), 'Y' = along Y\n        self.refs = refs          # [(pos, Reference)] sorted\n        self.line = line          # None (slot) or a fixed coordinate (ft) of the dimension line\n        self.slot = slot          # OPEN / WALL / GRID / OVERALL\n        self.side = side          # S / N / W / E\n        self.label = label\n\n\ndef uniq(refs, tol):\n    refs = sorted(refs, key=lambda x: x[0])\n    out = []\n    for p in refs:\n        if out and abs(p[0] - out[-1][0]) < tol:\n            continue\n        out.append(p)\n    return out\n\n\ndef want_dir(S, m):\n    d = S['direction']\n    if d == 'HORIZONTAL':\n        return m == 'X'\n    if d == 'VERTICAL':\n        return m == 'Y'\n    return True\n\n\ndef plan_jobs(doc, view, D, S, ext, skipped):\n    jobs = []\n    tol_edge = 450.0 * MMF\n    tolp = 0.5 * MMF\n    sd = S['side']\n    low = (sd != 'TOP-RIGHT')       # strings on S / W (bottom-left) or N / E\n    # ---------- grids\n    if S['grid']:\n        for m in ('X', 'Y'):\n            if not want_dir(S, m):\n                continue\n            gs = [(g['pos'], g['ref']) for g in D['grids'] if g['m'] == m]\n            gs = uniq(gs, tolp)\n            if len(gs) < 2:\n                if len(gs) == 1:\n                    skipped.append('Grids: only one %s grid line - nothing to dimension' % ('vertical' if m == 'X' else 'horizontal'))\n                continue\n            side = ('S' if low else 'N') if m == 'X' else ('W' if low else 'E')\n            jobs.append(Job('GRID', m, gs, None, 'GRID', side, 'grid chain'))\n            if S['overall'] and len(gs) > 2:\n                jobs.append(Job('GRID_ALL', m, [gs[0], gs[-1]], None, 'GOVERALL', side, 'overall grid'))\n    # ---------- walls\n    walls = D['walls']\n    want_chain = S['wall_wall'] or S['thick'] or (S['overall'] and not (S['grid'] or S['door'] or S['window']))\n    if want_chain and walls and ext is not None:\n        for m, run in (('X', 'V'), ('Y', 'H')):\n            if not want_dir(S, m):\n                continue\n            side = ('S' if low else 'N') if m == 'X' else ('W' if low else 'E')\n            sel = []\n            for e in walls:\n                if e['run'] != run:\n                    continue\n                if m == 'X':\n                    touch = (e['a0'] <= ext['ymin'] + tol_edge) if low else (e['a1'] >= ext['ymax'] - tol_edge)\n                else:\n                    touch = (e['a0'] <= ext['xmin'] + tol_edge) if low else (e['a1'] >= ext['xmax'] - tol_edge)\n                if touch:\n                    sel.append(e)\n            # one wall per centre line (the longest)\n            sel.sort(key=lambda e: e['c'])\n            keep = []\n            for e in sel:\n                if keep and abs(e['c'] - keep[-1]['c']) < 2.0 * MMF:\n                    if (e['a1'] - e['a0']) > (keep[-1]['a1'] - keep[-1]['a0']):\n                        keep[-1] = e\n                    continue\n                keep.append(e)\n            if len(keep) < 2:\n                if keep and S['thick']:\n                    pass\n                else:\n                    if S['wall_wall']:\n                        skipped.append('Walls: fewer than two %s wall lines touch the %s edge - outside string skipped' % (\n                            'vertical' if m == 'X' else 'horizontal', 'bottom/left' if low else 'top/right'))\n                    continue\n            chain = []\n            for e in keep:\n                chain.append(e['lo'])\n                chain.append(e['hi'])\n            chain = uniq(chain, tolp)\n            if S['wall_wall'] and S['thick'] and len(chain) >= 2:\n                jobs.append(Job('WALL', m, chain, None, 'WALL', side, 'wall faces + thickness'))\n            elif S['wall_wall']:\n                for i in range(len(keep) - 1):\n                    a, b = keep[i]['hi'], keep[i + 1]['lo']\n                    if b[0] - a[0] >= S['min_len'] * MMF:\n                        jobs.append(Job('WALL', m, [a, b], None, 'WALL', side, 'span'))\n            elif S['thick']:\n                for e in keep:\n                    jobs.append(Job('THICK', m, [e['lo'], e['hi']], None, 'WALL', side, 'thickness'))\n            if S['overall'] and (S['wall_wall'] or not (S['grid'] or S['thick'] or S['door'] or S['window'])) and len(keep) >= 2:\n                jobs.append(Job('BUILDING', m, [keep[0]['lo'], keep[-1]['hi']], None, 'OVERALL', side, 'overall building'))\n    # ---------- rooms (internal)\n    if S['wall_wall'] and S['rooms'] and D['rooms']:\n        bymap = {}\n        for e in walls:\n            bymap[e['id']] = e\n        so = SpatialElementBoundaryOptions()\n        try:\n            so.SpatialElementBoundaryLocation = SpatialElementBoundaryLocation.Finish\n        except Exception:\n            pass\n        for r in D['rooms']:\n            try:\n                loops = r.GetBoundarySegments(so)\n                loops = list(loops) if loops is not None else []\n                if not loops:\n                    continue\n                segs = []\n                for s in loops[0]:\n                    c = s.GetCurve()\n                    if tname(c) != 'Line':\n                        continue\n                    p, q = c.GetEndPoint(0), c.GetEndPoint(1)\n                    wid = idv(s.ElementId)\n                    segs.append((p, q, wid))\n                if not segs:\n                    continue\n                xs = []\n                ys = []\n                for p, q, wid in segs:\n                    xs += [p.X, q.X]\n                    ys += [p.Y, q.Y]\n                xc, yc = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0\n                xc -= 0.22 * (max(xs) - min(xs))          # width line a little below the centre, length line a little left of it:\n                yc -= 0.22 * (max(ys) - min(ys))          # the two numbers never sit on top of each other\n                for m in ('X', 'Y'):\n                    if not want_dir(S, m):\n                        continue\n                    cands = []\n                    for p, q, wid in segs:\n                        if wid not in bymap:\n                            continue                  # door / window / room separation line segments: not a wall face\n                        if m == 'X' and abs(p.X - q.X) < 1e-4 and min(p.Y, q.Y) - 1e-4 <= yc <= max(p.Y, q.Y) + 1e-4:\n                            cands.append((p.X, wid))\n                        if m == 'Y' and abs(p.Y - q.Y) < 1e-4 and min(p.X, q.X) - 1e-4 <= xc <= max(p.X, q.X) + 1e-4:\n                            cands.append((p.Y, wid))\n                    if len(cands) < 2:\n                        skipped.append('Room %s: no two facing straight walls across its centre line (%s) - room dimension skipped' % (\n                            r.get_Parameter(BuiltInParameter.ROOM_NUMBER).AsString(), 'width' if m == 'X' else 'length'))\n                        continue\n                    cands.sort(key=lambda x: x[0])\n                    a, b = cands[0], cands[-1]\n                    pair = []\n                    for pos, wid in (a, b):\n                        e = bymap.get(wid)\n                        if e is None or e['m'] != m:\n                            pair = []\n                            break\n                        f = e['lo'] if abs(e['lo'][0] - pos) <= abs(e['hi'][0] - pos) else e['hi']\n                        pair.append(f)\n                    if len(pair) == 2 and pair[1][0] - pair[0][0] >= S['min_len'] * MMF:\n                        jobs.append(Job('ROOM', m, pair, yc if m == 'X' else xc, None, None, 'room'))\n                    elif len(pair) == 0:\n                        skipped.append('Room %s: bounding walls are not straight / orthogonal in %s' % (\n                            r.get_Parameter(BuiltInParameter.ROOM_NUMBER).AsString(), 'X' if m == 'X' else 'Y'))\n            except Exception as ex:\n                skipped.append('Room id %d: %s' % (idv(r.Id), str(ex)[:60]))\n    # ---------- doors and windows\n    for key, kind in (('doors', 'DOOR'), ('windows', 'WINDOW')):\n        if not S[key[:-1]]:\n            continue\n        slot_o = 'OPEN' if kind == 'DOOR' else 'WOPEN'\n        groups = {}\n        for fi in D[key]:\n            host = fi.Host\n            e = None\n            for we in walls:\n                if host is not None and we['id'] == idv(host.Id):\n                    e = we\n                    break\n            if e is None:\n                skipped.append('%s id %d: host wall missing or not dimensionable' % (kind.title(), idv(fi.Id)))\n                continue\n            m = 'Y' if e['run'] == 'V' else 'X'     # opening chain runs ALONG the wall\n            if not want_dir(S, m):\n                continue\n            ed = opening_edges(fi, m, e['w'])\n            if ed is None:\n                skipped.append('%s id %d: opening edges not found (no Left / Right references and no matching opening faces in the wall)' % (kind.title(), idv(fi.Id)))\n                continue\n            groups.setdefault(e['id'], []).append((e, fi, m, ed))\n        for hid, items in groups.items():\n            e, fi0, m, ed0 = items[0]\n            perp = []\n            for we in walls:\n                if we['m'] != m:\n                    continue\n                if we['a0'] - tol_edge <= e['c'] <= we['a1'] + tol_edge:\n                    perp.append(we)\n            faces = []\n            for we in perp:\n                faces.append(we['lo'])\n                faces.append(we['hi'])\n            faces = uniq(faces, tolp)\n            items.sort(key=lambda it: it[3][0][0])\n            # sub-chains: openings with the same nearest left / right faces\n            subs = []\n            for (we, fi, mm, ed) in items:\n                a, b = ed[0][0], ed[1][0]\n                left = None\n                right = None\n                for f in faces:\n                    if f[0] <= a - 1.0 * MMF:\n                        left = f\n                    if f[0] >= b + 1.0 * MMF and right is None:\n                        right = f\n                lk = None if left is None else left[0]\n                rk = None if right is None else right[0]\n                if subs and subs[-1]['lk'] == lk and subs[-1]['rk'] == rk:\n                    subs[-1]['ed'].append(ed)\n                else:\n                    subs.append({'lk': lk, 'rk': rk, 'left': left, 'right': right, 'ed': [ed]})\n            # wall end faces when no perpendicular wall bounds the opening\n            lend = end_face(e['w'], m, True)\n            rend = end_face(e['w'], m, False)\n            for sc in subs:\n                refs = []\n                if sc['left'] is not None:\n                    refs.append(sc['left'])\n                elif lend is not None and lend[0] <= sc['ed'][0][0][0] - 1.0 * MMF:\n                    refs.append(lend)\n                for ed in sc['ed']:\n                    refs.append(ed[0])\n                    refs.append(ed[1])\n                if sc['right'] is not None:\n                    refs.append(sc['right'])\n                elif rend is not None and rend[0] >= sc['ed'][-1][1][0] + 1.0 * MMF:\n                    refs.append(rend)\n                refs = uniq(refs, tolp)\n                if len(refs) < 2:\n                    continue\n                # where does the string go? outside of an outer wall, else on the + side of the wall\n                tt = e['t']\n                if e['run'] == 'H':\n                    if ext is not None and abs(e['c'] - ext['ymin']) < tol_edge + tt:\n                        jobs.append(Job(kind, m, refs, None, slot_o, 'S', 'on wall %d' % hid))\n                    elif ext is not None and abs(e['c'] - ext['ymax']) < tol_edge + tt:\n                        jobs.append(Job(kind, m, refs, None, slot_o, 'N', 'on wall %d' % hid))\n                    else:\n                        jobs.append(Job(kind, m, refs, e['c'] + tt / 2.0 + S['offset'] * view.Scale * MMF * (0.6 if kind == 'DOOR' else 0.6 + S['spacing'] / S['offset']), None, None, 'inner wall %d' % hid))\n                else:\n                    if ext is not None and abs(e['c'] - ext['xmin']) < tol_edge + tt:\n                        jobs.append(Job(kind, m, refs, None, slot_o, 'W', 'on wall %d' % hid))\n                    elif ext is not None and abs(e['c'] - ext['xmax']) < tol_edge + tt:\n                        jobs.append(Job(kind, m, refs, None, slot_o, 'E', 'on wall %d' % hid))\n                    else:\n                        jobs.append(Job(kind, m, refs, e['c'] + tt / 2.0 + S['offset'] * view.Scale * MMF * (0.6 if kind == 'DOOR' else 0.6 + S['spacing'] / S['offset']), None, None, 'inner wall %d' % hid))\n    return jobs\n\n\ndef assign_lines(jobs, ext, extu, S, scale):\n    \"\"\"stack the strings of every side outward: OPEN, WALL, OVERALL (building), GRID, GOVERALL (grid overall), same spacing.\n    When the grids reach far beyond the walls on a side, the grid strings stack beyond the grids instead.\"\"\"\n    off = S['offset'] * scale * MMF\n    sp = S['spacing'] * scale * MMF\n    key_of = {'S': 'ymin', 'W': 'xmin', 'N': 'ymax', 'E': 'xmax'}\n    sepa = {}\n    for side, k in key_of.items():\n        sepa[side] = abs(extu[k] - ext[k]) > 2.0 * (off + sp)\n    gset = ('GRID', 'GOVERALL')\n    used = {}\n    for j in jobs:\n        if j.slot is not None:\n            stack = 'G' if (j.slot in gset and sepa[j.side]) else 'W'\n            used.setdefault((j.side, stack), set()).add(j.slot)\n    idx = {}\n    for (side, stack), slots in used.items():\n        k = 0\n        for sl in ORDER:\n            if sl in slots:\n                idx[(side, stack, sl)] = k\n                k += 1\n    for j in jobs:\n        if j.slot is None:\n            continue\n        stack = 'G' if (j.slot in gset and sepa[j.side]) else 'W'\n        k = idx[(j.side, stack, j.slot)]\n        base = extu if stack == 'G' else ext\n        d = off + k * sp\n        if j.side == 'S':\n            j.line = base['ymin'] - d\n        elif j.side == 'N':\n            j.line = base['ymax'] + d\n        elif j.side == 'W':\n            j.line = base['xmin'] - d\n        else:\n            j.line = base['xmax'] + d\n\n\n# ------------------------------------------------------------------ making dimensions\ndef existing_d16(doc, view):\n    out = []\n    for d in FilteredElementCollector(doc, view.Id).OfClass(Dimension):\n        try:\n            if get_tag(d).startswith(D16_TAG):\n                out.append(d)\n        except Exception:\n            pass\n    return out\n\n\ndef delete_d16(doc, view, kinds):\n    ids = []\n    for d in existing_d16(doc, view):\n        c = get_tag(d)\n        k = c.split('|')[1] if '|' in c else ''\n        if kinds is None or k in kinds:\n            ids.append(d.Id)\n    if ids:\n        doc.Delete(List[ElementId](ids))\n    return len(ids)\n\n\ndef text_size_paper(dtype, default_mm):\n    \"\"\"paper text height (ft) of the dimension style\"\"\"\n    try:\n        p = dtype.LookupParameter('Text Size')\n        if p is not None and p.AsDouble() > 1e-6:\n            return p.AsDouble()\n    except Exception:\n        pass\n    return default_mm * MMF\n\n\ndef tidy_text(d, j, dtype, scale, S):\n    \"\"\"Segments whose number does not fit are lifted OUTWARD (away from the building) one or two text rows, and slid\n    along the line when the row is taken - so no two numbers overlap. Returns the number of texts moved.\"\"\"\n    try:\n        n = d.NumberOfSegments\n    except Exception:\n        return 0\n    if n < 2:\n        return 0\n    th = text_size_paper(dtype, S['text_mm']) * scale          # text height in model feet\n    segs = []\n    for sg in d.Segments:\n        try:\n            org = sg.Origin\n            pos = org.X if j.m == 'X' else org.Y\n            txt = sg.ValueString\n            if txt is None or txt == '':\n                txt = '%d' % int(round(sg.Value * 304.8))\n            w = len(txt) * 0.62 * th + 0.5 * th\n            segs.append({'sg': sg, 'pos': pos, 'len': sg.Value, 'w': w, 'org': org})\n        except Exception:\n            pass\n    segs.sort(key=lambda x: x['pos'])\n    sign = 1.0\n    if j.side in ('S', 'W'):\n        sign = -1.0\n    lift = 1.15 * th\n    rows = {0: [], 1: [], 2: []}            # occupied [left, right] per row (row 0 = on the line)\n    moved = 0\n    for e in segs:\n        c = e['pos']\n        fits = e['len'] >= e['w']\n        if fits:\n            rows[0].append((c - e['w'] / 2.0, c + e['w'] / 2.0))\n    for e in segs:\n        c = e['pos']\n        if e['len'] >= e['w']:\n            continue\n        placed = False\n        cands = []\n        for r in (1, 2):\n            cands.append((r, 0.0))\n        for r in (1, 2):\n            for k in (1, 2, 3):\n                cands.append((r, k * 0.9 * e['w']))\n                cands.append((r, -k * 0.9 * e['w']))\n        for r, dx in cands:\n            a, b = c + dx - e['w'] / 2.0, c + dx + e['w'] / 2.0\n            clash = False\n            for (l, rr) in rows[r]:\n                if a < rr + 0.15 * th and b > l - 0.15 * th:\n                    clash = True\n                    break\n            if clash:\n                continue\n            rows[r].append((a, b))\n            try:\n                org = e['org']\n                if j.m == 'X':\n                    e['sg'].TextPosition = XYZ(c + dx, org.Y + sign * r * lift, org.Z)\n                else:\n                    e['sg'].TextPosition = XYZ(org.X + sign * r * lift, c + dx, org.Z)\n                moved += 1\n            except Exception:\n                pass\n            placed = True\n            break\n        if not placed:\n            pass\n    return moved\n\n\ndef tidy_singles(items, dtype, scale, S):\n    \"\"\"one-segment dimensions (rooms, overall strings, thickness ...): if their number would sit on another number, slide it\n    along its line inside the span, else lift it one row. items = [(dimension, job)]. Returns the number of texts moved.\"\"\"\n    th = text_size_paper(dtype, S['text_mm']) * scale\n    placed = []\n    singles = []\n    for dm, jj in items:\n        try:\n            n = dm.NumberOfSegments\n        except Exception:\n            n = 0\n        if n >= 2:\n            for sg in dm.Segments:\n                try:\n                    txt = sg.ValueString or ''\n                    p = sg.TextPosition\n                    w = len(txt) * 0.62 * th\n                    placed.append((p.X, p.Y, w if jj.m == 'X' else th, th if jj.m == 'X' else w))\n                except Exception:\n                    pass\n        else:\n            singles.append((dm, jj))\n    moved = 0\n    for dm, jj in singles:\n        try:\n            txt = dm.ValueString or ''\n            p = dm.TextPosition\n            w = len(txt) * 0.62 * th\n            a, b = jj.refs[0][0], jj.refs[-1][0]\n            L = abs(b - a)\n            bw, bh = (w, th) if jj.m == 'X' else (th, w)\n            cands = [(0.0, 0.0)]\n            for k in (0.18, 0.3, 0.42):\n                cands.append((k * L, 0.0))\n                cands.append((-k * L, 0.0))\n            for row in (1.0, -1.0):\n                cands.append((0.0, row * 1.15 * th))\n            best = None\n            for dx, dy in cands:\n                if jj.m == 'X':\n                    cx, cy = p.X + dx, p.Y + dy\n                    if abs(dx) > 0 and (cx - w / 2.0 < min(a, b) or cx + w / 2.0 > max(a, b)):\n                        continue\n                else:\n                    cx, cy = p.X + dy, p.Y + dx\n                    if abs(dx) > 0 and (cy - w / 2.0 < min(a, b) or cy + w / 2.0 > max(a, b)):\n                        continue\n                clash = False\n                for (x, y, ww, hh) in placed:\n                    if abs(cx - x) < (bw + ww) / 2.0 + 0.1 * th and abs(cy - y) < (bh + hh) / 2.0 + 0.1 * th:\n                        clash = True\n                        break\n                if not clash:\n                    best = (cx, cy, dx, dy)\n                    break\n            if best is None:\n                best = (p.X, p.Y, 0.0, 0.0)\n            elif best[2] != 0.0 or best[3] != 0.0:\n                dm.TextPosition = XYZ(best[0], best[1], p.Z)\n                moved += 1\n            placed.append((best[0], best[1], bw, bh))\n        except Exception:\n            pass\n    return moved\n\n\ndef make_dim(doc, view, j, z, dtype, made_keys):\n    refs = ReferenceArray()\n    for pos, r in j.refs:\n        refs.Append(r)\n    if j.m == 'X':\n        p0, p1 = XYZ(j.refs[0][0], j.line, z), XYZ(j.refs[-1][0], j.line, z)\n    else:\n        p0, p1 = XYZ(j.line, j.refs[0][0], z), XYZ(j.line, j.refs[-1][0], z)\n    key = (j.kind, j.m, round(j.line, 3), tuple([round(p[0], 3) for p in j.refs]))\n    if key in made_keys:\n        return None\n    made_keys.add(key)\n    ln = Line.CreateBound(p0, p1)\n    if dtype is not None:\n        d = doc.Create.NewDimension(view, ln, refs, dtype)\n    else:\n        d = doc.Create.NewDimension(view, ln, refs)\n    if not set_tag(d, '%s|%s|%s' % (D16_TAG, j.kind, j.m)):\n        why = _ERR[-1] if _ERR else 'unknown reason'\n        doc.Delete(d.Id)                              # never leave a dimension that cannot be replaced / removed later\n        raise Exception('not kept, could not be tagged (%s)' % why)\n    return d\n\n\n\ndef myj(d, k):\n    return d.get(k, 0) + 1\n\n\ndef d16_run(doc, uidoc, S, preview=False):\n    \"\"\"-> list of report lines\"\"\"\n    out = []\n    s = dict(D16_DEFAULTS)\n    s.update(S or {})\n    S = s\n    view = plan_view(doc, uidoc)\n    if view is None:\n        return [D16_TITLE + ': open a floor / ceiling / structural plan first (the active view is not a plan).']\n    del _ERR[:]\n    skipped = []\n    scale = float(view.Scale)\n    out.append('%s  -  %s  -  view \"%s\" 1:%d%s' % (D16_TITLE, doc.Title, view.Name, int(scale), '   (PREVIEW - nothing kept)' if preview else ''))\n    tg = TransactionGroup(doc, D16_TITLE)\n    tg.Start()\n    try:\n        # delete only\n        if S['delete_only']:\n            t = _tx(doc, 'D16 delete')\n            t.Start()\n            n = delete_d16(doc, view, None)\n            t.Commit()\n            out.append('Deleted %d D16 dimension(s) in this view.' % n)\n            if preview:\n                tg.RollBack()\n            else:\n                tg.Assimilate()\n            return out\n        t = _tx(doc, 'D16 dimension style')\n        t.Start()\n        dtype, msg = pick_dim_type(doc, S['dim_type'], S['text_mm'])\n        t.Commit()\n        if dtype is None:\n            dtype, msg2 = pick_dim_type(doc, '')\n            msg = msg + '; ' + msg2\n        out.append('Using ' + msg + '; offset %.1f mm, spacing %.1f mm (paper), side %s, direction %s' % (\n            S['offset'], S['spacing'], S['side'], S['direction']))\n        D = collect(doc, uidoc, view, S, skipped)\n        out.append('Found in the view: %d wall(s), %d grid(s), %d door(s), %d window(s), %d room(s)' % (\n            len(D['walls']), len(D['grids']), len(D['doors']), len(D['windows']), len(D['rooms'])))\n        ext, extu = extents(D)\n        if extu is None:\n            out.append('Nothing to dimension: no usable walls / grids in this view.')\n            tg.RollBack()\n            return out\n        if ext is None:\n            ext = extu\n        jobs = plan_jobs(doc, view, D, S, ext, skipped)\n        assign_lines(jobs, ext, extu, S, scale)\n        # replace the earlier D16 dimensions of the ticked kinds\n        kinds = []\n        for key in ('grid', 'wall_wall', 'door', 'window', 'thick'):\n            if S[key]:\n                kinds += KINDS_OF[key]\n        t = _tx(doc, 'D16 replace')\n        t.Start()\n        nold = delete_d16(doc, view, set(kinds))\n        t.Commit()\n        z = level_z(view)\n        made = {}\n        failed = 0\n        keys = set()\n        new_dims = []\n        t = _tx(doc, 'D16 dimensions')\n        t.Start()\n        for j in jobs:\n            try:\n                st = None\n                st = make_dim(doc, view, j, z, dtype, keys)\n                if st is not None:\n                    made[j.kind] = myj(made, j.kind)\n                    new_dims.append((st, j))\n            except Exception as ex:\n                failed += 1\n                skipped.append('%s (%s, %s): Revit refused the dimension - %s' % (j.kind, j.label, j.m, str(ex).split('\\n')[0][:70]))\n        st = t.Commit()\n        if st != TransactionStatus.Committed:\n            out.append('Revit rolled the dimensions back: %s' % (_ERR[-1] if _ERR else 'unknown reason'))\n            made = {}\n        moved = 0\n        if S['tidy_text'] and new_dims and made:\n            t = _tx(doc, 'D16 tidy text')\n            t.Start()\n            try:\n                doc.Regenerate()\n                for dm, jj in new_dims:\n                    moved += tidy_text(dm, jj, dtype, scale, S)\n                moved += tidy_singles(new_dims, dtype, scale, S)\n                t.Commit()\n            except Exception as ex:\n                try:\n                    t.RollBack()\n                except Exception:\n                    pass\n                skipped.append('Text tidy skipped: %s' % str(ex)[:70])\n        total = 0\n        for k in ('GRID', 'GRID_ALL', 'WALL', 'THICK', 'ROOM', 'BUILDING', 'DOOR', 'WINDOW'):\n            if k in made:\n                total += made[k]\n        names = {'GRID': 'grid chains', 'GRID_ALL': 'overall grid', 'WALL': 'wall strings / spans', 'THICK': 'wall thickness',\n                 'ROOM': 'room widths / lengths (inside)', 'BUILDING': 'overall building', 'DOOR': 'wall-to-door strings',\n                 'WINDOW': 'wall-to-window strings'}\n        out.append('MADE %d dimension string(s)%s' % (total, '; %d earlier D16 dimension(s) replaced' % nold if nold else ''))\n        for k in ('GRID', 'GRID_ALL', 'WALL', 'THICK', 'ROOM', 'BUILDING', 'DOOR', 'WINDOW'):\n            if k in made:\n                out.append('   %-34s %d' % (names[k], made[k]))\n        if not total and not failed:\n            out.append('   nothing matched the ticked options (check direction / scope / that the view shows walls, grids, doors).')\n        if S['tidy_text']:\n            out.append('Text tidy: %d dimension number(s) moved so no two overlap' % moved)\n        out.append('Tag: every dimension made here is marked \"%s|<kind>\" (hidden data in the dimension); \"Delete generated dimensions\" removes only those.' % D16_TAG)\n        if skipped:\n            skipped.sort(key=lambda x: x.startswith('Wall id'))     # refusals / door / room reasons before the long wall list\n            out.append('NOT DIMENSIONED (%d):' % len(skipped))\n            for x in skipped[:25]:\n                out.append('   - ' + x)\n            if len(skipped) > 25:\n                out.append('   ... %d more' % (len(skipped) - 25))\n        if preview:\n            tg.RollBack()\n        else:\n            tg.Assimilate()\n    except Exception as ex:\n        try:\n            tg.RollBack()\n        except Exception:\n            pass\n        out.append('FAILED: %s' % str(ex))\n        out.append(traceback.format_exc())\n    return out\n\n# =====================================================================\n#  DYNAMO PART - reads the inputs and runs the D16 engine above.\n#  RUN = False -> preview: everything is made, counted and undone again (nothing kept).\n#  Inputs (Dynamo Player order):\n#    0 Grid-to-Grid   1 Wall-to-Wall   2 Wall-to-Door   3 Wall-to-Window   4 Wall thickness\n#    5 Overall strings   6 Room widths inside   7 Elements: VIEW or SELECTED   8 Direction: BOTH / HORIZONTAL / VERTICAL\n#    9 Side: BOTTOM-LEFT / TOP-RIGHT   10 Offset (paper mm)   11 Spacing (paper mm)   12 Dimension style name ('' = default)\n#    13 Min span (mm)   14 DELETE generated dimensions (this view)   15 RUN (False = preview)   16 Text height (paper mm, ISO 2.5)\n# =====================================================================\nimport traceback\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\nTM = None\ndoc = globals().get('doc')\nuidoc = globals().get('uidoc')\nif DYNAMO:\n    try:\n        clr.AddReference('RevitServices')\n        from RevitServices.Persistence import DocumentManager\n        from RevitServices.Transactions import TransactionManager\n        doc = DocumentManager.Instance.CurrentDBDocument\n        try:\n            uidoc = DocumentManager.Instance.CurrentUIApplication.ActiveUIDocument\n        except Exception:\n            uidoc = None\n        TM = TransactionManager\n    except Exception:\n        pass\n\n_IN = list(IN) if DYNAMO else list(globals().get('D16_INPUTS', []))\n\n\ndef _inp(i, default):\n    try:\n        v = _IN[i]\n    except Exception:\n        return default\n    if v is None or (isinstance(v, str) and not v.strip() and not isinstance(default, str)):\n        return default\n    return v\n\n\ndef _flag(i, default):\n    v = _inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y', 'ON')\n    return bool(v)\n\n\ndef _num(i, default):\n    try:\n        return float(str(_inp(i, default)).replace('mm', '').strip())\n    except Exception:\n        return default\n\n\n_S = {\n    'grid': _flag(0, True), 'wall_wall': _flag(1, True), 'door': _flag(2, True), 'window': _flag(3, True),\n    'thick': _flag(4, True), 'overall': _flag(5, True), 'rooms': _flag(6, True),\n    'scope': 'SELECTED' if str(_inp(7, 'VIEW')).strip().upper().startswith('SEL') else 'VIEW',\n    'direction': str(_inp(8, 'BOTH')).strip().upper() if str(_inp(8, 'BOTH')).strip().upper() in ('BOTH', 'HORIZONTAL', 'VERTICAL') else 'BOTH',\n    'side': 'TOP-RIGHT' if str(_inp(9, 'BOTTOM-LEFT')).strip().upper().startswith('TOP') else 'BOTTOM-LEFT',\n    'offset': _num(10, 10.0), 'spacing': _num(11, 7.0), 'dim_type': str(_inp(12, 'ISO')).strip(), 'text_mm': _num(16, 2.5),\n    'min_len': _num(13, 30.0), 'delete_only': _flag(14, False),\n}\n_GO = _flag(15, False)\n\nout = []\ntry:\n    if doc is None:\n        raise Exception('No Revit document.')\n    if TM is not None:\n        TM.Instance.ForceCloseTransaction()              # the engine runs its own transactions (one undo)\n    out = d16_run(doc, uidoc, _S, preview=not _GO)\nexcept Exception as ex:\n    out.append('FAILED: ' + str(ex))\n    out.append(traceback.format_exc())\nOUT = '\\n'.join(out)\n\n# A pyRevit script.dyn button runs this graph hidden: the report would be lost. Keep it in a log, and show it\n# on screen when no dimension was made.\nif DYNAMO:\n    try:\n        import os\n        import datetime\n        _logdir = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit')\n        if os.path.isdir(_logdir):\n            with open(os.path.join(_logdir, 'D16_autodim_log.txt'), 'a', encoding='utf-8') as _f:\n                _f.write('\\n=== %s\\n%s\\n' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), OUT))\n    except Exception:\n        pass\n    _nothing = [x for x in out if x.startswith(('FAILED', 'MADE 0 ', 'Nothing to dimension', 'Revit rolled'))\n                or 'open a floor' in x]\n    if (_nothing or _ii_button()) and not globals().get('NO_DIALOG'):\n        try:\n            clr.AddReference('RevitAPIUI')\n            from Autodesk.Revit.UI import TaskDialog\n            TaskDialog.Show(D16_TITLE, OUT[:2500])\n        except Exception:\n            pass\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "5e68ecda8ab24512b28c31148036fc00",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "151496694c7b48ea84b26ad906e0b3aa",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "14cf6cc9017e49ee97cdda244623c89a",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "90591ae258b8452b995b79aa7478d7fa",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "608187917b2e4df0b953475d67349b94",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "849cc38b04d2469eae113ca973aa91d1",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e0cf9ac8a2514b088a6e5422dd5f523f",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1292e2f70dd24fe3957eef8428606c19",
+          "Name": "IN[6]",
+          "Description": "Input #6",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b3eb8a477a5f4d939638bde7b9cd0c89",
+          "Name": "IN[7]",
+          "Description": "Input #7",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c774dc5419ad4f9c9344ed103ff2a44d",
+          "Name": "IN[8]",
+          "Description": "Input #8",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1324c84f875649aeac49a6a9e1fc812a",
+          "Name": "IN[9]",
+          "Description": "Input #9",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "575daf5485df40d8a733067cd99d0cc2",
+          "Name": "IN[10]",
+          "Description": "Input #10",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4afdf29484a14b3591984811682e4567",
+          "Name": "IN[11]",
+          "Description": "Input #11",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a0fda9ca618745f690252f34a2db1b76",
+          "Name": "IN[12]",
+          "Description": "Input #12",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "66590a8059a3443bbdcfe0d68bf212b3",
+          "Name": "IN[13]",
+          "Description": "Input #13",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "75e83d0b10274cbf803cd9d4653d9ae3",
+          "Name": "IN[14]",
+          "Description": "Input #14",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8c248b5c93c146dcb73b55703655f0c8",
+          "Name": "IN[15]",
+          "Description": "Input #15",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "93a3cdb3aea2434093c7bfecd521cd1e",
+          "Name": "IN[16]",
+          "Description": "Input #16",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "2f15edbbc6de4686b8668e48c3adcef2",
+          "Name": "OUT",
+          "Description": "Result of the Python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 760.0,
+      "WatchHeight": 520.0,
+      "Id": "39a24f1a5eb74352bd473936c4715a06",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "7480a705f5434a3ca1aaa318b9fe65fa",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "b92df574ae864b0499d886382b529763",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "cc7feedc39c344b7900d96f245136222",
+      "End": "151496694c7b48ea84b26ad906e0b3aa",
+      "Id": "97b18b5e22fe495b8acfa7d6d8e95a4e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f1855059d07b41799bf741c8ededc326",
+      "End": "14cf6cc9017e49ee97cdda244623c89a",
+      "Id": "2c3232d78d4f4ccfb01d40a9aaadada9",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "69f272ce909940c69afb740ebf561935",
+      "End": "90591ae258b8452b995b79aa7478d7fa",
+      "Id": "b2f1636cd6d44ad4966e11b798d5f66f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "57f995c9101b47698b34d9df71e1a0bd",
+      "End": "608187917b2e4df0b953475d67349b94",
+      "Id": "bdd3de34aa6847c0b08fe0ba1639dd56",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2bec7055049f4f2b91698394f5cedd50",
+      "End": "849cc38b04d2469eae113ca973aa91d1",
+      "Id": "2b55f68d0747497b9664c4e9037143e3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d8232471246b4843b36eb2418f5e8d81",
+      "End": "e0cf9ac8a2514b088a6e5422dd5f523f",
+      "Id": "703f28b68ff24436b447cfe29a540f77",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e2b0ac9501a64de98bd2785038e22d8b",
+      "End": "1292e2f70dd24fe3957eef8428606c19",
+      "Id": "149cec7996684d06abb7ec50eee31fd8",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "20950a6a1ab24baabd571b976642a025",
+      "End": "b3eb8a477a5f4d939638bde7b9cd0c89",
+      "Id": "9b2b5b15062244b6bb024bdcfa739dfa",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ec8f36937ba1497a803af881279f3ff3",
+      "End": "c774dc5419ad4f9c9344ed103ff2a44d",
+      "Id": "859ce45c5ece45b5ab7d5239b2fee95e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ecd1008afc9242aaa32bedda25883903",
+      "End": "1324c84f875649aeac49a6a9e1fc812a",
+      "Id": "c2573c9fd65041e2b6a2d5072da8721f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e9944f6e10b04d76bef7471a8d426ccd",
+      "End": "575daf5485df40d8a733067cd99d0cc2",
+      "Id": "f7e3d9f333254697aa54559a036939b0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "89a73fd8bc744b018b35ad8725b9e6e8",
+      "End": "4afdf29484a14b3591984811682e4567",
+      "Id": "707be0fe1e6247dfabe99a814257c098",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9803ae93a707455d99cac66e54b468ae",
+      "End": "a0fda9ca618745f690252f34a2db1b76",
+      "Id": "d709fda6fbb54809a21ea6c84fa2b5cf",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "040d8dbd7bfd42b7bc0e487614b7dbe9",
+      "End": "66590a8059a3443bbdcfe0d68bf212b3",
+      "Id": "825ecd8881e74901b79df93b6d05ce3d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d1dc71260f254f61850a51994e2b8416",
+      "End": "75e83d0b10274cbf803cd9d4653d9ae3",
+      "Id": "5dd7075d307f4173b9487cba68768843",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9f9370b8ab5b4c17b1b8480c37e9b01c",
+      "End": "8c248b5c93c146dcb73b55703655f0c8",
+      "Id": "4755d3a6a73144d5b7d24fedd414f7dd",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "58704a3a4eac46cba2e281cbc1901472",
+      "End": "93a3cdb3aea2434093c7bfecd521cd1e",
+      "Id": "5ccc9e3a0f0447889dcfda95febb613f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2f15edbbc6de4686b8668e48c3adcef2",
+      "End": "7480a705f5434a3ca1aaa318b9fe65fa",
+      "Id": "2e24d16a2e4f4524bee7351ae7fdd3f2",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "1fbb9bbb54974f8faa1a8e0689edef67",
+        "Name": "OFF here (use D16 for this) - GRID-TO-GRID  (chain + overall)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "f3d00105243f45df85274786ed43c2f1",
+        "Name": "WALL-TO-WALL  (outside spans, room widths inside)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 150
+      },
+      {
+        "Id": "2244a58c03ca44dda33458cbeaed7300",
+        "Name": "OFF here (use D16 for this) - WALL-TO-DOOR",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 300
+      },
+      {
+        "Id": "fc93166ab8154e0880d78ffc8300c42a",
+        "Name": "OFF here (use D16 for this) - WALL-TO-WINDOW",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 450
+      },
+      {
+        "Id": "100f9c4ec5dd48fd8d4c1380dfdeebd6",
+        "Name": "OFF here (use D16 for this) - WALL THICKNESS",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 600
+      },
+      {
+        "Id": "f2377e9c33bc4ff48e38d3f0473e2bab",
+        "Name": "OFF here (use D16 for this) - OVERALL strings (outermost)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 750
+      },
+      {
+        "Id": "eba42304882e43d0bce1d260c749bc86",
+        "Name": "ROOM widths / lengths inside (part of Wall-to-Wall)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 900
+      },
+      {
+        "Id": "d944930ed3984fed971cab6d6c2ab930",
+        "Name": "ELEMENTS:  VIEW = all in the open view   SELECTED = only what is selected",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 0
+      },
+      {
+        "Id": "6b3458c674cd49e4abfe428fea8c7fcb",
+        "Name": "DIRECTION:  BOTH / HORIZONTAL / VERTICAL",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 150
+      },
+      {
+        "Id": "5400d0fb6b26499e8f2e3ac467b94b8b",
+        "Name": "SIDE of the building for wall / grid / overall strings:  BOTTOM-LEFT / TOP-RIGHT",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 300
+      },
+      {
+        "Id": "89e36c76b2fb4beeb6caa6ff59aa4942",
+        "Name": "OFFSET  building face to the first string  (paper mm)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 0
+      },
+      {
+        "Id": "13809157fe3f488ab37836f63fa994fd",
+        "Name": "SPACING between strings  (paper mm)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 150
+      },
+      {
+        "Id": "d679d2785a434e40bc62572e2baabf66",
+        "Name": "DIMENSION STYLE:  ISO = ISO 129 / 3098 style (text 2.5 mm Arial, oblique tick, mm)  or an existing style name  or blank = project default",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 300
+      },
+      {
+        "Id": "2ac3d728cf3844f0a410bf9b9d9083a4",
+        "Name": "MIN SPAN in model mm (shorter spans are not dimensioned)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 450
+      },
+      {
+        "Id": "d906ed8dc56a42819eafa7baa5222413",
+        "Name": "DELETE the dimensions generated by D16 in this view (instead of making)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1680,
+        "Y": 0
+      },
+      {
+        "Id": "2c0f35d8efae4d85a8350ad574d101cf",
+        "Name": "RUN  (False = preview: count, then undo)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1680,
+        "Y": 150
+      },
+      {
+        "Id": "23a9e0e8d9064bfbb1eb8ac96a70acad",
+        "Name": "TEXT HEIGHT for the ISO style (paper mm; ISO 3098 = 2.5)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 600
+      },
+      {
+        "Id": "5e68ecda8ab24512b28c31148036fc00",
+        "Name": "D16 AUTO DIMENSION ENGINE  (02-11)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2260.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "39a24f1a5eb74352bd473936c4715a06",
+        "Name": "12  FINAL REPORT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2660.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "94530494e98b4e968626439c3fcf408a",
+        "Title": "01  INPUT SETTINGS - WHAT TO DIMENSION",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "1fbb9bbb54974f8faa1a8e0689edef67",
+          "f3d00105243f45df85274786ed43c2f1",
+          "2244a58c03ca44dda33458cbeaed7300",
+          "fc93166ab8154e0880d78ffc8300c42a",
+          "100f9c4ec5dd48fd8d4c1380dfdeebd6",
+          "f2377e9c33bc4ff48e38d3f0473e2bab",
+          "eba42304882e43d0bce1d260c749bc86"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 1185,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 1090,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFB458"
+      },
+      {
+        "Id": "9f4569504f01420383c5beb367c2b459",
+        "Title": "01  INPUT SETTINGS - ELEMENTS + DIRECTION",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "d944930ed3984fed971cab6d6c2ab930",
+          "6b3458c674cd49e4abfe428fea8c7fcb",
+          "5400d0fb6b26499e8f2e3ac467b94b8b"
+        ],
+        "HasNestedGroups": false,
+        "Left": 540.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 585,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 490,
+        "TextblockHeight": 85.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "3dac9e86af814793975ac0230711384c",
+        "Title": "01  INPUT SETTINGS - OFFSET + STYLE",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "89e36c76b2fb4beeb6caa6ff59aa4942",
+          "13809157fe3f488ab37836f63fa994fd",
+          "d679d2785a434e40bc62572e2baabf66",
+          "2ac3d728cf3844f0a410bf9b9d9083a4",
+          "23a9e0e8d9064bfbb1eb8ac96a70acad"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1100.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 885,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 790,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFF8A8A"
+      },
+      {
+        "Id": "620cb1d6c3e64b28938839e5f2f4725b",
+        "Title": "01  INPUT SETTINGS - DELETE + RUN",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "d906ed8dc56a42819eafa7baa5222413",
+          "2c0f35d8efae4d85a8350ad574d101cf"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1660.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 435,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 340,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "ed2d8ee89ea84a8dbdb6eebf4e2dba88",
+        "Title": "02 - 11  ENGINE:  view, collection, grids, walls, doors / windows, references, generation, arrangement, duplicates, errors",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "5e68ecda8ab24512b28c31148036fc00"
+        ],
+        "HasNestedGroups": false,
+        "Left": 2240.0,
+        "Top": 150.0,
+        "Width": 420.0,
+        "Height": 190.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 200.0,
+        "InitialHeight": 120.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFD9C8F5"
+      },
+      {
+        "Id": "4c5a609da22f47589a674446be624a86",
+        "Title": "12  FINAL REPORT",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "39a24f1a5eb74352bd473936c4715a06"
+        ],
+        "HasNestedGroups": false,
+        "Left": 2640.0,
+        "Top": -45.0,
+        "Width": 800.0,
+        "Height": 600.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 520.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      },
+      {
+        "Id": "5e06dd18d943496087b9466cd4094292",
+        "Title": "HOW TO USE:  open a PLAN view, then Dynamo Player.  Tick the functions, RUN = False = PREVIEW (report only), then RUN = True.  Engine groups inside the Python node: 02 Active View Detection - 03 Element Collection - 04 Grid Detection - 05 Wall Detection - 06 Door and Window Detection - 07 Geometry and Reference Extraction - 08 Dimension Generation - 09 Dimension Arrangement - 10 Duplicate Detection - 11 Error Handling - 12 Final Report (RESULT box).  Dimensions are tagged D16 AUTO: run again = replaced; DELETE removes only those.  Ctrl+Z undoes a run.",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -420.0,
+        "Width": 2400.0,
+        "Height": 260.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -420.0,
+        "InitialHeight": 175.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

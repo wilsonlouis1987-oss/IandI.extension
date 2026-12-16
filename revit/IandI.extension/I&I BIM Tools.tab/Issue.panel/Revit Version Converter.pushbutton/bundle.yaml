@@ -1,0 +1,3 @@
+title: "Revit Version Converter"
+tooltip: "Revit Version Converter: export levels, grids and basic walls in the newer Revit, import them in the older one. BATCH does many files: upgraded copies (to this Revit), IFC export / open, the transfer files, or CAD (DWG / DXF) saved in another AutoCAD version. Nothing is written or changed before a Yes on the confirmation message. It never saves or syncs the open project."
+author: "I&I BIM Engineering Consultant"

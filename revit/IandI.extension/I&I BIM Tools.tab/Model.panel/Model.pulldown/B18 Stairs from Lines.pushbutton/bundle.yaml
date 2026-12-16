@@ -1,0 +1,3 @@
+title: "B18 Stairs from Lines"
+tooltip: "STAIRS: the stair drawn with Revit lines or CAD lines in the open plan -> real Revit stairs (straight runs, landings, railings) floor to floor, FIT riser ~150 / tread ~300 inside the drawn outline, or from an Area / Room named STAIR; optionally repeated on the floors above"
+author: "I&I BIM Engineering Consultant"

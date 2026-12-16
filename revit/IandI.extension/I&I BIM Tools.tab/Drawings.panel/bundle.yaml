@@ -1,0 +1,7 @@
+title: "Drawings"
+tooltip: "I&I BIM Tools - Drawings"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - Annotate
+  - Dimension
+  - Drawings

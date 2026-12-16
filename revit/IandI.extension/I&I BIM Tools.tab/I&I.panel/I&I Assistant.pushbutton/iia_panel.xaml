@@ -1,0 +1,68 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="White" Foreground="#1F2A37" FontFamily="Segoe UI" FontSize="13">
+    <Page.Resources>
+        <Style x:Key="Pill" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1F2A37"/>
+            <Setter Property="BorderBrush" Value="#CFE0F1"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="14"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Go" TargetType="Button" BasedOn="{StaticResource Pill}">
+            <Setter Property="Background" Value="#1A6FD4"/>
+            <Setter Property="BorderBrush" Value="#1A6FD4"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Page.Resources>
+    <Grid>
+    <DockPanel Background="White">
+        <Border DockPanel.Dock="Top" Background="#CFE6FB" Padding="14,10">
+            <StackPanel>
+                <TextBlock Text="I&amp;I Assistant" FontSize="17" FontWeight="SemiBold" Foreground="#0F3F6B"/>
+                <DockPanel Margin="0,2,0,0">
+                    <Button x:Name="newchat" DockPanel.Dock="Right" Content="New chat" Style="{StaticResource Pill}"
+                            VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    <TextBlock Text="Offline - I&amp;I tools and safe Revit commands" FontSize="11" Foreground="#0F3F6B"
+                               TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Padding="10,6,10,10">
+            <StackPanel>
+                <Border BorderBrush="#BCD8F2" BorderThickness="1" CornerRadius="20" Padding="12,3,4,3">
+                    <DockPanel>
+                        <Button x:Name="send" DockPanel.Dock="Right" Style="{StaticResource Go}" Width="32" Height="32"
+                                Padding="0" Margin="6,0,0,0" ToolTip="Send">
+                            <TextBlock Text="&#x2191;" FontSize="18" FontWeight="Bold" Margin="0,-3,0,0"/>
+                        </Button>
+                        <TextBox x:Name="box" BorderThickness="0" Background="White" Foreground="#1F2A37"
+                                 VerticalContentAlignment="Center" TextWrapping="Wrap" MaxHeight="70"/>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+        <ScrollViewer x:Name="scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="chat" Margin="10,10,10,4"/>
+        </ScrollViewer>
+    </DockPanel>
+        <Border x:Name="welcome_host" Background="#EEF6FE" Visibility="Collapsed" Cursor="Hand"/>
+    </Grid>
+</Page>

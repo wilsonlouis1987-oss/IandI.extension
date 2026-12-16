@@ -1,0 +1,5 @@
+# Your own words for a tool, one per line:   words = tool code or tool name
+# Examples (remove the # to use them):
+# make walls = B12
+# door list = Door Schedule
+# Save the file; the assistant reads it the next time you send a message.

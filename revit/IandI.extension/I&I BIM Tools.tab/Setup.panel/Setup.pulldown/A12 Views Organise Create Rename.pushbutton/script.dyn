@@ -1,0 +1,668 @@
+{
+  "Uuid": "8a0e9453-c194-4c1e-ab4b-cb9a3d3d8299",
+  "IsCustomNode": false,
+  "Description": "VIEWS: organise the Project Browser into groups, create views by type and quantity with names, rename views, check views - preview first, nothing deleted",
+  "Name": "A12_SETUP_Views_Organise_Project_Browser_Create_Rename_Check",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "3c4275a22b154d30babd9e01ec69488e",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c7d2ad7d06604b458000778ae6bc5ce0",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "ORGANISE"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "a5a00c1b35884a0283d9f4dbc15906f7",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "16c53038269946249a8715c3056c9806",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "FLOOR"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "5132e22068ed4763a2d85f104c02cdbd",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ee8d50baee0445f884d1ddcb276bdc9f",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "1"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "e7356db1609d4183a7106eb0704070a4",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "287d3acae9c74ec9b1403bec6fcbf337",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "6a7c036577f34611b9211772cc493224",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "5b110d3222a346bca80e7a2d410a3c1c",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "d79b261e1ae046a2923bc750dfa3b8ed",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "71cf6e47ca1f4e0f82ae9f89191189cb",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "e3ea328381dc495cb97adbb008289005",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9f668574cb324749b491e688aff18beb",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "c7a2fbe02a8f457f853c7d6a1446406b",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "083e9aa97f354581a32cc865f1d68098",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "44a44f4dcace4a9dada061340d82abe7",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e82cf628edc2450189f9e0b89418ad4f",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\n# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('A12', 'A', 'A12 Views Organise Create Rename')\n_iandi_licence_check()\n# ---- end of licence check ----\n\n# A12_SETUP_Views_Organise_Project_Browser_Create_Rename_Check  (graph code unchanged below; the layer under this line adapts it to Dynamo CPython3)\n\n# ---------------------------------------------------------------- Dynamo CPython3 compatibility layer\n# The button code below was written for pyRevit (IronPython). Dynamo's CPython3 differs in a few places;\n# this layer adapts them while the code is loaded, so the button logic stays exactly as tested:\n#   XYZ + - * / and unary minus, Element.Name of types / rooms, enum .ToString(), ElementId(int),\n#   List[float], .NET classes made in Python (__namespace__), __revit__, pyRevit forms / script / revit.\nimport ast as _ast\nimport builtins as _bi\nimport os as _os\nimport sys as _sys\nimport time as _time\nimport types as _types\nimport uuid as _uuid\nimport clr as _clr\n_clr.AddReference('RevitAPI')\n_clr.AddReference('RevitAPIUI')\n_clr.AddReference('RevitServices')\nimport System as _System\nfrom Autodesk.Revit import DB as _DB\nfrom RevitServices.Persistence import DocumentManager as _DM\nfrom RevitServices.Transactions import TransactionManager as _TM\n\n\ndef _sdx_add(a, b):\n    try:\n        return a + b\n    except TypeError:\n        if hasattr(a, 'Add') and hasattr(a, 'CrossProduct'):\n            return a.Add(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__iadd__'):\n            return a.__iadd__(b)\n        raise\n\n\ndef _sdx_sub(a, b):\n    try:\n        return a - b\n    except TypeError:\n        if hasattr(a, 'Subtract') and hasattr(a, 'CrossProduct'):\n            return a.Subtract(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__isub__'):\n            return a.__isub__(b)\n        raise\n\n\ndef _sdx_mul(a, b):\n    try:\n        return a * b\n    except TypeError:\n        if hasattr(a, 'Multiply') and hasattr(a, 'CrossProduct'):\n            return a.Multiply(b)\n        if hasattr(b, 'Multiply') and hasattr(b, 'CrossProduct'):\n            return b.Multiply(a)\n        raise\n\n\ndef _sdx_div(a, b):\n    try:\n        return a / b\n    except TypeError:\n        if hasattr(a, 'Divide') and hasattr(a, 'CrossProduct'):\n            return a.Divide(b)\n        raise\n\n\ndef _sdx_neg(a):\n    try:\n        return -a\n    except TypeError:\n        if hasattr(a, 'Negate'):\n            return a.Negate()\n        raise\n\n\ndef _sdx_name(e):\n    try:\n        return e.Name\n    except (AttributeError, TypeError):\n        if isinstance(e, _DB.Element):\n            return _clr.GetClrType(_DB.Element).GetProperty('Name').GetValue(e, None)\n        raise\n\n\ndef _sdx_tostring(v, hint=None, member=None):\n    if member is not None and isinstance(v, int) and not isinstance(v, bool):\n        return member\n    if isinstance(v, int) and not isinstance(v, bool) and hint:\n        for ns in (_DB, _System):\n            cls = getattr(ns, hint, None)\n            if cls is not None:\n                try:\n                    name = _System.Enum.GetName(_clr.GetClrType(cls), v)\n                    if name:\n                        return name\n                except Exception:\n                    pass\n    try:\n        return v.ToString()\n    except AttributeError:\n        return str(v)\n\n\ndef _sdx_eid(v):\n    if isinstance(v, int) and not isinstance(v, bool):\n        return _DB.ElementId(_System.Int64(v))\n    return _DB.ElementId(v)\n\n\ndef _sdx_ns(name):\n    return 'SDDyn_%s_%s' % (name, _uuid.uuid4().hex)\n\n\n_NET_BASE = ('Form', 'UserControl', 'Window', 'Control', 'Panel')\n\n\nclass _SDFix(_ast.NodeTransformer):\n    @staticmethod\n    def _call(fn, args):\n        return _ast.Call(func=_ast.Name(id=fn, ctx=_ast.Load()), args=args, keywords=[])\n\n    @staticmethod\n    def _is_text(n):\n        return (isinstance(n, _ast.Constant) and isinstance(n.value, (str, bytes))) or isinstance(n, _ast.JoinedStr) \\\n            or (isinstance(n, _ast.BinOp) and isinstance(n.op, _ast.Mod))\n\n    def visit_BinOp(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or self._is_text(node.left) or self._is_text(node.right):\n            return node\n        num = lambda n: isinstance(n, _ast.Constant) and isinstance(n.value, (int, float))\n        if num(node.left) and num(node.right):\n            return node\n        return _ast.copy_location(self._call(fn, [node.left, node.right]), node)\n\n    def visit_AugAssign(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or not isinstance(node.target, _ast.Name) or self._is_text(node.value):\n            return node\n        load = _ast.Name(id=node.target.id, ctx=_ast.Load())\n        return _ast.copy_location(_ast.Assign(targets=[node.target], value=self._call(fn, [load, node.value])), node)\n\n    def visit_UnaryOp(self, node):\n        self.generic_visit(node)\n        if isinstance(node.op, _ast.USub) and not isinstance(node.operand, _ast.Constant):\n            return _ast.copy_location(self._call('_sdx_neg', [node.operand]), node)\n        return node\n\n    def visit_Attribute(self, node):\n        self.generic_visit(node)\n        if node.attr == 'Name' and isinstance(node.ctx, _ast.Load):\n            return _ast.copy_location(self._call('_sdx_name', [node.value]), node)\n        return node\n\n    def visit_Call(self, node):\n        f = node.func\n        if isinstance(f, _ast.Attribute) and f.attr == 'ToString' and not node.args and not node.keywords:\n            v = f.value\n            hint = member = None\n            if isinstance(v, _ast.Attribute):\n                if isinstance(v.value, _ast.Name) and v.value.id[:1].isupper() and v.value.id[1:2].islower():\n                    member = v.attr                                     # ViewType.FloorPlan.ToString()\n                else:\n                    hint = v.attr                                       # view.ViewType.ToString()\n            v = self.visit(v)\n            args = [v, _ast.Constant(value=hint), _ast.Constant(value=member)]\n            return _ast.copy_location(self._call('_sdx_tostring', args), node)\n        self.generic_visit(node)\n        name = f.id if isinstance(f, _ast.Name) else (f.attr if isinstance(f, _ast.Attribute) else '')\n        if name == 'ElementId' and len(node.args) == 1 and not node.keywords:\n            return _ast.copy_location(self._call('_sdx_eid', node.args), node)\n        if name == 'compile' and isinstance(f, _ast.Name) and len(node.args) >= 3:\n            return _ast.copy_location(self._call('_sdx_compile', node.args), node)\n        return node\n\n    def visit_Name(self, node):\n        if isinstance(node.ctx, _ast.Load) and node.id in ('unicode', 'basestring', 'long', 'xrange'):\n            return _ast.copy_location(_ast.Name(id={'unicode': '_sdx_str_', 'basestring': '_sdx_str_', 'long': '_sdx_int_',\n                                                   'xrange': '_sdx_range_'}[node.id], ctx=_ast.Load()), node)\n        return node\n\n    def visit_Subscript(self, node):\n        self.generic_visit(node)\n        if isinstance(node.value, _ast.Name) and node.value.id == 'List' and isinstance(node.slice, _ast.Name) \\\n                and node.slice.id == 'float':\n            node.slice = _ast.Name(id='_sdx_Double', ctx=_ast.Load())\n        return node\n\n    def visit_ClassDef(self, node):\n        self.generic_visit(node)\n        names = []\n        for b in node.bases:\n            names.append(b.id if isinstance(b, _ast.Name) else (b.attr if isinstance(b, _ast.Attribute) else ''))\n        net = [n for n in names if n in _NET_BASE or (len(n) > 2 and n[0] == 'I' and n[1].isupper() and n[2].islower())]\n        if not net:\n            return node\n        body = [s for s in node.body if not (isinstance(s, _ast.Assign) and any(\n            isinstance(t, _ast.Name) and t.id == '__namespace__' for t in s.targets))]\n        ns = _ast.Assign(targets=[_ast.Name(id='__namespace__', ctx=_ast.Store())],\n                         value=self._call('_sdx_ns', [_ast.Constant(value=node.name)]))\n        doc = body[:1] if body and isinstance(body[0], _ast.Expr) and isinstance(\n            getattr(body[0], 'value', None), _ast.Constant) else []\n        node.body = doc + [ns] + body[len(doc):] or [_ast.Pass()]\n        _ast.fix_missing_locations(node)\n        return node\n\n\ndef _sdx_compile(source, filename, mode, *rest, **kw):\n    if mode == 'exec' and isinstance(source, str):\n        tree = _ast.parse(source.lstrip('﻿'), filename, 'exec')\n        tree = _ast.fix_missing_locations(_SDFix().visit(tree))\n        return compile(tree, filename, 'exec')\n    return compile(source, filename, mode, *rest, **kw)\n\n\nfor _k, _v in list(globals().items()):\n    if _k.startswith('_sdx_'):\n        setattr(_bi, _k, _v)\n_bi._sdx_Double = _System.Double\n_bi._sdx_str_, _bi._sdx_int_, _bi._sdx_range_ = str, int, range\n\n\ndef _sdx_test_closer():\n    \"\"\"TEST MODE only (environment SD_DYN_TEST=1): every window the tool opens is closed after 2 s, like Cancel\"\"\"\n    if (_System.Environment.GetEnvironmentVariable('SD_DYN_TEST') or '') != '1':\n        return None\n    import ctypes\n    import System.Windows.Forms as _WF\n    user32 = ctypes.windll.user32\n    log = []\n    timer = _WF.Timer()\n    timer.Interval = 2000\n\n    quiet = [0]\n    pre = set()\n    try:\n        for f in list(_WF.Application.OpenForms):\n            pre.add(f.Handle.ToInt64())\n    except Exception:\n        pass\n\n    def tick(s, a):\n        n0 = len(log)\n        if n0 > 14:                                                     # the tool keeps opening windows: stop it\n            timer.Stop()\n            raise RuntimeError('SD test mode: more than 14 windows, stopped')\n        try:\n            for f in list(_WF.Application.OpenForms):\n                if not f.Visible or f.Handle.ToInt64() in pre:\n                    continue\n                log.append(u'window: %s' % f.Text)\n                f.DialogResult = _WF.DialogResult.Cancel\n                f.Close()\n            h = user32.GetForegroundWindow()\n            buf = ctypes.create_unicode_buffer(64)\n            user32.GetClassNameW(h, buf, 64)\n            if buf.value == '#32770':                                   # message box / task dialog\n                t = ctypes.create_unicode_buffer(256)\n                user32.GetWindowTextW(h, t, 256)\n                msg = []\n                c = user32.FindWindowExW(h, 0, 'Static', None)\n                while c and len(msg) < 6:\n                    s = ctypes.create_unicode_buffer(600)\n                    user32.GetWindowTextW(c, s, 600)\n                    if s.value:\n                        msg.append(s.value.replace('\\r', ' ').replace('\\n', ' '))\n                    c = user32.FindWindowExW(h, c, 'Static', None)\n                log.append(u'dialog: %s %s' % (t.value, (u'[' + u' / '.join(msg)[:400] + u']') if msg else u''))\n                user32.PostMessageW(h, 0x0111, 2, 0)                    # Cancel\n                user32.PostMessageW(h, 0x0111, 7, 0)                    # No\n            try:\n                from System.Windows.Interop import HwndSource as _HS\n                for src in list(_HS.CurrentSources):\n                    w = getattr(src, 'RootVisual', None)\n                    if w is not None and w.GetType().Name.endswith('Window') and getattr(w, 'IsVisible', False) \\\n                            and w.GetType().Namespace in ('System.Windows',):\n                        log.append(u'wpf window: %s' % w.Title)\n                        w.Close()\n            except Exception:\n                pass\n            quiet[0] = quiet[0] + 1 if len(log) == n0 else 0\n            if quiet[0] >= 2:                                           # e.g. Revit waits for a pick: press Esc\n                quiet[0] = 0\n                log.append(u'Esc')\n                user32.keybd_event(0x1B, 0, 0, 0)\n                user32.keybd_event(0x1B, 0, 2, 0)\n        except Exception as ex:\n            log.append(u'closer: %s' % ex)\n    timer.Tick += tick\n    timer.Start()\n    return timer, log\n\n\nclass _SDLoader(object):\n    \"\"\"imports the button's own modules from the copies inside this graph (adapted while loading)\"\"\"\n    def __init__(self, sources, files):\n        self.sources, self.files = sources, files\n\n    def find_module(self, name, path=None):\n        return self if name in self.sources else None\n\n    def find_spec(self, name, path=None, target=None):\n        if name not in self.sources:\n            return None\n        import importlib.util\n        return importlib.util.spec_from_loader(name, self, origin=self.files.get(name))\n\n    def create_module(self, spec):\n        return None\n\n    def is_package(self, name):\n        return name == 'pyrevit'\n\n    def exec_module(self, module):\n        name = module.__name__\n        module.__file__ = self.files.get(name, name + '.py')\n        if name == 'pyrevit' or name.startswith('pyrevit.'):\n            module.__path__ = []\n        exec(_sdx_compile(self.sources[name], module.__file__, 'exec'), module.__dict__)\n\n    def load_module(self, name):\n        module = _types.ModuleType(name)\n        _sys.modules[name] = module\n        self.exec_module(module)\n        return module\n\n# ======================================================= the graph code\n_SD_MAIN = r'''# ------------------------------------------------------------------ I&I button windows (added 2026-12-03)\n#  Run from the ribbon button there is no Dynamo window, so without these the user sees nothing at all.\ndef _ii_show(box):\n    \"\"\"box.Show() raises 'No method matches' in Dynamo CPython3 (and was swallowed: no window at all)\"\"\"\n    try:\n        from System import Array, Object, Type\n        return box.GetType().GetMethod('Show', Array[Type]([])).Invoke(box, Array[Object]([]))\n    except Exception as ex:\n        _ii_note('window failed: %s' % ex)\n        raise\n\n\ndef _ii_note(text):\n    \"\"\"why a window did not appear: %APPDATA%\\\\pyRevit\\\\ii_windows_log.txt\"\"\"\n    try:\n        import io, os, time\n        path = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'ii_windows_log.txt')\n        with io.open(path, 'a', encoding='utf-8') as f:\n            f.write(u'%s  %s\\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))\n    except Exception:\n        pass\n\n\ndef _ii_button():\n    \"\"\"True when run from the ribbon button (no visible Dynamo window in this Revit)\"\"\"\n    if globals().get('NO_DIALOG'):\n        return False\n    try:\n        import ctypes, os\n        user, pid, seen = ctypes.windll.user32, os.getpid(), []\n        def look(h, _):\n            owner = ctypes.c_ulong()\n            user.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(owner))\n            if owner.value == pid and user.IsWindowVisible(ctypes.c_void_p(h)):\n                text = ctypes.create_unicode_buffer(200)\n                user.GetWindowTextW(ctypes.c_void_p(h), text, 200)\n                if text.value == 'Dynamo' or text.value.startswith('Dynamo '):\n                    seen.append(1)\n            return True\n        callback = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(look)\n        user.EnumWindows(callback, None)\n        return not seen\n    except Exception:\n        return True\n\n\ndef _ii_apply(values, title, question, switches):\n    \"\"\"a preview-only switch cannot be changed from the button, so ask. Closing the box = preview.\"\"\"\n    if not _ii_button():\n        return values\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = question\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Yes - make the changes')\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, 'Preview only - change nothing')\n        if _ii_show(box) == TaskDialogResult.CommandLink1:\n            changed = list(values)\n            for index in switches:\n                changed[index] = True\n            return changed\n    except Exception as ex:\n        _ii_note('%s: question window: %s' % (title, ex))\n    return values\n\n\ndef _ii_report(title, result, note='', path=None, auto=False):\n    \"\"\"show what the tool did, or what is wrong\"\"\"\n    if not _ii_button():\n        _ii_note('%s: Dynamo window open or test run - no report window' % title)\n        return\n    import os\n    has_file = bool(path) and os.path.isfile(str(path))\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        parts = result if isinstance(result, (list, tuple)) else [result]\n        lines = '\\n'.join(str(p) for p in parts if p is not None).splitlines()\n        bad = any(l.lstrip().startswith(('FAILED', 'STOPPED')) for l in lines)\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = title + ('  -  something is wrong' if bad else '  -  finished')\n        text = '\\n'.join(lines[:30])[:2500] or 'The tool gave no message.'\n        box.MainContent = text + ('\\n\\n' + note if note else '')\n        if len(lines) > 30:\n            box.ExpandedContent = '\\n'.join(lines[30:])[:6000]\n        if has_file and not auto:\n            box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Open the Excel file')\n        if _ii_show(box) == TaskDialogResult.CommandLink1 and has_file and not auto:\n            os.startfile(str(path))\n    except Exception as ex:\n        _ii_note('%s: report window: %s' % (title, ex))\n    if auto and has_file:\n        try:\n            os.startfile(str(path))\n        except Exception as ex:\n            _ii_note('%s: could not open %s: %s' % (title, path, ex))\n# ------------------------------------------------------------------ end of I&I button windows\n\n\nIN = _ii_apply(IN, 'A12 Views Organise Create Rename', 'Organise the Project Browser views now?', [8])\n\n# -*- coding: utf-8 -*-\n# =====================================================================\n#  A12 VIEWS - organise the Project Browser, create views, rename views, check views   (Revit 2026)   v2\n#  ORGANISE: every view gets a group in the view parameter \"Sub-Discipline\" (the same one A10 uses), so the\n#    Project Browser shows  Discipline > group > view type > views in name order:\n#      \"Sheet Views\"     = placed on a sheet          \"Working Views\" = not on a sheet\n#      \"Review - Copies\" = not on a sheet and the name ends in Copy / Copy 2 / (2)  -> candidates to tidy by hand\n#    Views that already have a group of their own (Lighting, HVAC ...) stay where they are.\n#    Nothing is deleted, renamed or moved in the model - only that one text parameter is written.\n#  CHECK:   report only - counts, views not on sheets, copies, views without a group.\n#  CREATE:  pick a view type, how many, and the name(s).\n#    Types:  FLOOR plan, CEILING plan, STRUCTURAL plan (on the level(s) you give),  3D,  DRAFTING,\n#            SECTION (parallel cuts across the model),  ELEVATION (markers at the model centre),\n#            LEGEND (copies of an existing legend),  COPY (copies of the current view with detailing).\n#    Names:  one name + quantity 3  ->  \"Name 01\", \"Name 02\", \"Name 03\"\n#            or one name per view, separated by ;   (extra views carry on with numbers)\n#            a name that already exists gets the next free number - nothing is overwritten.\n#  RENAME:  \"OLD NAME > NEW NAME ; OLD NAME > NEW NAME\"   (or find / replace, prefix, suffix, renumber from the button)\n#  PREVIEW (make = False) lists what would happen and changes nothing.  One undo (Ctrl+Z) per run.\n#  Runs in pyRevit (IronPython 2.7) and Dynamo CPython3.\n# =====================================================================\nimport os\n\nimport clr\nclr.AddReference('RevitAPI')\nfrom Autodesk.Revit.DB import *                           # noqa\n\nLOG = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'A12_views_log.txt')\nBAD_CHARS = '\\\\:{}[]|;<>?`~'\nMAX_QTY = 200\n\n# key -> (label, default name, ViewFamily name, needs a level)\nKINDS = [\n    ('FLOOR', 'Floor plan', 'Floor Plan', 'FloorPlan', True),\n    ('CEILING', 'Ceiling plan', 'Ceiling Plan', 'CeilingPlan', True),\n    ('STRUCTURAL', 'Structural plan', 'Structural Plan', 'StructuralPlan', True),\n    ('3D', '3D view', '3D View', 'ThreeDimensional', False),\n    ('DRAFTING', 'Drafting view', 'Detail', 'Drafting', False),\n    ('SECTION', 'Section', 'Section', 'Section', False),\n    ('ELEVATION', 'Elevation', 'Elevation', 'Elevation', False),\n    ('LEGEND', 'Legend (copy of an existing legend)', 'Legend', None, False),\n    ('COPY', 'Copy of the current view', '', None, False),\n]\nKIND_KEYS = [k[0] for k in KINDS]\n# view types that can be renamed by this tool (ViewType enum names)\nRENAMEABLE = ['FloorPlan', 'CeilingPlan', 'EngineeringPlan', 'AreaPlan', 'ThreeD', 'DraftingView', 'Section',\n              'Elevation', 'Detail', 'Legend', 'Walkthrough', 'Rendering']\nTYPE_LABEL = {'FloorPlan': 'Floor Plan', 'CeilingPlan': 'Ceiling Plan', 'EngineeringPlan': 'Structural Plan',\n              'AreaPlan': 'Area Plan', 'ThreeD': '3D View', 'DraftingView': 'Drafting View', 'Section': 'Section',\n              'Elevation': 'Elevation', 'Detail': 'Detail View', 'Legend': 'Legend', 'Walkthrough': 'Walkthrough',\n              'Rendering': 'Rendering'}\n\n\ndef log(msg):\n    try:\n        with open(LOG, 'a') as f:\n            f.write(str(msg) + '\\n')\n    except Exception:\n        pass\n\n\n# ---------------------------------------------------------------- small helpers\ndef _ev(x):\n    \"\"\"enum -> int in IronPython and in Dynamo CPython3 (where enums already arrive as numbers)\"\"\"\n    try:\n        return int(x)\n    except Exception:\n        return x\n\n\ndef _same(a, b):\n    return _ev(a) == _ev(b)\n\n\ndef el_name(e):\n    try:\n        n = Element.Name.__get__(e)\n        if n:\n            return n\n    except Exception:\n        pass\n    try:\n        return e.Name\n    except Exception:\n        return ''\n\n\ndef id_int(eid):\n    try:\n        return int(eid.Value)\n    except Exception:\n        return int(eid.IntegerValue)\n\n\ndef vtype_name(v):\n    \"\"\"ViewType enum name of a view, the same in IronPython and CPython3\"\"\"\n    vt = _ev(v.ViewType)\n    for nm in RENAMEABLE + ['DrawingSheet', 'Schedule', 'ProjectBrowser', 'SystemBrowser', 'Internal', 'Undefined',\n                            'Report', 'CostReport', 'LoadsReport', 'PresureLossReport', 'PanelSchedule',\n                            'ColumnSchedule', 'SystemsAnalysisReport']:\n        try:\n            if _ev(getattr(ViewType, nm)) == vt:\n                return nm\n        except Exception:\n            pass\n    return str(vt)\n\n\ndef norm_kind(kind):\n    k = str(kind or '').strip().upper().replace('_', ' ')\n    if k in KIND_KEYS:\n        return k\n    if k.startswith('FLOOR') or k in ('PLAN', 'FP'):\n        return 'FLOOR'\n    if k.startswith('CEIL') or k in ('RCP', 'REFLECTED CEILING PLAN'):\n        return 'CEILING'\n    if k.startswith('STRUCT') or k.startswith('ENGINEER'):\n        return 'STRUCTURAL'\n    if k.startswith('3') or k.startswith('THREE'):\n        return '3D'\n    if k.startswith('DRAFT') or k.startswith('DETAIL'):\n        return 'DRAFTING'\n    if k.startswith('SEC'):\n        return 'SECTION'\n    if k.startswith('ELEV'):\n        return 'ELEVATION'\n    if k.startswith('LEG'):\n        return 'LEGEND'\n    if k.startswith('COPY') or k.startswith('DUP'):\n        return 'COPY'\n    raise Exception('View type \"{0}\" not known - use {1}'.format(kind, ' / '.join(KIND_KEYS)))\n\n\ndef kind_info(key):\n    return [k for k in KINDS if k[0] == key][0]\n\n\ndef clean_name(name):\n    \"\"\"Revit does not allow  \\\\ : { } [ ] | ; < > ? ` ~  in view names\"\"\"\n    s = str(name or '').strip()\n    for ch in BAD_CHARS:\n        s = s.replace(ch, '-')\n    return ' '.join(s.split())\n\n\ndef split_names(text):\n    \"\"\"'A ; B ; C' or lines -> ['A', 'B', 'C'] (a list is passed through)\"\"\"\n    if text is None:\n        return []\n    if isinstance(text, (list, tuple)):\n        parts = [str(p) for p in text]\n    else:\n        parts = str(text).replace('\\r', '\\n').replace('\\n', ';').split(';')\n    return [clean_name(p) for p in parts if clean_name(p)]\n\n\ndef to_int(v, default):\n    try:\n        return int(float(str(v).strip()))\n    except Exception:\n        return default\n\n\n# ---------------------------------------------------------------- reading the model\ndef all_views(doc):\n    \"\"\"every view the user can rename (no templates, sheets, schedules, browsers)\"\"\"\n    out = []\n    for v in FilteredElementCollector(doc).OfClass(View).ToElements():\n        try:\n            if v.IsTemplate:\n                continue\n            tn = vtype_name(v)\n            if tn not in RENAMEABLE:\n                continue\n            out.append(v)\n        except Exception:\n            pass\n    out.sort(key=lambda x: (TYPE_LABEL.get(vtype_name(x), ''), el_name(x).lower()))\n    return out\n\n\ndef view_label(v):\n    return '{0}:  {1}'.format(TYPE_LABEL.get(vtype_name(v), vtype_name(v)), el_name(v))\n\n\ndef name_index(doc):\n    \"\"\"{view type name: set of lower-case view names}\"\"\"\n    idx = {}\n    for v in FilteredElementCollector(doc).OfClass(View).ToElements():\n        try:\n            if v.IsTemplate:\n                continue\n            idx.setdefault(vtype_name(v), set()).add(el_name(v).lower())\n        except Exception:\n            pass\n    return idx\n\n\ndef levels(doc):\n    lv = list(FilteredElementCollector(doc).OfClass(Level).ToElements())\n    lv.sort(key=lambda l: l.Elevation)\n    return lv\n\n\ndef pick_levels(doc, level_text, active_view=None):\n    \"\"\"'' -> level of the current plan (else the lowest level);  ALL -> every level;  'A ; B' -> those levels\"\"\"\n    lv = levels(doc)\n    if not lv:\n        raise Exception('The project has no levels - a plan view needs a level.')\n    if isinstance(level_text, (list, tuple)):\n        want = [str(x).strip() for x in level_text if str(x).strip()]\n    else:\n        want = [w.strip() for w in str(level_text or '').replace('\\n', ';').split(';') if w.strip()]\n    if len(want) == 1 and want[0].upper() == 'ALL':\n        return lv\n    if not want:\n        try:\n            gl = active_view.GenLevel\n            if gl is not None:\n                return [gl]\n        except Exception:\n            pass\n        return [lv[0]]\n    out, missing = [], []\n    for w in want:\n        hit = [l for l in lv if el_name(l).lower() == w.lower()] or [l for l in lv if w.lower() in el_name(l).lower()]\n        if hit:\n            if hit[0] not in out:\n                out.append(hit[0])\n        else:\n            missing.append(w)\n    if missing:\n        raise Exception('Level not found: {0}.  Levels in this project: {1}'.format(\n            ', '.join(missing), ', '.join(el_name(l) for l in lv)))\n    return out\n\n\ndef view_family_type(doc, family_name):\n    want = _ev(getattr(ViewFamily, family_name))\n    for t in FilteredElementCollector(doc).OfClass(ViewFamilyType).ToElements():\n        try:\n            if _ev(t.ViewFamily) == want:\n                return t\n        except Exception:\n            pass\n    return None\n\n\ndef templates(doc):\n    return [v for v in FilteredElementCollector(doc).OfClass(View).ToElements() if v.IsTemplate]\n\n\ndef find_template(doc, name):\n    n = str(name or '').strip()\n    if not n or n.upper() in ('NONE', '<NONE>', '-'):\n        return None\n    tp = templates(doc)\n    hit = [t for t in tp if el_name(t).lower() == n.lower()] or [t for t in tp if n.lower() in el_name(t).lower()]\n    if not hit:\n        raise Exception('View template \"{0}\" not found.'.format(n))\n    return hit[0]\n\n\ndef model_box(doc):\n    \"\"\"(min XYZ, max XYZ) of the building in feet; a 10 m box at the origin when the model is empty\"\"\"\n    lo, hi = None, None\n    cats = [BuiltInCategory.OST_Walls, BuiltInCategory.OST_Floors, BuiltInCategory.OST_Roofs,\n            BuiltInCategory.OST_Columns, BuiltInCategory.OST_StructuralColumns]\n    for bic in cats:\n        try:\n            els = FilteredElementCollector(doc).OfCategory(bic).WhereElementIsNotElementType().ToElements()\n        except Exception:\n            continue\n        for e in els:\n            try:\n                bb = e.get_BoundingBox(None)\n            except Exception:\n                bb = None\n            if bb is None:\n                continue\n            a, b = bb.Min, bb.Max\n            if lo is None:\n                lo, hi = [a.X, a.Y, a.Z], [b.X, b.Y, b.Z]\n            else:\n                lo = [min(lo[0], a.X), min(lo[1], a.Y), min(lo[2], a.Z)]\n                hi = [max(hi[0], b.X), max(hi[1], b.Y), max(hi[2], b.Z)]\n    if lo is None:\n        r = 5000.0 / 304.8\n        lv = levels(doc)\n        z0 = lv[0].Elevation if lv else 0.0\n        z1 = lv[-1].Elevation + 3000.0 / 304.8 if lv else 3000.0 / 304.8\n        lo, hi = [-r, -r, z0], [r, r, z1]\n    return lo, hi\n\n\n# ---------------------------------------------------------------- names\ndef make_names(names_text, qty, default_base, taken):\n    \"\"\"qty names.  One name -> numbered 01, 02 ... (not numbered when qty is 1).  Several names -> used in order,\n    then the last one carries on numbered.  `taken` = lower-case names already used for this view type.\"\"\"\n    given = split_names(names_text)\n    used = set(taken)\n    out = []\n\n    def free(n):\n        return n.lower() not in used\n\n    def numbered(base, start):\n        i = start\n        while True:\n            n = '{0} {1:02d}'.format(base, i)\n            if free(n):\n                return n, i + 1\n            i += 1\n\n    if len(given) <= 1:\n        base = given[0] if given else default_base\n        if qty == 1 and free(base):\n            out.append(base)\n        else:\n            nxt = 1\n            for _ in range(qty):\n                n, nxt = numbered(base, nxt)\n                out.append(n)\n                used.add(n.lower())\n        return out\n    nxt = 1\n    for i in range(qty):\n        if i < len(given):\n            n = given[i]\n            if not free(n):\n                n, _x = numbered(given[i], 2)\n        else:\n            n, nxt = numbered(given[-1], max(nxt, 2))\n        out.append(n)\n        used.add(n.lower())\n    return out\n\n\ndef rename_plan(views, mode, a='', b='', index=None):\n    \"\"\"[(view, old name, new name)] for the button's rename modes.\n    mode: REPLACE (a -> b), PREFIX (a), SUFFIX (a), NUMBER (a = base name -> a 01, a 02 ...), LIST (a = names ; ...)\"\"\"\n    mode = str(mode).upper()\n    rows = []\n    names = split_names(a) if mode == 'LIST' else []\n    for i, v in enumerate(views):\n        old = el_name(v)\n        if mode == 'REPLACE':\n            new = old.replace(a, b) if a else old\n        elif mode == 'PREFIX':\n            new = str(a) + old\n        elif mode == 'SUFFIX':\n            new = old + str(a)\n        elif mode == 'NUMBER':\n            new = '{0} {1:02d}'.format(str(a).strip(), i + 1)\n        elif mode == 'LIST':\n            new = names[i] if i < len(names) else old\n        elif mode == 'LEVEL':                             # plans: \"Level 1 - <name>\" so they sort by level\n            lv = ''\n            try:\n                lv = el_name(v.GenLevel) if v.GenLevel is not None else ''\n            except Exception:\n                pass\n            new = old if (not lv or old.lower().startswith(lv.lower())) else '{0} - {1}'.format(lv, old)\n        else:\n            raise Exception('Rename mode \"{0}\" not known.'.format(mode))\n        rows.append((v, old, clean_name(new)))\n    return rows\n\n\ndef parse_pairs(text):\n    \"\"\"'OLD > NEW ; OLD > NEW'  ->  [(old, new)]\"\"\"\n    out = []\n    if isinstance(text, (list, tuple)):\n        chunks = [str(t) for t in text]\n    else:\n        chunks = str(text or '').replace('\\r', '\\n').replace('\\n', ';').split(';')\n    for ch in chunks:\n        if '>' not in ch:\n            continue\n        old, new = ch.split('>', 1)\n        if old.strip() and new.strip():\n            out.append((old.strip(), new.strip()))\n    return out\n\n\ndef pairs_to_rows(doc, pairs):\n    \"\"\"[(old, new)] -> ([(view, old, new)], [names not found])\"\"\"\n    views = all_views(doc)\n    rows, missing = [], []\n    for old, new in pairs:\n        hit = [v for v in views if el_name(v).lower() == old.lower()]\n        if not hit:\n            hit = [v for v in views if view_label(v).lower() == old.lower()]\n        if not hit:\n            missing.append(old)\n            continue\n        many = len(hit) > 1\n        for v in hit:\n            rows.append((v, el_name(v), clean_name(new)))\n        if many:\n            missing.append('{0} (name used by {1} views of different types - all renamed)'.format(old, len(hit)))\n    return rows, missing\n\n\n# ---------------------------------------------------------------- creating\ndef _section_box(lo, hi, i, qty):\n    \"\"\"section i of qty: cut planes spread along Y, looking along the Y axis, covering the model width + height\"\"\"\n    margin = 1000.0 / 304.8\n    w = (hi[0] - lo[0]) + 2 * margin\n    h = (hi[2] - lo[2]) + 2 * margin\n    span = hi[1] - lo[1]\n    y = lo[1] + span * (i + 1.0) / (qty + 1.0)\n    cx = (lo[0] + hi[0]) / 2.0\n    cz = (lo[2] + hi[2]) / 2.0\n    t = Transform.Identity\n    t.Origin = XYZ(cx, y, cz)\n    t.BasisX = XYZ(1, 0, 0)\n    t.BasisY = XYZ(0, 0, 1)\n    t.BasisZ = XYZ(0, -1, 0)                              # X cross Y\n    box = BoundingBoxXYZ()\n    box.Transform = t\n    depth = max(span, 2 * margin) + margin\n    box.Min = XYZ(-w / 2.0, -h / 2.0, 0)\n    box.Max = XYZ(w / 2.0, h / 2.0, depth)\n    return box\n\n\ndef _plan_for_markers(doc, active_view):\n    try:\n        if active_view is not None and vtype_name(active_view) == 'FloorPlan' and not active_view.IsTemplate:\n            return active_view\n    except Exception:\n        pass\n    for v in FilteredElementCollector(doc).OfClass(ViewPlan).ToElements():\n        try:\n            if not v.IsTemplate and vtype_name(v) == 'FloorPlan':\n                return v\n        except Exception:\n            pass\n    return None\n\n\ndef _new_views(doc, key, qty, lvls, active_view):\n    \"\"\"make the views (inside an open transaction) -> [(view, note)]\"\"\"\n    label, base, fam, need_level = kind_info(key)[1:]\n    made = []\n    if key in ('FLOOR', 'CEILING', 'STRUCTURAL'):\n        vft = view_family_type(doc, fam)\n        if vft is None:\n            raise Exception('This project has no \"{0}\" view type.'.format(label))\n        for lv in lvls:\n            for _ in range(qty):\n                made.append((ViewPlan.Create(doc, vft.Id, lv.Id), el_name(lv)))\n    elif key == '3D':\n        vft = view_family_type(doc, fam)\n        if vft is None:\n            raise Exception('This project has no 3D view type.')\n        for _ in range(qty):\n            made.append((View3D.CreateIsometric(doc, vft.Id), ''))\n    elif key == 'DRAFTING':\n        vft = view_family_type(doc, fam)\n        if vft is None:\n            raise Exception('This project has no drafting view type.')\n        for _ in range(qty):\n            made.append((ViewDrafting.Create(doc, vft.Id), ''))\n    elif key == 'SECTION':\n        vft = view_family_type(doc, fam)\n        if vft is None:\n            raise Exception('This project has no section view type.')\n        lo, hi = model_box(doc)\n        for i in range(qty):\n            made.append((ViewSection.CreateSection(doc, vft.Id, _section_box(lo, hi, i, qty)), ''))\n    elif key == 'ELEVATION':\n        vft = view_family_type(doc, fam)\n        if vft is None:\n            raise Exception('This project has no elevation view type.')\n        plan = _plan_for_markers(doc, active_view)\n        if plan is None:\n            raise Exception('Elevations need a floor plan in the project to hold the elevation marker.')\n        lo, hi = model_box(doc)\n        z = 0.0\n        try:\n            z = plan.GenLevel.Elevation\n        except Exception:\n            pass\n        step = 3000.0 / 304.8\n        left = qty\n        m = 0\n        while left > 0:\n            pt = XYZ((lo[0] + hi[0]) / 2.0 + m * step, (lo[1] + hi[1]) / 2.0, z)\n            marker = ElevationMarker.CreateElevationMarker(doc, vft.Id, pt, 100)\n            slots = 4\n            try:\n                slots = min(4, int(marker.MaximumViewCount))\n            except Exception:\n                pass\n            got = 0\n            for s in range(slots):\n                if left <= 0:\n                    break\n                made.append((marker.CreateElevation(doc, plan.Id, s), 'marker {0}'.format(m + 1)))\n                left -= 1\n                got += 1\n            if got == 0:\n                raise Exception('The elevation marker gave no views.')\n            m += 1\n    elif key == 'LEGEND':\n        src = None\n        try:\n            if active_view is not None and vtype_name(active_view) == 'Legend':\n                src = active_view\n        except Exception:\n            pass\n        if src is None:\n            for v in FilteredElementCollector(doc).OfClass(View).ToElements():\n                try:\n                    if not v.IsTemplate and vtype_name(v) == 'Legend':\n                        src = v\n                        break\n                except Exception:\n                    pass\n        if src is None:\n            raise Exception('Revit can only copy a legend. Make one legend first (View > Legends > Legend), then run again.')\n        for _ in range(qty):\n            nid = src.Duplicate(ViewDuplicateOption.WithDetailing)\n            made.append((doc.GetElement(nid), 'copy of ' + el_name(src)))\n    elif key == 'COPY':\n        src = active_view\n        if src is None or vtype_name(src) not in RENAMEABLE:\n            raise Exception('Open the view you want copied first (a plan, section, elevation, 3D, drafting view or legend).')\n        opt = ViewDuplicateOption.WithDetailing\n        try:\n            if not src.CanViewBeDuplicated(opt):\n                opt = ViewDuplicateOption.Duplicate\n        except Exception:\n            pass\n        for _ in range(qty):\n            nid = src.Duplicate(opt)\n            made.append((doc.GetElement(nid), 'copy of ' + el_name(src)))\n    return made\n\n\ndef create_views(doc, kind='FLOOR', qty=1, names='', level_text='', template='', scale='', make=True,\n                 active_view=None):\n    \"\"\"CREATE.  -> list of report lines\"\"\"\n    if doc is None:\n        raise Exception('No Revit document open.')\n    key = norm_kind(kind)\n    label, base, fam, need_level = kind_info(key)[1:]\n    qty = to_int(qty, 1)\n    if qty < 1:\n        raise Exception('Quantity must be 1 or more.')\n    if qty > MAX_QTY:\n        raise Exception('Quantity {0} is more than the limit of {1} per run.'.format(qty, MAX_QTY))\n    lvls = pick_levels(doc, level_text, active_view) if need_level else []\n    tpl = find_template(doc, template)\n    sc = to_int(scale, 0)\n    if key == 'COPY' and active_view is not None:\n        base = el_name(active_view) + ' Copy'\n    total = qty * (len(lvls) if need_level else 1)\n    out, rows, notes = [], [], []\n    t = Transaction(doc, 'A12 Views - create {0} {1}'.format(total, label))\n    t.Start()\n    try:\n        made = _new_views(doc, key, qty, lvls, active_view)\n        idx = name_index(doc)\n        groups = []                                       # plans: name each level's views as a set\n        if need_level and len(lvls) > 1:\n            for li, lv in enumerate(lvls):\n                groups.append((made[li * qty:(li + 1) * qty], el_name(lv)))\n        else:\n            groups.append((made, ''))\n        given = split_names(names)\n        for vs, lvname in groups:\n            if not vs:\n                continue\n            tn = vtype_name(vs[0][0])\n            taken = set(idx.get(tn, set()))\n            for v, _n in vs:                              # the new views' automatic names are free to reuse\n                taken.discard(el_name(v).lower())\n            if lvname:\n                nm_text = ['{0} - {1}'.format(g, lvname) for g in given] if given else '{0} - {1}'.format(base, lvname)\n            else:\n                nm_text = given if given else base\n            new_names = make_names(nm_text, len(vs), base, taken)\n            for (v, note), nn in zip(vs, new_names):\n                auto = el_name(v)\n                try:\n                    v.Name = nn\n                    idx.setdefault(tn, set()).add(nn.lower())\n                except Exception as ex:\n                    notes.append('could not name \"{0}\" - kept \"{1}\" ({2})'.format(nn, auto, str(ex).splitlines()[0][:70]))\n                    nn = auto\n                if tpl is not None:\n                    try:\n                        if v.IsValidViewTemplate(tpl.Id):\n                            v.ViewTemplateId = tpl.Id\n                        elif 'tpl' not in [x[:3] for x in notes]:\n                            notes.append('tpl: template \"{0}\" does not fit {1} views - not applied'.format(el_name(tpl), label))\n                    except Exception:\n                        pass\n                if sc > 0:\n                    try:\n                        v.Scale = sc\n                    except Exception:\n                        pass\n                rows.append((nn, note))\n    except Exception:\n        if t.HasStarted() and not t.HasEnded():\n            t.RollBack()\n        raise\n    if make:\n        t.Commit()\n        out.append('CREATED {0} x {1} in \"{2}\"'.format(len(rows), label, doc.Title))\n    else:\n        t.RollBack()\n        out.append('PREVIEW (RUN = False): nothing changed - would create {0} x {1}'.format(len(rows), label))\n    for nn, note in rows[:40]:\n        out.append('  {0}{1}'.format(nn, '   [{0}]'.format(note) if note else ''))\n    if len(rows) > 40:\n        out.append('  ... and {0} more'.format(len(rows) - 40))\n    if tpl is not None:\n        out.append('View template: ' + el_name(tpl))\n    if sc > 0:\n        out.append('Scale 1:{0}'.format(sc))\n    for n in notes:\n        out.append('NOTE: ' + (n[5:] if n.startswith('tpl: ') else n))\n    if key == 'SECTION':\n        out.append('Sections are parallel cuts across the model - drag each section line to where you need it.')\n    if key == 'ELEVATION':\n        out.append('Elevation markers sit at the middle of the model - move them in the plan as needed.')\n    out.append('Ctrl+Z undoes this run.')\n    log('\\n'.join(out))\n    return out\n\n\n# ---------------------------------------------------------------- renaming\ndef rename_views(doc, rows, make=True):\n    \"\"\"RENAME.  rows = [(view, old name, new name)]  -> list of report lines\"\"\"\n    if doc is None:\n        raise Exception('No Revit document open.')\n    out, done, same, failed = [], [], 0, []\n    idx = name_index(doc)\n    t = Transaction(doc, 'A12 Views - rename {0}'.format(len(rows)))\n    t.Start()\n    try:\n        # park every view that changes on a temporary name first, so views can swap names within one run\n        parked = set()\n        for v, old, new in rows:\n            if clean_name(new) and clean_name(new) != old:\n                try:\n                    v.Name = 'A12 temp {0}'.format(id_int(v.Id))\n                    idx.get(vtype_name(v), set()).discard(old.lower())\n                    parked.add(id_int(v.Id))\n                except Exception as ex:\n                    failed.append('{0} ({1})'.format(old, str(ex).splitlines()[0][:70]))\n        for v, old, new in rows:\n            new = clean_name(new)\n            if not new or new == old:\n                same += 1\n                continue\n            if id_int(v.Id) not in parked:\n                continue\n            tn = vtype_name(v)\n            taken = idx.setdefault(tn, set())\n            final = new\n            if final.lower() in taken:\n                i = 2\n                while '{0} {1:02d}'.format(new, i).lower() in taken:\n                    i += 1\n                final = '{0} {1:02d}'.format(new, i)\n            try:\n                v.Name = final\n                taken.add(final.lower())\n                done.append((old, final, final != new))\n            except Exception as ex:\n                try:\n                    v.Name = old\n                except Exception:\n                    pass\n                taken.add(old.lower())\n                failed.append('{0} ({1})'.format(old, str(ex).splitlines()[0][:70]))\n    except Exception:\n        if t.HasStarted() and not t.HasEnded():\n            t.RollBack()\n        raise\n    if make:\n        t.Commit()\n        out.append('RENAMED {0} view(s) in \"{1}\"'.format(len(done), doc.Title))\n    else:\n        t.RollBack()\n        out.append('PREVIEW (RUN = False): nothing changed - would rename {0} view(s)'.format(len(done)))\n    for old, new, bumped in done[:40]:\n        out.append('  {0}  ->  {1}{2}'.format(old, new, '   [name was taken - numbered]' if bumped else ''))\n    if len(done) > 40:\n        out.append('  ... and {0} more'.format(len(done) - 40))\n    if same:\n        out.append('{0} view(s) left as they were (same name).'.format(same))\n    for f in failed:\n        out.append('NOT renamed: ' + f)\n    out.append('Ctrl+Z undoes this run.')\n    log('\\n'.join(out))\n    return out\n\n\n# ---------------------------------------------------------------- organising the Project Browser\nPARAM = 'Sub-Discipline'\nPARAM_GUID = 'c6b7a1d2-5f3e-4a8b-9d10-a10d15c1b001'      # the same shared parameter A10 adds\nG_SHEET, G_WORK, G_COPY = 'Sheet Views', 'Working Views', 'Review - Copies'\nOWN_GROUPS = [G_SHEET, G_WORK, G_COPY]\nDISC_NAME = {1: 'Architectural', 2: 'Structural', 4: 'Mechanical', 8: 'Electrical', 16: 'Plumbing',\n             4095: 'Coordination'}\n\n\ndef is_copy_name(name):\n    \"\"\"'Level 1 Copy', 'Level 1 Copy 2', 'Section (2)'\"\"\"\n    import re\n    return re.search(r'(\\bcopy(\\s*\\d+)?|\\(\\d+\\))\\s*$', str(name or ''), re.I) is not None\n\n\ndef find_param(doc, name=PARAM):\n    it = doc.ParameterBindings.ForwardIterator()\n    it.Reset()\n    while it.MoveNext():\n        if it.Key is not None and it.Key.Name == name:\n            return it.Key\n    return None\n\n\ndef create_param(doc, name=PARAM, guid=PARAM_GUID):\n    \"\"\"Bind the shared text parameter \"Sub-Discipline\" (instance, Identity Data) to Views - same GUID as A10.\n    Uses a temporary shared parameter file; the user's own shared parameter file setting is put back.\"\"\"\n    from System import Guid\n    app = doc.Application\n    orig = app.SharedParametersFilename\n    tmp = os.path.join(os.environ.get('TEMP', 'C:\\\\Temp'), 'A12_SD_SharedParam.txt')\n    with open(tmp, 'w') as f:\n        f.write('')\n    try:\n        app.SharedParametersFilename = tmp\n        dfile = app.OpenSharedParameterFile()\n        grp = dfile.Groups.Create('SD A12')\n        opt = ExternalDefinitionCreationOptions(name, SpecTypeId.String.Text)\n        opt.GUID = Guid(guid)\n        opt.Description = 'Project Browser group under Discipline (Sheet Views, Working Views, Lighting ...)'\n        defn = grp.Definitions.Create(opt)\n        cats = app.Create.NewCategorySet()\n        cats.Insert(Category.GetCategory(doc, BuiltInCategory.OST_Views))\n        ok = doc.ParameterBindings.Insert(defn, app.Create.NewInstanceBinding(cats), GroupTypeId.IdentityData)\n        if not ok:\n            raise Exception('Revit refused to add the view parameter \"{0}\".'.format(name))\n    finally:\n        try:\n            if orig:\n                app.SharedParametersFilename = orig\n        except Exception:\n            pass\n\n\ndef view_disc(v):\n    \"\"\"discipline name of a view, '' when the view has no Discipline (legends, schedules)\"\"\"\n    try:\n        p = v.get_Parameter(BuiltInParameter.VIEW_DISCIPLINE)\n        if p is None:\n            return ''\n        return DISC_NAME.get(int(p.AsInteger()), 'Other')\n    except Exception:\n        return ''\n\n\ndef organisable_views(doc):\n    return [v for v in all_views(doc) if view_disc(v)]\n\n\ndef placed_ids(doc):\n    \"\"\"ids (int) of views that are on a sheet; a view whose dependent view is on a sheet counts too\"\"\"\n    ids = set()\n    try:\n        for vp in FilteredElementCollector(doc).OfClass(Viewport).ToElements():\n            try:\n                ids.add(id_int(vp.ViewId))\n            except Exception:\n                pass\n    except Exception:\n        pass\n    for v in all_views(doc):\n        try:\n            if id_int(v.Id) in ids:\n                pid = v.GetPrimaryViewId()\n                if id_int(pid) > 0:\n                    ids.add(id_int(pid))\n        except Exception:\n            pass\n    return ids\n\n\ndef purpose_of(v, placed):\n    if id_int(v.Id) in placed:\n        return G_SHEET\n    if is_copy_name(el_name(v)):\n        return G_COPY\n    return G_WORK\n\n\ndef group_of(v):\n    try:\n        s = v.LookupParameter(PARAM)\n        return (s.AsString() or '') if s is not None else ''\n    except Exception:\n        return ''\n\n\ndef _org_name(bo):\n    n = el_name(bo)\n    if n:\n        return n\n    try:\n        return str(clr.GetClrType(Element).GetProperty('Name').GetValue(bo, None))\n    except Exception:\n        return '?'\n\n\ndef browser_note(doc, sample, group):\n    \"\"\"does the current Project Browser scheme show the group folders?\"\"\"\n    try:\n        bo = BrowserOrganization.GetCurrentBrowserOrganizationForViews(doc)\n        scheme = _org_name(bo)\n        path = [fi.Name for fi in bo.GetFolderItems(sample.Id)]\n    except Exception:\n        return []\n    if group in path:\n        return ['Project Browser scheme \"{0}\" shows the groups ({1}).'.format(scheme, ' > '.join(path))]\n    return ['NOTE: the Project Browser scheme \"{0}\" is not grouped by Sub-Discipline, so the groups do not show yet.'.format(scheme),\n            '  One time per project: View > User Interface > Browser Organization > Views > tick \"SD Discipline\"',\n            '  (A10 adds it), or make a scheme grouped by Discipline, then Sub-Discipline, then Family and Type.']\n\n\ndef _tree_lines(tree):\n    out = []\n    for disc in sorted(tree.keys()):\n        out.append('  ' + disc)\n        for grp in sorted(tree[disc].keys()):\n            kinds = tree[disc][grp]\n            out.append('     {0}:  {1}'.format(grp or '(no group)', ',  '.join(\n                '{0} {1}'.format(kinds[k], k) for k in sorted(kinds.keys()))))\n    return out\n\n\ndef organise_views(doc, make=True, regroup=True):\n    \"\"\"ORGANISE.  Writes only the view parameter \"Sub-Discipline\".  regroup = also move views whose group is just\n    their discipline name (A10's filler).  -> list of report lines\"\"\"\n    if doc is None:\n        raise Exception('No Revit document open.')\n    views = organisable_views(doc)\n    placed = placed_ids(doc)\n    out, rows, notes, tree = [], [], [], {}\n    kept_own = locked = same = 0\n    t = Transaction(doc, 'A12 Views - organise Project Browser')\n    t.Start()\n    try:\n        if find_param(doc) is None:\n            create_param(doc)\n            try:\n                doc.Regenerate()\n            except Exception:\n                pass\n            notes.append('View parameter \"{0}\" added to the project.'.format(PARAM))\n        sample = None\n        for v in views:\n            disc = view_disc(v)\n            kind = TYPE_LABEL.get(vtype_name(v), vtype_name(v))\n            want = purpose_of(v, placed)\n            final = None\n            try:\n                s = v.LookupParameter(PARAM)\n            except Exception:\n                s = None\n            if s is None:\n                locked += 1\n                final = ''\n            else:\n                cur = s.AsString() or ''\n                movable = (not cur) or (cur in OWN_GROUPS) or (regroup and cur.lower() == disc.lower())\n                if not movable:\n                    kept_own += 1\n                    final = cur\n                elif cur == want:\n                    same += 1\n                    final = cur\n                elif s.IsReadOnly:\n                    locked += 1\n                    final = cur\n                else:\n                    s.Set(want)\n                    rows.append((el_name(v), kind, disc, cur, want))\n                    final = want\n                    if sample is None:\n                        sample = v\n            tree.setdefault(disc, {}).setdefault(final, {})\n            tree[disc][final][kind] = tree[disc][final].get(kind, 0) + 1\n        if sample is not None:\n            try:\n                doc.Regenerate()\n            except Exception:\n                pass\n            notes += browser_note(doc, sample, group_of(sample))\n    except Exception:\n        if t.HasStarted() and not t.HasEnded():\n            t.RollBack()\n        raise\n    if make:\n        t.Commit()\n        out.append('ORGANISED \"{0}\": {1} view(s) put in a group'.format(doc.Title, len(rows)))\n    else:\n        t.RollBack()\n        out.append('PREVIEW (RUN = False): nothing changed - {0} view(s) would be put in a group'.format(len(rows)))\n    out.append('{0} views checked:  {1} moved,  {2} already right,  {3} kept in their own group,  {4} locked.'.format(\n        len(views), len(rows), same, kept_own, locked))\n    out.append('PROJECT BROWSER AFTER THIS RUN  (Discipline > group: view types):')\n    out += _tree_lines(tree)\n    if rows:\n        out.append('MOVED:')\n        for nm, kind, disc, old, new in rows[:25]:\n            out.append('  {0}: {1}   {2} -> {3}'.format(kind, nm, old or '(no group)', new))\n        if len(rows) > 25:\n            out.append('  ... and {0} more'.format(len(rows) - 25))\n    for n in notes:\n        out.append(n)\n    if locked:\n        out.append('Locked = the view has no \"{0}\" parameter or a view template controls it.'.format(PARAM))\n    out.append('No view was deleted or renamed - only the \"{0}\" text was written.  Ctrl+Z undoes this run.'.format(PARAM))\n    out.append('Inside each group Revit sorts by name: use Rename > \"level name in front\" to sort plans by level.')\n    log('\\n'.join(out))\n    return out\n\n\ndef check_views(doc, limit=20):\n    \"\"\"CHECK.  Report only - changes nothing.  -> list of report lines\"\"\"\n    if doc is None:\n        raise Exception('No Revit document open.')\n    views = all_views(doc)\n    placed = placed_ids(doc)\n    by_kind, unplaced, copies, nogroup = {}, [], [], []\n    for v in views:\n        kind = TYPE_LABEL.get(vtype_name(v), vtype_name(v))\n        on = id_int(v.Id) in placed\n        d = by_kind.setdefault(kind, [0, 0])\n        d[0] += 1\n        if on:\n            d[1] += 1\n        else:\n            unplaced.append(v)\n            if is_copy_name(el_name(v)):\n                copies.append(v)\n        if view_disc(v) and not group_of(v):\n            nogroup.append(v)\n    out = ['CHECK of \"{0}\" - nothing changed.  {1} views:'.format(doc.Title, len(views))]\n    for kind in sorted(by_kind.keys()):\n        out.append('  {0}: {1}   ({2} on sheets)'.format(kind, by_kind[kind][0], by_kind[kind][1]))\n    out.append('NOT ON A SHEET: {0}'.format(len(unplaced)))\n    out.append('COPIES NOT ON A SHEET (candidates to delete by hand): {0}'.format(len(copies)))\n    for v in copies[:limit]:\n        out.append('  ' + view_label(v))\n    if len(copies) > limit:\n        out.append('  ... and {0} more'.format(len(copies) - limit))\n    out.append('WITHOUT A GROUP (show under ??? in the browser): {0}'.format(len(nogroup)))\n    for v in nogroup[:limit]:\n        out.append('  ' + view_label(v))\n    if len(nogroup) > limit:\n        out.append('  ... and {0} more'.format(len(nogroup) - limit))\n    if nogroup:\n        out.append('Run \"Organise views\" to give them a group.')\n    log('\\n'.join(out))\n    return out\n\n\ndef list_views(doc, limit=200):\n    \"\"\"lines 'Type:  Name' of the views that can be renamed\"\"\"\n    vs = all_views(doc)\n    out = ['{0} views in \"{1}\":'.format(len(vs), doc.Title)]\n    for v in vs[:limit]:\n        out.append('  ' + view_label(v))\n    if len(vs) > limit:\n        out.append('  ... and {0} more'.format(len(vs) - limit))\n    return out\n\n\n# =====================================================================\n#  DYNAMO / DYNAMO PLAYER PART  -  inputs:\n#    0  What to do      ORGANISE (group views in the Project Browser) / CREATE (new views) / RENAME (existing views)\n#                       CHECK (report only) / LIST (just list the view names)\n#    1  View type       FLOOR / CEILING / STRUCTURAL / 3D / DRAFTING / SECTION / ELEVATION / LEGEND / COPY\n#    2  How many        1, 2, 3 ...   (plans: per level)\n#    3  Name(s)         one name -> Name 01, Name 02 ...   or one name per view:  Name A ; Name B ; Name C\n#    4  Level(s)        blank = level of the open plan,  ALL = every level,  or  Level 1 ; Level 2   (plans only)\n#    5  View template   blank = none, or the template name\n#    6  Scale           blank = leave, or 50 / 100 / 200\n#    7  Rename list     OLD NAME > NEW NAME ; OLD NAME > NEW NAME     (used when 0 = RENAME)\n#    8  RUN             False = PREVIEW (shows what would happen, changes nothing),  True = do it\n#  Ctrl+Z in Revit undoes a run.\n# =====================================================================\nimport traceback\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\nTM = None\ndoc = globals().get('doc')\nif DYNAMO:\n    try:\n        clr.AddReference('RevitServices')\n        from RevitServices.Persistence import DocumentManager\n        from RevitServices.Transactions import TransactionManager\n        _d = DocumentManager.Instance.CurrentDBDocument\n        if _d is not None:\n            doc = _d\n            TM = TransactionManager\n    except Exception:\n        pass\n    RAW = list(IN)\nelse:\n    RAW = list(globals().get('VIEW_INPUTS', []))\n\n\ndef _inp(i, default):\n    try:\n        v = RAW[i]\n    except Exception:\n        return default\n    if v is None or (isinstance(v, str) and not v.strip()):\n        return default\n    return v\n\n\ndef _flag(i, default):\n    v = _inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y')\n    return bool(v)\n\n\nout = []\ntry:\n    if TM is not None:\n        TM.Instance.ForceCloseTransaction()\n    _mode = str(_inp(0, 'ORGANISE')).strip().upper()\n    _run = _flag(8, False)\n    _active = None\n    try:\n        _active = doc.ActiveView\n    except Exception:\n        pass\n    if _mode.startswith('REN'):\n        _pairs = parse_pairs(_inp(7, ''))\n        if not _pairs:\n            out = ['Nothing to rename: fill input 7 like   OLD NAME > NEW NAME ; OLD NAME > NEW NAME', ''] + list_views(doc)\n        else:\n            _rows, _missing = pairs_to_rows(doc, _pairs)\n            out = rename_views(doc, _rows, _run)\n            for _m in _missing:\n                out.append('NOT FOUND / CHECK: ' + _m)\n    elif _mode.startswith('ORG'):\n        out = organise_views(doc, _run)\n    elif _mode.startswith('CHECK'):\n        out = check_views(doc)\n    elif _mode.startswith('LIST'):\n        out = list_views(doc)\n    else:\n        out = create_views(doc, str(_inp(1, 'FLOOR')), _inp(2, '1'), _inp(3, ''), _inp(4, ''), str(_inp(5, '')),\n                           _inp(6, ''), _run, _active)\nexcept Exception as ex:\n    out.append('FAILED: ' + str(ex))\n    log(traceback.format_exc())\nif DYNAMO and not globals().get('NO_DIALOG'):\n    try:\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog\n        td = TaskDialog('A12 Views')\n        td.MainInstruction = 'Failed' if any(l.startswith('FAILED') for l in out) else (\n            'Preview - nothing changed' if out and out[0].startswith('PREVIEW') else 'A12 Views - done')\n        td.MainContent = '\\n'.join(out)[:1900]\n        _ii_show(td)\n    except Exception:\n        pass\nOUT = out\n'''\n\n# ---------------------------------------------------------------- run the graph code\nimport io as _io\nimport datetime as _dt\nimport traceback as _tb\n_bi.__revit__ = _DM.Instance.CurrentUIApplication\n_g = {'__name__': '__main__', '__builtins__': _bi, 'IN': globals().get('IN', [])}\n_sdx_closer = _sdx_test_closer()\ntry:\n    exec(_sdx_compile(_SD_MAIN, 'A12_SETUP_Views_Organise_Project_Browser_Create_Rename_Check', 'exec'), _g)\n    OUT = _g.get('OUT')\nexcept SystemExit:\n    OUT = _g.get('OUT')\nexcept Exception:\n    _error = _tb.format_exc()\n    _log = _os.path.join(_os.path.expanduser('~'), 'Documents', 'SD_Tools_Logs')\n    try:\n        if not _os.path.isdir(_log):\n            _os.makedirs(_log)\n        _log = _os.path.join(_log, '%s_%s.txt' % ('A12 Views Organise Project', _dt.datetime.now().strftime('%Y%m%d_%H%M%S')))\n        with _io.open(_log, 'w', encoding='utf-8') as _f:\n            _f.write(_error)\n    except Exception:\n        _log = ''\n    try:\n        from Autodesk.Revit.UI import TaskDialog as _TD\n        _TD.Show('A12 Views Organise Project', ('The tool stopped with an error (nothing more was done).\\nLog: %s\\n\\n%s' % (_log, _error))[-1800:])\n    except Exception:\n        pass\n    OUT = 'ERROR\\n' + _error\nif _sdx_closer:\n    _sdx_closer[0].Stop()\n    OUT = u'%s\\n[test mode] %s' % (OUT, ' | '.join(_sdx_closer[1]))\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "3176fbdd06a44fa48a08dcba3a4266fc",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "03fa3f721bde40a791d4bcd37108edfc",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e135a0b1eec44e309e1befa5a3870fc9",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f20d164006f948bd8e25ef30016645cf",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e6ee8f0480bd484f988d86823d2620b3",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6d0ab3b5544b4bd1b7f34036b690a54d",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "92781bc72bed422caff1d11161956095",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "120c5e5c3d1942e3b698f561de32e9d4",
+          "Name": "IN[6]",
+          "Description": "Input #6",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c038c37b7ac34d30a840fbf778d0f486",
+          "Name": "IN[7]",
+          "Description": "Input #7",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "3df4440d090f4329b73032bde90afb39",
+          "Name": "IN[8]",
+          "Description": "Input #8",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4fdbb3c91a4b40089a45030e6af9affb",
+          "Name": "OUT",
+          "Description": "Result of the Python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 760.0,
+      "WatchHeight": 520.0,
+      "Id": "6f1bed9aa541441195605485697f12d0",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "fcff5ab21afc4394822f501a923f7a37",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "19cc586730eb4c0fa320ee7b8b856c6a",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "c7d2ad7d06604b458000778ae6bc5ce0",
+      "End": "03fa3f721bde40a791d4bcd37108edfc",
+      "Id": "499828edf7024e1a903dd53fc8c94b15",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "16c53038269946249a8715c3056c9806",
+      "End": "e135a0b1eec44e309e1befa5a3870fc9",
+      "Id": "fbc2448b1cc740b2afce961c1af65828",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ee8d50baee0445f884d1ddcb276bdc9f",
+      "End": "f20d164006f948bd8e25ef30016645cf",
+      "Id": "6b337029bd534d89808a5875aae59753",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "287d3acae9c74ec9b1403bec6fcbf337",
+      "End": "e6ee8f0480bd484f988d86823d2620b3",
+      "Id": "e96af3ab31c04717a1c88b1021708643",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5b110d3222a346bca80e7a2d410a3c1c",
+      "End": "6d0ab3b5544b4bd1b7f34036b690a54d",
+      "Id": "67939f2f6f3f47dbbff8933e710af1c1",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "71cf6e47ca1f4e0f82ae9f89191189cb",
+      "End": "92781bc72bed422caff1d11161956095",
+      "Id": "d9544e9adca7431499b3b999c9a58715",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9f668574cb324749b491e688aff18beb",
+      "End": "120c5e5c3d1942e3b698f561de32e9d4",
+      "Id": "6177d64e1c614cafb26e722ecf8ccb85",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "083e9aa97f354581a32cc865f1d68098",
+      "End": "c038c37b7ac34d30a840fbf778d0f486",
+      "Id": "202606d7df054e168a16dc75f8ecd465",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e82cf628edc2450189f9e0b89418ad4f",
+      "End": "3df4440d090f4329b73032bde90afb39",
+      "Id": "18593b900b92410aaef2936c5bf4e759",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4fdbb3c91a4b40089a45030e6af9affb",
+      "End": "fcff5ab21afc4394822f501a923f7a37",
+      "Id": "be4b94d0399c4e39a3a58d4c0b0a3d82",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "3c4275a22b154d30babd9e01ec69488e",
+        "Name": "0  What to do: ORGANISE / CREATE / RENAME / CHECK / LIST",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "a5a00c1b35884a0283d9f4dbc15906f7",
+        "Name": "1  View type: FLOOR / CEILING / STRUCTURAL / 3D / DRAFTING / SECTION / ELEVATION / LEGEND / COPY",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 0
+      },
+      {
+        "Id": "5132e22068ed4763a2d85f104c02cdbd",
+        "Name": "2  How many views (plans: per level)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 150
+      },
+      {
+        "Id": "e7356db1609d4183a7106eb0704070a4",
+        "Name": "3  Name(s): one name = numbered, or Name A ; Name B",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 300
+      },
+      {
+        "Id": "6a7c036577f34611b9211772cc493224",
+        "Name": "4  Level(s): blank = open plan, ALL, or Level 1 ; Level 2",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 450
+      },
+      {
+        "Id": "d79b261e1ae046a2923bc750dfa3b8ed",
+        "Name": "5  View template name (blank = none)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 0
+      },
+      {
+        "Id": "e3ea328381dc495cb97adbb008289005",
+        "Name": "6  Scale: blank / 50 / 100 / 200",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1120,
+        "Y": 150
+      },
+      {
+        "Id": "c7a2fbe02a8f457f853c7d6a1446406b",
+        "Name": "7  Rename list: OLD NAME > NEW NAME ; OLD > NEW",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1680,
+        "Y": 0
+      },
+      {
+        "Id": "44a44f4dcace4a9dada061340d82abe7",
+        "Name": "8  RUN (False = preview)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2240,
+        "Y": 0
+      },
+      {
+        "Id": "3176fbdd06a44fa48a08dcba3a4266fc",
+        "Name": "A12 VIEWS ENGINE",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2900.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "6f1bed9aa541441195605485697f12d0",
+        "Name": "RESULT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3250.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "f8a0211bf68347da84e33bc98611bd2b",
+        "Title": "1  WHAT TO DO",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "3c4275a22b154d30babd9e01ec69488e"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 285,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 190,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFB458"
+      },
+      {
+        "Id": "e786d227494a45b98a5f6f4b0a7c7285",
+        "Title": "2  CREATE: TYPE, QUANTITY, NAMES",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "a5a00c1b35884a0283d9f4dbc15906f7",
+          "5132e22068ed4763a2d85f104c02cdbd",
+          "e7356db1609d4183a7106eb0704070a4",
+          "6a7c036577f34611b9211772cc493224"
+        ],
+        "HasNestedGroups": false,
+        "Left": 540.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 735,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 640,
+        "TextblockHeight": 85.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "0f38e353957840c9824e6aa07bdcc163",
+        "Title": "3  CREATE: OPTIONAL",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "d79b261e1ae046a2923bc750dfa3b8ed",
+          "e3ea328381dc495cb97adbb008289005"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1100.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 435,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 340,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "552fd813305744249667eb4826db01f8",
+        "Title": "4  RENAME EXISTING VIEWS",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "c7a2fbe02a8f457f853c7d6a1446406b"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1660.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 285,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 190,
+        "TextblockHeight": 85.0,
+        "Background": "#FFD4B6DB"
+      },
+      {
+        "Id": "c71ce4d18ecd4200acb193daaf1abdc9",
+        "Title": "5  RUN",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "44a44f4dcace4a9dada061340d82abe7"
+        ],
+        "HasNestedGroups": false,
+        "Left": 2220.0,
+        "Top": -95.0,
+        "Width": 520.0,
+        "Height": 285,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 190,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFAA45"
+      },
+      {
+        "Id": "de4c08f6db9d412c9a51583d7cab1404",
+        "Title": "HOW TO USE:  0 = what to do.   ORGANISE - puts every view in a Project Browser group under its Discipline: Sheet Views (on a sheet), Working Views (not on a sheet), Review - Copies (unplaced copies); views with their own group (Lighting, HVAC ...) stay; nothing is deleted or renamed.   CREATE - 1 = view type, 2 = how many, 3 = name: one name gives Name 01, Name 02 ... or one name per view separated by ;  4 = levels for plans, 5 / 6 = view template and scale.   RENAME - 7 = OLD NAME > NEW NAME ; OLD NAME > NEW NAME.   CHECK - report only.   LIST - every view name.   8 RUN False = preview (nothing changes), True = do it.  Ctrl+Z in Revit undoes a run.",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -420.0,
+        "Width": 2780.0,
+        "Height": 260.0,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": -420.0,
+        "InitialHeight": 175.0,
+        "TextblockHeight": 85.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

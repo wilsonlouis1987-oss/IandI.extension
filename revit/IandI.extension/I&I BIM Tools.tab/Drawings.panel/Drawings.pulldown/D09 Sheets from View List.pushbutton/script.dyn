@@ -1,0 +1,902 @@
+{
+  "Uuid": "7eec22eb-0570-43eb-ab88-4cfcf4c34879",
+  "IsCustomNode": false,
+  "Description": "Sheets from a view list: finds views not on sheets, makes sheets with your names, numbers and scales, several views per sheet, legends and schedules beside them; preview first",
+  "Name": "D09_DRAWINGS_Sheets_From_View_List_Names_Numbers_Scales_Legends_Schedules",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "9c7728507cda45d781da042222204203",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "33519a30408b42ada63d691e6eca37c4",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "3fd4314251f14dce8e4c364bcd595ce6",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3a928d2ae35f49228f0af6e4a655f9b5",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "dda76a9cb3654faa815a08ff44fbb290",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7b0bb2dde9b44566a5910e367f8cab19",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "FloorPlan, CeilingPlan, EngineeringPlan, Section, Elevation, DraftingView"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "3bea8e0ca1b54790b351be20408ceda2",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "679e26a48c354636aeaa15ebadff9205",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "20795c68a2f14c38994b00855a91f6d1",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "dae5f253d86b4a5abba6a26aaa432eab",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "A-101"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "f1d0ca2449594832a283c1987f07aa1b",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "17274d4aad5844c2b8f6a64ff6077076",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "1"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "6920f38a0bf248d4a5de57a1e660fb81",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "6b51cb111b094169912dd59c2e068e9f",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "b425d76da4a043ee89a2fe461eaeae43",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "46692c9292a148ed97616f0b81f15a64",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "223e6676f7f24640872acf2982fe9723",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9d29092fec984db5b3cc41175e2d703a",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "0162f213ac56492dae9a0e0cf557d975",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8aaa746371614793a08b7d8bef673047",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "Title w Line"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "Id": "77a300164b544a39aec38b0041160aa9",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "598d1c4636624b1a88f7ecf07a0da0ac",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "auto"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "3c9f047baea9407f814af9380800829f",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ecd0877c71e54e618e026f441b74c12b",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "0f39d4f74c0b45bf927427aea2c0601e",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "00d10f7d64e94ba2bfdaeb28e75a8915",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "58126e80e27447d7a00adf261d671afe",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e42f9b8283614f7b89f45705852b4867",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "d61065b5225c4bcdbeb5db2a901993a7",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "5ecd94dbe76f42ca99f688308c97d011",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# -*- coding: utf-8 -*-\n# ---- I&I BIM Tools licence check (added by the I&I build - do not remove) ----\ndef _iandi_licence_check():\n    import os, sys\n    _a = os.environ.get('APPDATA', '')\n    for _r in (os.environ.get('IANDI_EXT', ''), os.path.join(_a, 'pyRevit', 'Extensions', 'I_and_I_BIM_Tools.extension'),\n               os.path.join(_a, 'pyRevit', 'Extensions', 'IandI.extension'), r'C:\\pyRevitExt\\IandI.extension'):\n        _lib = os.path.join(_r, 'lib')\n        if _r and os.path.isfile(os.path.join(_lib, 'iilic_core.py')):\n            if _lib not in sys.path:\n                sys.path.insert(0, _lib)\n            break\n    import iilic_core\n    iilic_core.dyn_guard('D09', 'D', 'D09 Sheets from View List')\n_iandi_licence_check()\n# ---- end of licence check ----\n\n# D09_DRAWINGS_Sheets_From_View_List_Names_Numbers_Scales_Legends_Schedules  (graph code unchanged below; the layer under this line adapts it to Dynamo CPython3)\n\n# ---------------------------------------------------------------- Dynamo CPython3 compatibility layer\n# The button code below was written for pyRevit (IronPython). Dynamo's CPython3 differs in a few places;\n# this layer adapts them while the code is loaded, so the button logic stays exactly as tested:\n#   XYZ + - * / and unary minus, Element.Name of types / rooms, enum .ToString(), ElementId(int),\n#   List[float], .NET classes made in Python (__namespace__), __revit__, pyRevit forms / script / revit.\nimport ast as _ast\nimport builtins as _bi\nimport os as _os\nimport sys as _sys\nimport time as _time\nimport types as _types\nimport uuid as _uuid\nimport clr as _clr\n_clr.AddReference('RevitAPI')\n_clr.AddReference('RevitAPIUI')\n_clr.AddReference('RevitServices')\nimport System as _System\nfrom Autodesk.Revit import DB as _DB\nfrom RevitServices.Persistence import DocumentManager as _DM\nfrom RevitServices.Transactions import TransactionManager as _TM\n\n\ndef _sdx_add(a, b):\n    try:\n        return a + b\n    except TypeError:\n        if hasattr(a, 'Add') and hasattr(a, 'CrossProduct'):\n            return a.Add(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__iadd__'):\n            return a.__iadd__(b)\n        raise\n\n\ndef _sdx_sub(a, b):\n    try:\n        return a - b\n    except TypeError:\n        if hasattr(a, 'Subtract') and hasattr(a, 'CrossProduct'):\n            return a.Subtract(b)\n        if 'Event' in type(a).__name__ and hasattr(a, '__isub__'):\n            return a.__isub__(b)\n        raise\n\n\ndef _sdx_mul(a, b):\n    try:\n        return a * b\n    except TypeError:\n        if hasattr(a, 'Multiply') and hasattr(a, 'CrossProduct'):\n            return a.Multiply(b)\n        if hasattr(b, 'Multiply') and hasattr(b, 'CrossProduct'):\n            return b.Multiply(a)\n        raise\n\n\ndef _sdx_div(a, b):\n    try:\n        return a / b\n    except TypeError:\n        if hasattr(a, 'Divide') and hasattr(a, 'CrossProduct'):\n            return a.Divide(b)\n        raise\n\n\ndef _sdx_neg(a):\n    try:\n        return -a\n    except TypeError:\n        if hasattr(a, 'Negate'):\n            return a.Negate()\n        raise\n\n\ndef _sdx_name(e):\n    try:\n        return e.Name\n    except (AttributeError, TypeError):\n        if isinstance(e, _DB.Element):\n            return _clr.GetClrType(_DB.Element).GetProperty('Name').GetValue(e, None)\n        raise\n\n\ndef _sdx_tostring(v, hint=None, member=None):\n    if member is not None and isinstance(v, int) and not isinstance(v, bool):\n        return member\n    if isinstance(v, int) and not isinstance(v, bool) and hint:\n        for ns in (_DB, _System):\n            cls = getattr(ns, hint, None)\n            if cls is not None:\n                try:\n                    name = _System.Enum.GetName(_clr.GetClrType(cls), v)\n                    if name:\n                        return name\n                except Exception:\n                    pass\n    try:\n        return v.ToString()\n    except AttributeError:\n        return str(v)\n\n\ndef _sdx_eid(v):\n    if isinstance(v, int) and not isinstance(v, bool):\n        return _DB.ElementId(_System.Int64(v))\n    return _DB.ElementId(v)\n\n\ndef _sdx_ns(name):\n    return 'SDDyn_%s_%s' % (name, _uuid.uuid4().hex)\n\n\n_NET_BASE = ('Form', 'UserControl', 'Window', 'Control', 'Panel')\n\n\nclass _SDFix(_ast.NodeTransformer):\n    @staticmethod\n    def _call(fn, args):\n        return _ast.Call(func=_ast.Name(id=fn, ctx=_ast.Load()), args=args, keywords=[])\n\n    @staticmethod\n    def _is_text(n):\n        return (isinstance(n, _ast.Constant) and isinstance(n.value, (str, bytes))) or isinstance(n, _ast.JoinedStr) \\\n            or (isinstance(n, _ast.BinOp) and isinstance(n.op, _ast.Mod))\n\n    def visit_BinOp(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or self._is_text(node.left) or self._is_text(node.right):\n            return node\n        num = lambda n: isinstance(n, _ast.Constant) and isinstance(n.value, (int, float))\n        if num(node.left) and num(node.right):\n            return node\n        return _ast.copy_location(self._call(fn, [node.left, node.right]), node)\n\n    def visit_AugAssign(self, node):\n        self.generic_visit(node)\n        fn = {_ast.Add: '_sdx_add', _ast.Sub: '_sdx_sub', _ast.Mult: '_sdx_mul', _ast.Div: '_sdx_div'}.get(type(node.op))\n        if fn is None or not isinstance(node.target, _ast.Name) or self._is_text(node.value):\n            return node\n        load = _ast.Name(id=node.target.id, ctx=_ast.Load())\n        return _ast.copy_location(_ast.Assign(targets=[node.target], value=self._call(fn, [load, node.value])), node)\n\n    def visit_UnaryOp(self, node):\n        self.generic_visit(node)\n        if isinstance(node.op, _ast.USub) and not isinstance(node.operand, _ast.Constant):\n            return _ast.copy_location(self._call('_sdx_neg', [node.operand]), node)\n        return node\n\n    def visit_Attribute(self, node):\n        self.generic_visit(node)\n        if node.attr == 'Name' and isinstance(node.ctx, _ast.Load):\n            return _ast.copy_location(self._call('_sdx_name', [node.value]), node)\n        return node\n\n    def visit_Call(self, node):\n        f = node.func\n        if isinstance(f, _ast.Attribute) and f.attr == 'ToString' and not node.args and not node.keywords:\n            v = f.value\n            hint = member = None\n            if isinstance(v, _ast.Attribute):\n                if isinstance(v.value, _ast.Name) and v.value.id[:1].isupper() and v.value.id[1:2].islower():\n                    member = v.attr                                     # ViewType.FloorPlan.ToString()\n                else:\n                    hint = v.attr                                       # view.ViewType.ToString()\n            v = self.visit(v)\n            args = [v, _ast.Constant(value=hint), _ast.Constant(value=member)]\n            return _ast.copy_location(self._call('_sdx_tostring', args), node)\n        self.generic_visit(node)\n        name = f.id if isinstance(f, _ast.Name) else (f.attr if isinstance(f, _ast.Attribute) else '')\n        if name == 'ElementId' and len(node.args) == 1 and not node.keywords:\n            return _ast.copy_location(self._call('_sdx_eid', node.args), node)\n        if name == 'compile' and isinstance(f, _ast.Name) and len(node.args) >= 3:\n            return _ast.copy_location(self._call('_sdx_compile', node.args), node)\n        return node\n\n    def visit_Name(self, node):\n        if isinstance(node.ctx, _ast.Load) and node.id in ('unicode', 'basestring', 'long', 'xrange'):\n            return _ast.copy_location(_ast.Name(id={'unicode': '_sdx_str_', 'basestring': '_sdx_str_', 'long': '_sdx_int_',\n                                                   'xrange': '_sdx_range_'}[node.id], ctx=_ast.Load()), node)\n        return node\n\n    def visit_Subscript(self, node):\n        self.generic_visit(node)\n        if isinstance(node.value, _ast.Name) and node.value.id == 'List' and isinstance(node.slice, _ast.Name) \\\n                and node.slice.id == 'float':\n            node.slice = _ast.Name(id='_sdx_Double', ctx=_ast.Load())\n        return node\n\n    def visit_ClassDef(self, node):\n        self.generic_visit(node)\n        names = []\n        for b in node.bases:\n            names.append(b.id if isinstance(b, _ast.Name) else (b.attr if isinstance(b, _ast.Attribute) else ''))\n        net = [n for n in names if n in _NET_BASE or (len(n) > 2 and n[0] == 'I' and n[1].isupper() and n[2].islower())]\n        if not net:\n            return node\n        body = [s for s in node.body if not (isinstance(s, _ast.Assign) and any(\n            isinstance(t, _ast.Name) and t.id == '__namespace__' for t in s.targets))]\n        ns = _ast.Assign(targets=[_ast.Name(id='__namespace__', ctx=_ast.Store())],\n                         value=self._call('_sdx_ns', [_ast.Constant(value=node.name)]))\n        doc = body[:1] if body and isinstance(body[0], _ast.Expr) and isinstance(\n            getattr(body[0], 'value', None), _ast.Constant) else []\n        node.body = doc + [ns] + body[len(doc):] or [_ast.Pass()]\n        _ast.fix_missing_locations(node)\n        return node\n\n\ndef _sdx_compile(source, filename, mode, *rest, **kw):\n    if mode == 'exec' and isinstance(source, str):\n        tree = _ast.parse(source.lstrip('﻿'), filename, 'exec')\n        tree = _ast.fix_missing_locations(_SDFix().visit(tree))\n        return compile(tree, filename, 'exec')\n    return compile(source, filename, mode, *rest, **kw)\n\n\nfor _k, _v in list(globals().items()):\n    if _k.startswith('_sdx_'):\n        setattr(_bi, _k, _v)\n_bi._sdx_Double = _System.Double\n_bi._sdx_str_, _bi._sdx_int_, _bi._sdx_range_ = str, int, range\n\n\ndef _sdx_test_closer():\n    \"\"\"TEST MODE only (environment SD_DYN_TEST=1): every window the tool opens is closed after 2 s, like Cancel\"\"\"\n    if (_System.Environment.GetEnvironmentVariable('SD_DYN_TEST') or '') != '1':\n        return None\n    import ctypes\n    import System.Windows.Forms as _WF\n    user32 = ctypes.windll.user32\n    log = []\n    timer = _WF.Timer()\n    timer.Interval = 2000\n\n    quiet = [0]\n    pre = set()\n    try:\n        for f in list(_WF.Application.OpenForms):\n            pre.add(f.Handle.ToInt64())\n    except Exception:\n        pass\n\n    def tick(s, a):\n        n0 = len(log)\n        if n0 > 14:                                                     # the tool keeps opening windows: stop it\n            timer.Stop()\n            raise RuntimeError('SD test mode: more than 14 windows, stopped')\n        try:\n            for f in list(_WF.Application.OpenForms):\n                if not f.Visible or f.Handle.ToInt64() in pre:\n                    continue\n                log.append(u'window: %s' % f.Text)\n                f.DialogResult = _WF.DialogResult.Cancel\n                f.Close()\n            h = user32.GetForegroundWindow()\n            buf = ctypes.create_unicode_buffer(64)\n            user32.GetClassNameW(h, buf, 64)\n            if buf.value == '#32770':                                   # message box / task dialog\n                t = ctypes.create_unicode_buffer(256)\n                user32.GetWindowTextW(h, t, 256)\n                msg = []\n                c = user32.FindWindowExW(h, 0, 'Static', None)\n                while c and len(msg) < 6:\n                    s = ctypes.create_unicode_buffer(600)\n                    user32.GetWindowTextW(c, s, 600)\n                    if s.value:\n                        msg.append(s.value.replace('\\r', ' ').replace('\\n', ' '))\n                    c = user32.FindWindowExW(h, c, 'Static', None)\n                log.append(u'dialog: %s %s' % (t.value, (u'[' + u' / '.join(msg)[:400] + u']') if msg else u''))\n                user32.PostMessageW(h, 0x0111, 2, 0)                    # Cancel\n                user32.PostMessageW(h, 0x0111, 7, 0)                    # No\n            try:\n                from System.Windows.Interop import HwndSource as _HS\n                for src in list(_HS.CurrentSources):\n                    w = getattr(src, 'RootVisual', None)\n                    if w is not None and w.GetType().Name.endswith('Window') and getattr(w, 'IsVisible', False) \\\n                            and w.GetType().Namespace in ('System.Windows',):\n                        log.append(u'wpf window: %s' % w.Title)\n                        w.Close()\n            except Exception:\n                pass\n            quiet[0] = quiet[0] + 1 if len(log) == n0 else 0\n            if quiet[0] >= 2:                                           # e.g. Revit waits for a pick: press Esc\n                quiet[0] = 0\n                log.append(u'Esc')\n                user32.keybd_event(0x1B, 0, 0, 0)\n                user32.keybd_event(0x1B, 0, 2, 0)\n        except Exception as ex:\n            log.append(u'closer: %s' % ex)\n    timer.Tick += tick\n    timer.Start()\n    return timer, log\n\n\nclass _SDLoader(object):\n    \"\"\"imports the button's own modules from the copies inside this graph (adapted while loading)\"\"\"\n    def __init__(self, sources, files):\n        self.sources, self.files = sources, files\n\n    def find_module(self, name, path=None):\n        return self if name in self.sources else None\n\n    def find_spec(self, name, path=None, target=None):\n        if name not in self.sources:\n            return None\n        import importlib.util\n        return importlib.util.spec_from_loader(name, self, origin=self.files.get(name))\n\n    def create_module(self, spec):\n        return None\n\n    def is_package(self, name):\n        return name == 'pyrevit'\n\n    def exec_module(self, module):\n        name = module.__name__\n        module.__file__ = self.files.get(name, name + '.py')\n        if name == 'pyrevit' or name.startswith('pyrevit.'):\n            module.__path__ = []\n        exec(_sdx_compile(self.sources[name], module.__file__, 'exec'), module.__dict__)\n\n    def load_module(self, name):\n        module = _types.ModuleType(name)\n        _sys.modules[name] = module\n        self.exec_module(module)\n        return module\n\n# ======================================================= the graph code\n_SD_MAIN = r'''# ------------------------------------------------------------------ I&I button windows (added 2026-12-03)\n#  Run from the ribbon button there is no Dynamo window, so without these the user sees nothing at all.\ndef _ii_show(box):\n    \"\"\"box.Show() raises 'No method matches' in Dynamo CPython3 (and was swallowed: no window at all)\"\"\"\n    try:\n        from System import Array, Object, Type\n        return box.GetType().GetMethod('Show', Array[Type]([])).Invoke(box, Array[Object]([]))\n    except Exception as ex:\n        _ii_note('window failed: %s' % ex)\n        raise\n\n\ndef _ii_note(text):\n    \"\"\"why a window did not appear: %APPDATA%\\\\pyRevit\\\\ii_windows_log.txt\"\"\"\n    try:\n        import io, os, time\n        path = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'ii_windows_log.txt')\n        with io.open(path, 'a', encoding='utf-8') as f:\n            f.write(u'%s  %s\\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))\n    except Exception:\n        pass\n\n\ndef _ii_button():\n    \"\"\"True when run from the ribbon button (no visible Dynamo window in this Revit)\"\"\"\n    if globals().get('NO_DIALOG'):\n        return False\n    try:\n        import ctypes, os\n        user, pid, seen = ctypes.windll.user32, os.getpid(), []\n        def look(h, _):\n            owner = ctypes.c_ulong()\n            user.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(owner))\n            if owner.value == pid and user.IsWindowVisible(ctypes.c_void_p(h)):\n                text = ctypes.create_unicode_buffer(200)\n                user.GetWindowTextW(ctypes.c_void_p(h), text, 200)\n                if text.value == 'Dynamo' or text.value.startswith('Dynamo '):\n                    seen.append(1)\n            return True\n        callback = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(look)\n        user.EnumWindows(callback, None)\n        return not seen\n    except Exception:\n        return True\n\n\ndef _ii_apply(values, title, question, switches):\n    \"\"\"a preview-only switch cannot be changed from the button, so ask. Closing the box = preview.\"\"\"\n    if not _ii_button():\n        return values\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = question\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Yes - make the changes')\n        box.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, 'Preview only - change nothing')\n        if _ii_show(box) == TaskDialogResult.CommandLink1:\n            changed = list(values)\n            for index in switches:\n                changed[index] = True\n            return changed\n    except Exception as ex:\n        _ii_note('%s: question window: %s' % (title, ex))\n    return values\n\n\ndef _ii_report(title, result, note='', path=None, auto=False):\n    \"\"\"show what the tool did, or what is wrong\"\"\"\n    if not _ii_button():\n        _ii_note('%s: Dynamo window open or test run - no report window' % title)\n        return\n    import os\n    has_file = bool(path) and os.path.isfile(str(path))\n    try:\n        import clr\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog, TaskDialogCommandLinkId, TaskDialogResult\n        parts = result if isinstance(result, (list, tuple)) else [result]\n        lines = '\\n'.join(str(p) for p in parts if p is not None).splitlines()\n        bad = any(l.lstrip().startswith(('FAILED', 'STOPPED')) for l in lines)\n        box = TaskDialog(title)\n        box.TitleAutoPrefix = False\n        box.MainInstruction = title + ('  -  something is wrong' if bad else '  -  finished')\n        text = '\\n'.join(lines[:30])[:2500] or 'The tool gave no message.'\n        box.MainContent = text + ('\\n\\n' + note if note else '')\n        if len(lines) > 30:\n            box.ExpandedContent = '\\n'.join(lines[30:])[:6000]\n        if has_file and not auto:\n            box.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, 'Open the Excel file')\n        if _ii_show(box) == TaskDialogResult.CommandLink1 and has_file and not auto:\n            os.startfile(str(path))\n    except Exception as ex:\n        _ii_note('%s: report window: %s' % (title, ex))\n    if auto and has_file:\n        try:\n            os.startfile(str(path))\n        except Exception as ex:\n            _ii_note('%s: could not open %s: %s' % (title, path, ex))\n# ------------------------------------------------------------------ end of I&I button windows\n\n\nIN = _ii_apply(IN, 'D09 Sheets from View List', 'Create the sheets now?', [0])\n\n# CAD2BIM - D09 SHEETS FROM A VIEW LIST  (names, numbers, scales, several views, legends + schedules)  v2\n#  STEP 1  run with \"Create\" = False  ->  the result lists every view that is NOT on a sheet yet (per type),\n#          and a ready SHEET LIST, one line per sheet.  Copy it into input 1, edit names / numbers / scales.\n#  STEP 2  \"Create\" = True  ->  sheets are made / updated and the views placed, legends + schedules beside them.\n#\n#  SHEET LIST line:   NUMBER ; SHEET NAME ; VIEW + VIEW ; SCALE ; LEGEND / SCHEDULE + ...\n#     A-101 ; GROUND FLOOR PLAN ; A-00 GA PLAN - GROUND FLOOR ; 100 ; DOOR LEGEND + Door Schedule\n#     A-201 ; SECTIONS ; A-ZZ SECTION A-A + A-ZZ SECTION B-B ; 100\n#     A-101>A-111 ; ... renumbers sheet A-101 to A-111     # at the start = comment line\n#     a view name can carry its type when two views share a name:  CeilingPlan: Level 1\n#     SCALE blank = keep the view scale (or the largest scale that fits when Auto scale is on)\n#  blank SHEET LIST = AUTO: every view not on a sheet (view types + name filter) gets a sheet,\n#     \"Views per sheet\" of them on each, numbered from \"First sheet number\".\n#  Legends and schedules may sit on many sheets; plans, sections, elevations ... only on one.\n#  Existing sheet numbers are reused (name updated when \"Update existing\" = True), never duplicated.\n#  works in Dynamo CPython3 and IronPython 2.7\nimport os\nimport re\nimport math\nimport traceback\n\nLOG = os.path.join(os.environ.get('APPDATA', ''), 'pyRevit', 'CAD2BIM_dynamo_log.txt')\n\n\ndef log(msg):\n    try:\n        with open(LOG, 'a') as fh:\n            fh.write(str(msg) + '\\n')\n    except Exception:\n        pass\n\n\nlog('--- D09 sheets from view list v2')\nimport clr\nclr.AddReference('RevitAPI')\nfrom Autodesk.Revit.DB import *\n\ntry:\n    IN                                                    # noqa - Dynamo\n    DYNAMO = True\nexcept NameError:\n    DYNAMO = False\nif DYNAMO:\n    clr.AddReference('RevitServices')\n    from RevitServices.Persistence import DocumentManager\n    from RevitServices.Transactions import TransactionManager\n    doc = DocumentManager.Instance.CurrentDBDocument\n    RAW = list(IN)\nelse:\n    RAW = list(globals().get('D09_INPUTS', []))\n\nMM = 1.0 / 304.8\nSTANDARD_SCALES = [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500]\nIMPERIAL_SCALES = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 384, 480, 600]   # 3\"=1'-0\" .. 1\"=50'\nIMPERIAL_SET = set(IMPERIAL_SCALES) - set(STANDARD_SCALES)\nTYPE_ALIASES = {'plan': 'FloorPlan', 'plans': 'FloorPlan', 'floorplan': 'FloorPlan', 'floor': 'FloorPlan',\n                'rcp': 'CeilingPlan', 'ceiling': 'CeilingPlan', 'ceilingplan': 'CeilingPlan',\n                'structural': 'EngineeringPlan', 'structuralplan': 'EngineeringPlan', 'engineeringplan': 'EngineeringPlan',\n                'area': 'AreaPlan', 'areaplan': 'AreaPlan', 'section': 'Section', 'sections': 'Section',\n                'elevation': 'Elevation', 'elevations': 'Elevation', 'detail': 'Detail', 'details': 'Detail',\n                '3d': 'ThreeD', 'threed': 'ThreeD', 'drafting': 'DraftingView', 'draftingview': 'DraftingView',\n                'legend': 'Legend', 'legends': 'Legend', 'schedule': 'Schedule', 'schedules': 'Schedule'}\nPLACEABLE = ['FloorPlan', 'CeilingPlan', 'EngineeringPlan', 'AreaPlan', 'Section', 'Elevation', 'Detail',\n             'ThreeD', 'DraftingView', 'Legend', 'Schedule']\nLABEL = {'FloorPlan': 'FLOOR PLANS', 'CeilingPlan': 'REFLECTED CEILING PLANS', 'EngineeringPlan': 'STRUCTURAL PLANS',\n         'AreaPlan': 'AREA PLANS', 'Section': 'SECTIONS', 'Elevation': 'ELEVATIONS', 'Detail': 'DETAILS',\n         'ThreeD': '3D VIEWS', 'DraftingView': 'DETAILS', 'Legend': 'LEGENDS', 'Schedule': 'SCHEDULES'}\nMULTI = ('Legend', 'Schedule')\nout = []\n\n\ndef say(s):\n    out.append(s)\n\n\ndef inp(i, default):\n    try:\n        v = RAW[i]\n    except Exception:\n        return default\n    return default if v is None else v\n\n\ndef txt(i, default):\n    v = str(inp(i, default)).strip()\n    return v if v else default\n\n\ndef flag(i, default):\n    v = inp(i, default)\n    if isinstance(v, str):\n        return v.strip().upper() in ('TRUE', 'YES', '1', 'Y')\n    return bool(v)\n\n\ndef idv(eid):\n    try:\n        return eid.Value\n    except Exception:\n        return eid.IntegerValue\n\n\ndef ename(e):\n    for bip in (BuiltInParameter.SYMBOL_NAME_PARAM, BuiltInParameter.ALL_MODEL_TYPE_NAME, BuiltInParameter.VIEW_NAME):\n        try:\n            p = e.get_Parameter(bip)\n            if p is not None and p.AsString():\n                return p.AsString()\n        except Exception:\n            pass\n    try:\n        return e.Name\n    except Exception:\n        try:\n            return Element.Name.__get__(e)\n        except Exception:\n            return ''\n\n\ndef fname(t):\n    for bip in (BuiltInParameter.SYMBOL_FAMILY_NAME_PARAM, BuiltInParameter.ALL_MODEL_FAMILY_NAME):\n        try:\n            p = t.get_Parameter(bip)\n            if p is not None and p.AsString():\n                return p.AsString()\n        except Exception:\n            pass\n    return ''\n\n\ndef natural(s):\n    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\\d+)', s or '')]\n\n\nVT_NAMES = {}\nfor _n in ['FloorPlan', 'CeilingPlan', 'EngineeringPlan', 'AreaPlan', 'Section', 'Elevation', 'Detail',\n           'ThreeD', 'DraftingView', 'Legend', 'Schedule', 'DrawingSheet']:\n    try:\n        _e = getattr(ViewType, _n)\n        VT_NAMES[str(_e)] = _n                            # IronPython: 'FloorPlan'   Dynamo CPython3: '1'\n        try:\n            VT_NAMES[str(int(_e))] = _n\n        except Exception:\n            pass\n    except Exception:\n        pass\n\n\ndef vtype(v):\n    \"\"\"view type name - works when Dynamo CPython3 hands enums over as numbers\"\"\"\n    t = v.ViewType\n    k = str(t)\n    if k in VT_NAMES:\n        return VT_NAMES[k]\n    try:\n        return VT_NAMES.get(str(int(t)), k)\n    except Exception:\n        return k\n\n\n# ======================================================================== inputs\nCREATE = flag(0, False)\nSHEET_LIST = str(inp(1, '') or '')\nTYPES = txt(2, 'FloorPlan, CeilingPlan, EngineeringPlan, Section, Elevation, DraftingView')\nCONTAINS = txt(3, '')\nFIRST = txt(4, 'A-101')\nPER_SHEET = max(1, int(float(txt(5, '1'))))\nADD_LEGENDS = txt(6, '')\nADD_SCHEDULES = txt(7, '')\nTB_TEXT = txt(8, '')\nVP_TYPE = txt(9, 'Title w Line')\nMARGIN_TXT = txt(10, 'auto')\ntry:\n    MARGINS = None if MARGIN_TXT.lower().startswith('auto') else [float(x) for x in MARGIN_TXT.replace(';', ',').split(',')][:4]\n    while MARGINS is not None and len(MARGINS) < 4:\n        MARGINS.append(20.0)\nexcept Exception:\n    MARGINS = None\nAUTOSCALE = flag(11, True)\nUPDATE = flag(12, True)\nUPPER = flag(13, True)\nCROP = flag(14, True)                                     # views with Crop View off get a crop round the model\nCROPPED = []\nlog('inputs create {0} list {1} lines types \"{2}\" contains \"{3}\" first {4} per {5} leg \"{6}\" sch \"{7}\" tb \"{8}\"'.format(\n    CREATE, len([l for l in SHEET_LIST.splitlines() if l.strip()]), TYPES, CONTAINS, FIRST, PER_SHEET, ADD_LEGENDS, ADD_SCHEDULES, TB_TEXT))\n\n# ======================================================================== the project\nALL_VIEWS = []\nfor v in FilteredElementCollector(doc).OfClass(View):\n    try:\n        if v.IsTemplate or vtype(v) not in PLACEABLE:\n            continue\n        if vtype(v) == 'Schedule' and (v.IsTitleblockRevisionSchedule or v.IsInternalKeynoteSchedule):\n            continue\n        if vtype(v) == 'Schedule' and v.Name.startswith('<'):\n            continue\n        ALL_VIEWS.append(v)\n    except Exception:\n        pass\nSHEETS = dict((s.SheetNumber, s) for s in FilteredElementCollector(doc).OfClass(ViewSheet))\nON_SHEET = {}                                             # view id -> sheet number(s)\nfor vp in FilteredElementCollector(doc).OfClass(Viewport):\n    sh = doc.GetElement(vp.SheetId)\n    ON_SHEET.setdefault(idv(vp.ViewId), []).append(sh.SheetNumber if sh is not None else '?')\nfor si in FilteredElementCollector(doc).OfClass(ScheduleSheetInstance):\n    try:\n        if si.IsTitleblockRevisionSchedule:\n            continue\n    except Exception:\n        pass\n    sh = doc.GetElement(si.OwnerViewId)\n    ON_SHEET.setdefault(idv(si.ScheduleId), []).append(sh.SheetNumber if sh is not None else '?')\n\n\ndef find_views(text, multi_only=False):\n    \"\"\"'Name' or 'Type: Name' -> (view, message)\"\"\"\n    t = text.strip()\n    want_type = None\n    m = re.match(r'^([A-Za-z3]+)\\s*:\\s*(.+)$', t)\n    if m and (m.group(1).lower() in TYPE_ALIASES or m.group(1) in PLACEABLE):\n        want_type = TYPE_ALIASES.get(m.group(1).lower(), m.group(1))\n        t = m.group(2).strip()\n    hits = [v for v in ALL_VIEWS if v.Name.strip().lower() == t.lower()]\n    if want_type:\n        hits = [v for v in hits if vtype(v) == want_type]\n    if multi_only:\n        hits = [v for v in hits if vtype(v) in MULTI]\n    if not hits:\n        near = [v.Name for v in ALL_VIEWS if t.lower() in v.Name.lower()][:5]\n        return None, 'view \"{0}\" not found{1}'.format(text.strip(), ('  (did you mean: ' + ', '.join(near) + ')') if near else '')\n    if len(hits) > 1:\n        hits.sort(key=lambda v: PLACEABLE.index(vtype(v)))\n        return hits[0], 'view \"{0}\" exists as {1} - used the {2}; write \"{2}: {0}\" to choose'.format(\n            t, ', '.join(vtype(v) for v in hits), vtype(hits[0]))\n    return hits[0], None\n\n\ndef split_names(s):\n    return [x.strip() for x in re.split(r'\\s*\\+\\s*', s or '') if x.strip()]\n\n\n# ======================================================================== the sheet plan\ndef number_gen(start, used):\n    m = re.match(r'^(.*?)(\\d+)([^\\d]*)$', start)\n    if m:\n        state = {'p': m.group(1), 'n': int(m.group(2)), 'w': len(m.group(2)), 's': m.group(3)}\n    else:\n        state = {'p': start + '-', 'n': 1, 'w': 3, 's': ''}\n\n    def take():\n        while True:\n            cand = '{0}{1}{2}'.format(state['p'], str(state['n']).zfill(state['w']), state['s'])\n            state['n'] += 1\n            if cand not in used:\n                used.add(cand)\n                return cand\n    return take\n\n\ndef wanted_types():\n    res = []\n    for t in [x.strip() for x in re.split(r'[,;]', TYPES) if x.strip()]:\n        k = t.lower().replace(' ', '')\n        if k == 'all':\n            return list(PLACEABLE)\n        n = TYPE_ALIASES.get(k, t)\n        if n in PLACEABLE and n not in res:\n            res.append(n)\n        elif n not in PLACEABLE:\n            say('WARN   unknown view type \"{0}\" - use: {1}'.format(t, ', '.join(PLACEABLE)))\n    return res\n\n\ndef view_title(v):\n    p = v.get_Parameter(BuiltInParameter.VIEW_DESCRIPTION)\n    if p is not None and p.AsString():\n        return p.AsString()\n    return v.Name\n\n\ndef auto_plan():\n    types = wanted_types()\n    words = [w.strip() for w in CONTAINS.split(';') if w.strip()]\n    inc = [w.lower() for w in words if not w.startswith('!')]\n    exc = [w[1:].lower() for w in words if w.startswith('!') and len(w) > 1]\n    pool = []\n    for v in ALL_VIEWS:\n        t = vtype(v)\n        if t not in types or (idv(v.Id) in ON_SHEET and t not in MULTI):\n            continue\n        if t in MULTI and idv(v.Id) in ON_SHEET:\n            continue\n        low = v.Name.lower()\n        if inc and not any(w in low for w in inc):\n            continue\n        if any(w in low for w in exc):\n            continue\n        pool.append(v)\n\n    def key(v):\n        lvl = 0.0\n        try:\n            if v.GenLevel is not None:\n                lvl = v.GenLevel.Elevation\n        except Exception:\n            pass\n        return (types.index(vtype(v)), lvl, natural(v.Name))\n    pool.sort(key=key)\n    take = number_gen(FIRST, set(SHEETS.keys()))\n    rows, group, count = [], [], {}\n    for v in pool:\n        if group and (len(group) >= PER_SHEET or vtype(group[0]) != vtype(v)):\n            rows.append(group)\n            group = []\n        group.append(v)\n    if group:\n        rows.append(group)\n    plan = []\n    for g in rows:\n        t = vtype(g[0])\n        if len(g) == 1:\n            name = view_title(g[0])\n        else:\n            count[t] = count.get(t, 0) + 1\n            name = '{0} {1:02d}'.format(LABEL.get(t, t.upper()), count[t])\n        plan.append({'number': take(), 'old': None, 'name': name, 'views': list(g), 'scale': None,\n                     'extras': [], 'line': 0})\n    return plan\n\n\ndef parse_list():\n    plan, problems = [], []\n    for i, raw in enumerate(SHEET_LIST.replace('\\r', '').split('\\n')):\n        line = raw.strip()\n        if not line or line.startswith('#') or line.upper().startswith('NUMBER'):\n            continue\n        parts = [p.strip() for p in re.split(r'\\s*[;|\\t]\\s*', line)]\n        while len(parts) < 5:\n            parts.append('')\n        num, name, vtxt, stxt, etxt = parts[:5]\n        old = None\n        if '>' in num:\n            old, num = [x.strip() for x in num.split('>', 1)]\n        if not num:\n            problems.append('line {0}: no sheet number'.format(i + 1))\n            continue\n        views, extras = [], []\n        for n in split_names(vtxt):\n            v, msg = find_views(n)\n            if msg:\n                problems.append('line {0}: {1}'.format(i + 1, msg))\n            if v is not None:\n                (extras if vtype(v) in MULTI else views).append(v)\n        for n in split_names(etxt):\n            v, msg = find_views(n, multi_only=True)\n            if msg:\n                problems.append('line {0}: {1}'.format(i + 1, msg.replace('view \"', 'legend / schedule \"')))\n            if v is not None:\n                extras.append(v)\n        if (vtxt or etxt) and not views and not extras:\n            problems.append('line {0}: no view found - sheet {1} skipped'.format(i + 1, num))\n            continue\n        scale = None\n        if stxt:\n            try:\n                scale = int(float(stxt.replace('1:', '')))\n            except Exception:\n                problems.append('line {0}: scale \"{1}\" is not a number (100 = 1:100)'.format(i + 1, stxt))\n        plan.append({'number': num, 'old': old, 'name': name, 'views': views, 'scale': scale,\n                     'extras': extras, 'line': i + 1})\n    return plan, problems\n\n\ndef every_sheet_extras():\n    ex, problems = [], []\n    for n in split_names(ADD_LEGENDS) + split_names(ADD_SCHEDULES):\n        v, msg = find_views(n, multi_only=True)\n        if msg:\n            problems.append('every sheet: ' + msg.replace('view \"', 'legend / schedule \"'))\n        if v is not None:\n            ex.append(v)\n    return ex, problems\n\n\n# ======================================================================== placing\ndef title_block():\n    tbs = list(FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_TitleBlocks).WhereElementIsElementType())\n    if not tbs:\n        return None\n    if TB_TEXT:\n        for t in tbs:\n            if TB_TEXT.lower() in (fname(t) + ' : ' + ename(t)).lower():\n                return t\n        say('WARN   no title block matches \"{0}\" - loaded: {1}'.format(TB_TEXT, ', '.join(fname(t) + ' : ' + ename(t) for t in tbs)))\n    # the one used most on existing sheets, else the first\n    use = {}\n    for inst in FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_TitleBlocks).WhereElementIsNotElementType():\n        use[idv(inst.GetTypeId())] = use.get(idv(inst.GetTypeId()), 0) + 1\n    if use:\n        best = max(use, key=lambda k: use[k])\n        for t in tbs:\n            if idv(t.Id) == best:\n                return t\n    return tbs[0]\n\n\ndef vp_type_id():\n    for t in FilteredElementCollector(doc).OfClass(ElementType):\n        try:\n            if fname(t) == 'Viewport' and ename(t).lower() == VP_TYPE.lower():\n                return t.Id\n        except Exception:\n            pass\n    return None\n\n\ndef draw_area(sheet):\n    tbs = list(FilteredElementCollector(doc, sheet.Id).OfCategory(BuiltInCategory.OST_TitleBlocks).WhereElementIsNotElementType())\n    bb = tbs[0].get_BoundingBox(sheet) if tbs else None\n    if bb is None:\n        x0, y0, x1, y1 = 0, 0, 841 * MM, 594 * MM\n    else:\n        x0, y0, x1, y1 = bb.Min.X, bb.Min.Y, bb.Max.X, bb.Max.Y\n    if MARGINS is None:                                   # auto: 20 / 130 / 20 / 20 mm on an A1, scaled to this sheet\n        f = (x1 - x0) / (841 * MM)\n        l, r, t, b = [m * MM * f for m in (20.0, 130.0, 20.0, 20.0)]\n    else:\n        l, r, t, b = [m * MM for m in MARGINS]\n    return x0 + l, y0 + b, x1 - r, y1 - t\n\n\ndef scale_locked(v):\n    try:\n        if idv(v.ViewTemplateId) < 0:\n            return False\n        t = doc.GetElement(v.ViewTemplateId)\n        ctrl = set(idv(x) for x in t.GetTemplateParameterIds())\n        nonc = set(idv(x) for x in t.GetNonControlledTemplateParameterIds())\n        for bip in (BuiltInParameter.VIEW_SCALE_PULLDOWN_METRIC, BuiltInParameter.VIEW_SCALE_PULLDOWN_IMPERIAL, BuiltInParameter.VIEW_SCALE):\n            i = idv(ElementId(bip))\n            if i in ctrl and i not in nonc:\n                return True\n    except Exception:\n        pass\n    return False\n\n\n_BOX = {}\n\n\ndef model_box():\n    \"\"\"(xmin, ymin, zmin, xmax, ymax, zmax) of the building, or None\"\"\"\n    if 'b' in _BOX:\n        return _BOX['b']\n    xs, ys, zs = [], [], []\n    for bic in (BuiltInCategory.OST_Walls, BuiltInCategory.OST_Floors, BuiltInCategory.OST_Roofs,\n                BuiltInCategory.OST_StructuralColumns, BuiltInCategory.OST_Columns, BuiltInCategory.OST_StructuralFraming,\n                BuiltInCategory.OST_StructuralFoundation, BuiltInCategory.OST_Doors, BuiltInCategory.OST_Windows,\n                BuiltInCategory.OST_Stairs, BuiltInCategory.OST_Ceilings, BuiltInCategory.OST_GenericModel,\n                BuiltInCategory.OST_Furniture, BuiltInCategory.OST_CurtainWallPanels):\n        for e in FilteredElementCollector(doc).OfCategory(bic).WhereElementIsNotElementType():\n            bb = e.get_BoundingBox(None)\n            if bb is not None:\n                xs += [bb.Min.X, bb.Max.X]\n                ys += [bb.Min.Y, bb.Max.Y]\n                zs += [bb.Min.Z, bb.Max.Z]\n    if not xs:\n        for g in FilteredElementCollector(doc).OfClass(Grid):\n            for q in (g.Curve.GetEndPoint(0), g.Curve.GetEndPoint(1)):\n                xs.append(q.X)\n                ys.append(q.Y)\n    lv = [l.Elevation for l in FilteredElementCollector(doc).OfClass(Level)]\n    zs += lv\n    _BOX['b'] = (min(xs), min(ys), min(zs), max(xs), max(ys), max(zs)) if xs and zs else None\n    return _BOX['b']\n\n\ndef crop_to_model(v):\n    if not CROP or vtype(v) not in ('FloorPlan', 'CeilingPlan', 'EngineeringPlan', 'AreaPlan', 'Section', 'Elevation'):\n        return\n    try:\n        if v.CropBoxActive:\n            return\n        b = model_box()\n        if b is None:\n            return\n        pad = 3000 * MM\n        cb = v.CropBox\n        inv = cb.Transform.Inverse\n        loc = [inv.OfPoint(XYZ(x, y, z)) for x in (b[0], b[3]) for y in (b[1], b[4]) for z in (b[2], b[5])]\n        cb.Min = XYZ(min(q.X for q in loc) - pad, min(q.Y for q in loc) - pad, cb.Min.Z)\n        cb.Max = XYZ(max(q.X for q in loc) + pad, max(q.Y for q in loc) + pad, cb.Max.Z)\n        v.CropBox = cb\n        v.CropBoxActive = True\n        v.CropBoxVisible = False\n        CROPPED.append(v.Name)\n    except Exception as ex:\n        log('crop {0}: {1}'.format(v.Name, ex))\n\n\ndef size(outline):\n    return outline.MaximumPoint.X - outline.MinimumPoint.X, outline.MaximumPoint.Y - outline.MinimumPoint.Y\n\n\ndef place_view(sheet, v, cell, scale, vpt, notes):\n    cx, cy, w, h = cell\n    if not Viewport.CanAddViewToSheet(doc, sheet.Id, v.Id):\n        where = ON_SHEET.get(idv(v.Id))\n        notes.append('{0} not placed ({1})'.format(v.Name, 'already on sheet ' + ', '.join(where) if where else 'Revit refuses it - empty view?'))\n        return False\n    crop_to_model(v)\n    vp = Viewport.Create(doc, sheet.Id, v.Id, XYZ(cx, cy, 0))\n    if vpt is not None:\n        try:\n            vp.get_Parameter(BuiltInParameter.ELEM_TYPE_PARAM).Set(vpt)\n        except Exception:\n            pass\n    perspective = False\n    try:\n        perspective = v.IsPerspective\n    except Exception:\n        pass\n    can = not scale_locked(v) and not perspective\n    if scale and can:\n        try:\n            v.Scale = scale\n        except Exception:\n            pass\n    elif scale and not can:\n        notes.append('{0}: scale kept at 1:{1} (its view template controls the scale)'.format(v.Name, v.Scale))\n    doc.Regenerate()\n    if not scale and AUTOSCALE and can and vtype(v) != 'Legend':\n        orig = v.Scale\n        fit = None\n        for s in (IMPERIAL_SCALES if orig in IMPERIAL_SET else STANDARD_SCALES):\n            try:\n                v.Scale = s\n            except Exception:\n                continue\n            doc.Regenerate()\n            vw, vh = size(vp.GetBoxOutline())\n            if vw <= w and vh <= h:\n                fit = s\n                break\n        if fit is None:                                   # too big even at the coarsest scale: stay there (closest fit)\n            notes.append('{0}: too big for its space even at 1:{1} - use fewer views per sheet, a bigger title block '\n                         'or a tighter crop'.format(v.Name, v.Scale))\n    doc.Regenerate()\n    vp.SetBoxCenter(XYZ(cx, cy, 0))\n    vw, vh = size(vp.GetBoxOutline())\n    if (vw > w * 1.01 or vh > h * 1.01) and not any(n_.startswith(v.Name + ': too big') for n_ in notes):\n        notes.append('{0} is bigger than its space at 1:{1}'.format(v.Name, v.Scale))\n    ON_SHEET.setdefault(idv(v.Id), []).append(sheet.SheetNumber)\n    return True\n\n\ndef place_extra(sheet, v, xr, ytop, vpt, notes, left=None):\n    \"\"\"legend / schedule with its top edge at ytop and its right edge at xr (or left edge at left);\n    returns (width, height) - (0, 0) when it is already on this sheet\"\"\"\n    if vtype(v) == 'Schedule':\n        for si in FilteredElementCollector(doc, sheet.Id).OfClass(ScheduleSheetInstance):\n            if idv(si.ScheduleId) == idv(v.Id):\n                return None, 0.0, 0.0\n        el = ScheduleSheetInstance.Create(doc, sheet.Id, v.Id, XYZ(xr, ytop, 0))\n        doc.Regenerate()\n        bb = el.get_BoundingBox(sheet)\n        if bb is None:\n            return None, 0.0, 0.0\n        w, h = bb.Max.X - bb.Min.X, bb.Max.Y - bb.Min.Y\n        tx = (left - bb.Min.X) if left is not None else (xr - bb.Max.X)\n        ElementTransformUtils.MoveElement(doc, el.Id, XYZ(tx, ytop - bb.Max.Y, 0))\n        return el, w, h\n    if any(idv(i) == idv(v.Id) for i in sheet.GetAllPlacedViews()):\n        return None, 0.0, 0.0\n    if not Viewport.CanAddViewToSheet(doc, sheet.Id, v.Id):\n        notes.append('{0} not placed (Revit refuses it - empty legend?)'.format(v.Name))\n        return None, 0.0, 0.0\n    vp = Viewport.Create(doc, sheet.Id, v.Id, XYZ(xr, ytop, 0))\n    if vpt is not None:\n        try:\n            vp.get_Parameter(BuiltInParameter.ELEM_TYPE_PARAM).Set(vpt)\n        except Exception:\n            pass\n    doc.Regenerate()\n    w, h = size(vp.GetBoxOutline())\n    cx = (left + w / 2.0) if left is not None else (xr - w / 2.0)\n    vp.SetBoxCenter(XYZ(cx, ytop - h / 2.0, 0))\n    return vp, w, h\n\n\ndef move_to(el, sheet, left, top):\n    \"\"\"move a viewport / schedule so its top-left corner is at (left, top)\"\"\"\n    if el.GetType().Name == \"Viewport\":           # (isinstance is unreliable in Dynamo CPython3)\n        o = el.GetBoxOutline()\n        w, h = size(o)\n        el.SetBoxCenter(XYZ(left + w / 2.0, top - h / 2.0, 0))\n    else:\n        bb = el.get_BoundingBox(sheet)\n        ElementTransformUtils.MoveElement(doc, el.Id, XYZ(left - bb.Min.X, top - bb.Max.Y, 0))\n\n\ndef layout(sheet, item, extras, vpt):\n    notes = []\n    x0, y0, x1, y1 = draw_area(sheet)\n    here = set(idv(i) for i in sheet.GetAllPlacedViews())\n    main = [v for v in item['views'] if vtype(v) not in MULTI and idv(v.Id) not in here]\n    extras = [v for v in item['views'] if vtype(v) in MULTI] + list(extras)\n    strip, band = 0.0, 0.0\n    if extras:\n        # legends + schedules stacked in a column on the right edge (from the left edge when there is no other view)\n        y, widest, placed = y1, 0.0, []\n        for v in extras:\n            el, w, h = place_extra(sheet, v, x1, y, vpt, notes, left=None if main else x0)\n            if el is not None:\n                placed.append((el, w, h))\n                widest = max(widest, w)\n                y -= h + 8 * MM\n                if y < y0:\n                    notes.append('{0} runs below the drawing area - split the schedule or use a bigger title block'.format(v.Name))\n            if w > (x1 - x0):\n                notes.append('{0} is {1:.0f} mm wide - wider than the drawing area ({2:.0f} mm)'.format(v.Name, w / MM, (x1 - x0) / MM))\n        strip = widest + 10 * MM if main else 0.0\n        if main and strip > (x1 - x0) * 0.6:\n            # too wide for a side column: stack them along the bottom, views above\n            strip = 0.0\n            band = sum(h for _, _, h in placed) + 8 * MM * len(placed)\n            top = y0 + band\n            for el, w, h in placed:\n                move_to(el, sheet, x0, top)\n                top -= h + 8 * MM\n            if band > (y1 - y0) * 0.7:\n                notes.append('legends / schedules fill most of the sheet - put them on their own sheet')\n                band = (y1 - y0) * 0.7\n    n = len(main)\n    if n:\n        y0 = y0 + band\n        ax1 = x1 - strip\n        cols = int(math.ceil(math.sqrt(n))) if n > 2 else 1\n        if n == 2 and (ax1 - x0) > (y1 - y0) * 1.6:\n            cols = 2\n        rows = int(math.ceil(float(n) / cols))\n        cw, ch = (ax1 - x0) / cols, (y1 - y0) / rows\n        for i, v in enumerate(main):\n            r, c = divmod(i, cols)\n            cell = (x0 + (c + 0.5) * cw, y1 - (r + 0.5) * ch, cw * 0.94, ch * 0.88)\n            place_view(sheet, v, cell, item['scale'], vpt, notes)\n    return notes\n\n\n# ======================================================================== run\ndef summary():\n    free, multi = {}, {}\n    for v in ALL_VIEWS:\n        t = vtype(v)\n        if t in MULTI:\n            multi[t] = multi.get(t, 0) + 1\n        elif idv(v.Id) not in ON_SHEET:\n            free[t] = free.get(t, 0) + 1\n    say('Views NOT on a sheet yet: ' + (', '.join('{0} {1}'.format(k, free[k]) for k in PLACEABLE if k in free) or 'none'))\n    say('Legends / schedules (can go on many sheets): ' + (', '.join('{0} {1}'.format(k, multi[k]) for k in MULTI if k in multi) or 'none'))\n    say('Existing sheets: {0}'.format(len(SHEETS)))\n\n\ndef line_of(item):\n    names = [('{0}: {1}'.format(vtype(v), v.Name) if sum(1 for x in ALL_VIEWS if x.Name == v.Name) > 1 else v.Name) for v in item['views']]\n    return '{0} ; {1} ; {2} ; {3} ; {4}'.format(item['number'], item['name'].upper() if UPPER else item['name'],\n                                               ' + '.join(names), item['scale'] or '',\n                                               ' + '.join(v.Name for v in item['extras']))\n\n\ntx = None\ntry:\n    say('CAD2BIM D09 SHEETS FROM VIEW LIST  -  ' + doc.Title + ('   (CREATE)' if CREATE else '   (PREVIEW - nothing changed)'))\n    summary()\n    common, problems = every_sheet_extras()\n    if SHEET_LIST.strip():\n        plan, p2 = parse_list()\n        problems += p2\n        source = 'your SHEET LIST'\n    else:\n        plan = auto_plan()\n        source = 'AUTO (views not on a sheet: {0}; {1} per sheet; from {2})'.format(TYPES, PER_SHEET, FIRST)\n    for it in plan:\n        for v in common:\n            if all(idv(v.Id) != idv(x.Id) for x in it['extras']):\n                it['extras'].append(v)\n    seen = {}\n    for it in plan:\n        for v in it['views']:\n            k = idv(v.Id)\n            if k in seen and seen[k] != it['number']:\n                problems.append('{0} is listed on {1} and {2} - a view fits on one sheet only'.format(v.Name, seen[k], it['number']))\n            seen[k] = it['number']\n            if k in ON_SHEET and it['number'] not in ON_SHEET[k] and not (it['old'] and it['old'] in ON_SHEET[k]):\n                problems.append('{0} is already on sheet {1} - it stays there'.format(v.Name, ', '.join(ON_SHEET[k])))\n    say('Sheets from {0}: {1}'.format(source, len(plan)))\n    for p in problems:\n        say('CHECK  ' + p)\n    say('SHEET LIST (copy into input 1, edit, run again):')\n    say('NUMBER ; SHEET NAME ; VIEWS (+) ; SCALE ; LEGENDS / SCHEDULES (+)')\n    for it in plan:\n        say(line_of(it))\n    if CREATE and plan:\n        if DYNAMO:\n            TransactionManager.Instance.EnsureInTransaction(doc)\n        else:\n            tx = Transaction(doc, 'CAD2BIM D09 sheets')\n            tx.Start()\n        tb = title_block()\n        vpt = vp_type_id()\n        made, updated, failed = 0, 0, 0\n        for it in plan:\n            st = SubTransaction(doc)\n            st.Start()\n            try:\n                sh = SHEETS.get(it['number'])\n                state = 'updated'\n                if sh is None and it['old'] and it['old'] in SHEETS:\n                    sh = SHEETS.pop(it['old'])\n                    sh.SheetNumber = it['number']\n                    SHEETS[it['number']] = sh\n                    state = 'renumbered {0} ->'.format(it['old'])\n                if sh is None:\n                    sh = ViewSheet.Create(doc, tb.Id if tb is not None else ElementId.InvalidElementId)\n                    sh.SheetNumber = it['number']\n                    SHEETS[it['number']] = sh\n                    state = 'new'\n                    made += 1\n                elif not UPDATE and state == 'updated':\n                    st.RollBack()\n                    say('SKIP   {0} exists (\"Update existing\" = False)'.format(it['number']))\n                    continue\n                else:\n                    updated += 1\n                name = it['name'].upper() if UPPER else it['name']\n                if name and sh.Name != name:\n                    sh.Name = name\n                doc.Regenerate()\n                notes = layout(sh, it, it['extras'], vpt)\n                st.Commit()\n                say('OK     {0} {1}  {2}  ({3} view(s){4})'.format(state, it['number'], name, len(it['views']),\n                                                                   ', {0} legend/schedule'.format(len(it['extras'])) if it['extras'] else ''))\n                for n_ in notes:\n                    say('         ' + n_)\n            except Exception as ex:\n                failed += 1\n                try:\n                    st.RollBack()\n                except Exception:\n                    pass\n                say('FAILED {0} -> {1}'.format(it['number'], ex))\n                log(traceback.format_exc())\n        if DYNAMO:\n            TransactionManager.Instance.TransactionTaskDone()\n        else:\n            tx.Commit()\n        say('Done: {0} new, {1} updated, {2} failed.  Title block: {3}'.format(\n            made, updated, failed, (fname(tb) + ' : ' + ename(tb)) if tb is not None else 'none'))\n        if CROPPED:\n            say('Crop View switched on round the model for {0} view(s) that had no crop: {1}'.format(\n                len(CROPPED), ', '.join(CROPPED[:12]) + (' ...' if len(CROPPED) > 12 else '')))\n    elif not CREATE:\n        say('Preview only. Set \"Create\" = True and run again to make these sheets.')\nexcept Exception as ex:\n    try:\n        if DYNAMO:\n            TransactionManager.Instance.ForceCloseTransaction()\n        elif tx is not None and tx.HasStarted():\n            tx.RollBack()\n    except Exception:\n        pass\n    out.insert(0, 'FAILED: ' + str(ex))\n    log(traceback.format_exc())\nlog('\\n'.join(out))\n\nif DYNAMO:\n    try:\n        clr.AddReference('RevitAPIUI')\n        from Autodesk.Revit.UI import TaskDialog\n        td = TaskDialog('CAD2BIM - D09 Sheets from View List')\n        td.MainInstruction = 'Sheets created / updated' if CREATE else 'Preview - nothing changed'\n        body = '\\n'.join(out[1:])\n        td.MainContent = body if len(body) < 1900 else body[:1900] + '\\n... (full list in the Watch node)'\n        _ii_show(td)\n    except Exception:\n        pass\nOUT = out\n'''\n\n# ---------------------------------------------------------------- run the graph code\nimport io as _io\nimport datetime as _dt\nimport traceback as _tb\n_bi.__revit__ = _DM.Instance.CurrentUIApplication\n_g = {'__name__': '__main__', '__builtins__': _bi, 'IN': globals().get('IN', [])}\n_sdx_closer = _sdx_test_closer()\ntry:\n    exec(_sdx_compile(_SD_MAIN, 'D09_DRAWINGS_Sheets_From_View_List_Names_Numbers_Scales_Legends_Schedules', 'exec'), _g)\n    OUT = _g.get('OUT')\nexcept SystemExit:\n    OUT = _g.get('OUT')\nexcept Exception:\n    _error = _tb.format_exc()\n    _log = _os.path.join(_os.path.expanduser('~'), 'Documents', 'SD_Tools_Logs')\n    try:\n        if not _os.path.isdir(_log):\n            _os.makedirs(_log)\n        _log = _os.path.join(_log, '%s_%s.txt' % ('D09 Sheets From View', _dt.datetime.now().strftime('%Y%m%d_%H%M%S')))\n        with _io.open(_log, 'w', encoding='utf-8') as _f:\n            _f.write(_error)\n    except Exception:\n        _log = ''\n    try:\n        from Autodesk.Revit.UI import TaskDialog as _TD\n        _TD.Show('D09 Sheets From View', ('The tool stopped with an error (nothing more was done).\\nLog: %s\\n\\n%s' % (_log, _error))[-1800:])\n    except Exception:\n        pass\n    OUT = 'ERROR\\n' + _error\nif _sdx_closer:\n    _sdx_closer[0].Stop()\n    OUT = u'%s\\n[test mode] %s' % (OUT, ' | '.join(_sdx_closer[1]))\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "a38b256818f14296b0995429f0356596",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "990e45c90e45472197fd16b01170addd",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b4103b6a3e224adea3ad442e51cf8aa5",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "31b29d81456b40ec959340ee187ef9af",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f1d0420dfdf749e5b1122c9b6cb0b138",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8fdd51e4414a4c9996becb96c8ad3e5a",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fc6830c091a944a4ba69f122a7db48ff",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "521123382b624e56950f39e1a91b0306",
+          "Name": "IN[6]",
+          "Description": "Input #6",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "684eba412e2c4907b2b27eea87bf9b99",
+          "Name": "IN[7]",
+          "Description": "Input #7",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "872c1f8dcba740a2a1c5995b881cfd19",
+          "Name": "IN[8]",
+          "Description": "Input #8",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "92a8fc18f7a4495da6507fcd7cc082cb",
+          "Name": "IN[9]",
+          "Description": "Input #9",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "32aa4945f18a48c39da35daf653fb214",
+          "Name": "IN[10]",
+          "Description": "Input #10",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "be3a4071ec1f4378992a5161cd3ea643",
+          "Name": "IN[11]",
+          "Description": "Input #11",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0ad2436185684871b04575edfb59ff9b",
+          "Name": "IN[12]",
+          "Description": "Input #12",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "54e68268273a43b3ac7a3b3b66271809",
+          "Name": "IN[13]",
+          "Description": "Input #13",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "897c38c393da4f648b3a0fe6e74b7749",
+          "Name": "IN[14]",
+          "Description": "Input #14",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4c9fa87679a44c39b9080c869f758b64",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 700.0,
+      "WatchHeight": 560.0,
+      "Id": "76f960075c0e437a94c0e42ac6155669",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "f2206118590b4acc96a50370b8a71f08",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "49ebb072ba054bd4847d20d9a6dfec41",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "33519a30408b42ada63d691e6eca37c4",
+      "End": "990e45c90e45472197fd16b01170addd",
+      "Id": "3e78adffdb9445a78c27470964692de4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3a928d2ae35f49228f0af6e4a655f9b5",
+      "End": "b4103b6a3e224adea3ad442e51cf8aa5",
+      "Id": "e2c47a3cc0994859b3d4d854be981b59",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7b0bb2dde9b44566a5910e367f8cab19",
+      "End": "31b29d81456b40ec959340ee187ef9af",
+      "Id": "a1d80d082831435db51b8d13b3c9d483",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "679e26a48c354636aeaa15ebadff9205",
+      "End": "f1d0420dfdf749e5b1122c9b6cb0b138",
+      "Id": "6bf4139dd8d3420292f1796e3741206d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "dae5f253d86b4a5abba6a26aaa432eab",
+      "End": "8fdd51e4414a4c9996becb96c8ad3e5a",
+      "Id": "ee2e98b090b04c48935503c59817c5ee",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "17274d4aad5844c2b8f6a64ff6077076",
+      "End": "fc6830c091a944a4ba69f122a7db48ff",
+      "Id": "3463199216d8495c9feb162ec04087fc",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6b51cb111b094169912dd59c2e068e9f",
+      "End": "521123382b624e56950f39e1a91b0306",
+      "Id": "b6a31d4b2a1d409c9c9e7b0a8199f683",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "46692c9292a148ed97616f0b81f15a64",
+      "End": "684eba412e2c4907b2b27eea87bf9b99",
+      "Id": "326c1e010cc5487c90b75636c17cffc0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9d29092fec984db5b3cc41175e2d703a",
+      "End": "872c1f8dcba740a2a1c5995b881cfd19",
+      "Id": "711e92bb45e249319199d63d07d00538",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8aaa746371614793a08b7d8bef673047",
+      "End": "92a8fc18f7a4495da6507fcd7cc082cb",
+      "Id": "4b85e512ea854b4fb2f1383480ec7fc6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "598d1c4636624b1a88f7ecf07a0da0ac",
+      "End": "32aa4945f18a48c39da35daf653fb214",
+      "Id": "7a86aeb39eaa45b9926480d48c1c597f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ecd0877c71e54e618e026f441b74c12b",
+      "End": "be3a4071ec1f4378992a5161cd3ea643",
+      "Id": "7cfc6eb57e374418b5907d1bce6f7fb3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "00d10f7d64e94ba2bfdaeb28e75a8915",
+      "End": "0ad2436185684871b04575edfb59ff9b",
+      "Id": "f825e1016167490ca63774306f5e8e30",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e42f9b8283614f7b89f45705852b4867",
+      "End": "54e68268273a43b3ac7a3b3b66271809",
+      "Id": "17579cd434a74175825733bc1ad9a97f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5ecd94dbe76f42ca99f688308c97d011",
+      "End": "897c38c393da4f648b3a0fe6e74b7749",
+      "Id": "67c57cb619c946aa89c80d4100b353f5",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4c9fa87679a44c39b9080c869f758b64",
+      "End": "f2206118590b4acc96a50370b8a71f08",
+      "Id": "40b04ffe474846c09b0ddb8f353bc586",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.0.0.7186",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "9c7728507cda45d781da042222204203",
+        "Name": "0  CREATE  (False = preview: lists views not on sheets + a ready sheet list)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "3fd4314251f14dce8e4c364bcd595ce6",
+        "Name": "1  SHEET LIST  one line per sheet:  NUMBER ; SHEET NAME ; VIEW + VIEW ; SCALE ; LEGEND + SCHEDULE   (blank = AUTO)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 0,
+        "Y": 135
+      },
+      {
+        "Id": "dda76a9cb3654faa815a08ff44fbb290",
+        "Name": "2  AUTO view types  (FloorPlan, CeilingPlan, EngineeringPlan, Section, Elevation, DraftingView, ThreeD, Legend, Schedule, All)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 520,
+        "Y": 0
+      },
+      {
+        "Id": "3bea8e0ca1b54790b351be20408ceda2",
+        "Name": "3  AUTO name contains  (; separated, !word = exclude)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 520,
+        "Y": 135
+      },
+      {
+        "Id": "20795c68a2f14c38994b00855a91f6d1",
+        "Name": "4  AUTO first sheet number  (A-101 or 2626-SD-ZZ-00-DR-A-1001)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 520,
+        "Y": 270
+      },
+      {
+        "Id": "f1d0ca2449594832a283c1987f07aa1b",
+        "Name": "5  AUTO views per sheet  (1, 2, 4 ...)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 520,
+        "Y": 405
+      },
+      {
+        "Id": "6920f38a0bf248d4a5de57a1e660fb81",
+        "Name": "6  Legend(s) on EVERY sheet  (+ separated)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 0
+      },
+      {
+        "Id": "b425d76da4a043ee89a2fe461eaeae43",
+        "Name": "7  Schedule(s) on EVERY sheet  (+ separated)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 135
+      },
+      {
+        "Id": "223e6676f7f24640872acf2982fe9723",
+        "Name": "8  Title block  (part of name, blank = the one used most)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 270
+      },
+      {
+        "Id": "0162f213ac56492dae9a0e0cf557d975",
+        "Name": "9  Viewport type",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 405
+      },
+      {
+        "Id": "77a300164b544a39aec38b0041160aa9",
+        "Name": "10  Margins mm  left, right, top, bottom   (auto = scaled to the sheet size)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 540
+      },
+      {
+        "Id": "3c9f047baea9407f814af9380800829f",
+        "Name": "11  Auto scale views without a scale  (largest standard scale that fits)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 675
+      },
+      {
+        "Id": "0f39d4f74c0b45bf927427aea2c0601e",
+        "Name": "12  Update existing sheets  (rename + add views)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 810
+      },
+      {
+        "Id": "58126e80e27447d7a00adf261d671afe",
+        "Name": "13  Sheet names in CAPITALS",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 945
+      },
+      {
+        "Id": "d61065b5225c4bcdbeb5db2a901993a7",
+        "Name": "14  Views with Crop View off: crop round the model",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1040,
+        "Y": 1080
+      },
+      {
+        "Id": "a38b256818f14296b0995429f0356596",
+        "Name": "CAD2BIM  D09 SHEETS FROM VIEW LIST  ENGINE",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1600.0,
+        "Y": 200.0
+      },
+      {
+        "Id": "76f960075c0e437a94c0e42ac6155669",
+        "Name": "RESULT",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1950.0,
+        "Y": 0.0
+      }
+    ],
+    "Annotations": [
+      {
+        "Id": "76d6c342d25541388e2a59e5c55a744e",
+        "Title": "1  RUN + YOUR SHEET LIST",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "9c7728507cda45d781da042222204203",
+          "3fd4314251f14dce8e4c364bcd595ce6"
+        ],
+        "HasNestedGroups": false,
+        "Left": -20.0,
+        "Top": -95.0,
+        "Width": 480.0,
+        "Height": 425,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 330,
+        "TextblockHeight": 85.0,
+        "Background": "#FFFFB458"
+      },
+      {
+        "Id": "1600f5bf68a84737b48d697ad9ad3c3c",
+        "Title": "2  AUTO  (when the sheet list is blank)",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "dda76a9cb3654faa815a08ff44fbb290",
+          "3bea8e0ca1b54790b351be20408ceda2",
+          "20795c68a2f14c38994b00855a91f6d1",
+          "f1d0ca2449594832a283c1987f07aa1b"
+        ],
+        "HasNestedGroups": false,
+        "Left": 500.0,
+        "Top": -95.0,
+        "Width": 480.0,
+        "Height": 695,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 600,
+        "TextblockHeight": 85.0,
+        "Background": "#FFA4E1FF"
+      },
+      {
+        "Id": "06c80dadb9fd4e0bbfad3613f9538e1f",
+        "Title": "3  LEGENDS, SCHEDULES + SETTINGS",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [
+          "6920f38a0bf248d4a5de57a1e660fb81",
+          "b425d76da4a043ee89a2fe461eaeae43",
+          "223e6676f7f24640872acf2982fe9723",
+          "0162f213ac56492dae9a0e0cf557d975",
+          "77a300164b544a39aec38b0041160aa9",
+          "3c9f047baea9407f814af9380800829f",
+          "0f39d4f74c0b45bf927427aea2c0601e",
+          "58126e80e27447d7a00adf261d671afe",
+          "d61065b5225c4bcdbeb5db2a901993a7"
+        ],
+        "HasNestedGroups": false,
+        "Left": 1020.0,
+        "Top": -95.0,
+        "Width": 480.0,
+        "Height": 1370,
+        "FontSize": 24.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 1275,
+        "TextblockHeight": 85.0,
+        "Background": "#FFB9F9E1"
+      },
+      {
+        "Id": "25240fb548394253a096ed2eba62565d",
+        "Title": "HOW TO USE:  1 Run with CREATE = False -> the result lists views not on sheets and a SHEET LIST.  2 Copy the list into input 1, edit names / numbers / scales / legends.  3 CREATE = True, Run.",
+        "DescriptionText": "",
+        "IsExpanded": true,
+        "WidthAdjustment": 0.0,
+        "HeightAdjustment": 0.0,
+        "Nodes": [],
+        "HasNestedGroups": false,
+        "Left": 0.0,
+        "Top": -220.0,
+        "Width": 0.0,
+        "Height": 0.0,
+        "FontSize": 36.0,
+        "GroupStyleId": "00000000-0000-0000-0000-000000000000",
+        "InitialTop": 0.0,
+        "InitialHeight": 0.0,
+        "TextblockHeight": 0.0,
+        "Background": "#FFC1D676"
+      }
+    ],
+    "X": 40.0,
+    "Y": 300.0,
+    "Zoom": 0.5
+  }
+}

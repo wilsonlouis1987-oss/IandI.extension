@@ -1,0 +1,3 @@
+title: "D17 Clean Lines"
+tooltip: "CLEAN LINES: remove Detail Lines of the current view, of the open (visible) views, of all views, or Model Lines of the project. PREVIEW counts, DELETE asks for confirmation then reports the deleted total. Only Detail / Model Lines - never walls, doors, windows, dimensions, text, grids. Revit 2022 - 2026."
+author: "I&I BIM Engineering Consultant"

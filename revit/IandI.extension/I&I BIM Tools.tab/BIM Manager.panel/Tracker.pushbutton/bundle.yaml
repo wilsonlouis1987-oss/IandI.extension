@@ -1,0 +1,3 @@
+title: "Tracker"
+tooltip: "Tracker - I&I Revit Working-Time Monitor: opens the Revit Working Time report after the BIM Manager password. The time itself is recorded by itself in the background (lib\\iitr_core.py, started from startup.py)."
+author: "I&I BIM Engineering Consultant"
