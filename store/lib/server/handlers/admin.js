@@ -8,6 +8,7 @@ import {
   readJSON,
   getJSON,
   putJSON,
+  updateJSON,
   listKeys,
   newLicence,
   sendKeyEmail,
@@ -83,24 +84,28 @@ export default async (req) => {
       }
       return json(200, { licence: lic, mail });
     }
+    case 'resend': {
+      const l = await getJSON('lic/' + normKey(b.key));
+      if (!l) return json(404, { error: 'Not found' });
+      try {
+        return json(200, { mail: await sendKeyEmail(l) });
+      } catch (e) {
+        return json(502, { error: String(e.message || e) });
+      }
+    }
     case 'revoke':
     case 'restore':
-    case 'reset':
-    case 'resend': {
-      const k = 'lic/' + normKey(b.key);
-      const l = await getJSON(k);
-      if (!l) return json(404, { error: 'Not found' });
-      if (b.action === 'revoke') l.status = 'revoked';
-      if (b.action === 'restore') l.status = 'active';
-      if (b.action === 'reset') l.machines = [];
-      if (b.action === 'resend') {
-        try {
-          return json(200, { mail: await sendKeyEmail(l) });
-        } catch (e) {
-          return json(502, { error: String(e.message || e) });
-        }
-      }
-      await putJSON(k, l);
+    case 'reset': {
+      // Saved with updateJSON, so a computer checking in at the same moment cannot undo it.
+      let l;
+      const found = await updateJSON('lic/' + normKey(b.key), (x) => {
+        if (b.action === 'revoke') x.status = 'revoked';
+        if (b.action === 'restore') x.status = 'active';
+        if (b.action === 'reset') x.machines = [];
+        l = x;
+        return true;
+      });
+      if (!found) return json(404, { error: 'Not found' });
       return json(200, { licence: l });
     }
     case 'problems': {

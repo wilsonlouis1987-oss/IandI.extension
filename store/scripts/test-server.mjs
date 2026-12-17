@@ -13,7 +13,7 @@ import { CATALOG } from '../lib/server/catalog.js';
 
 // ---- fake storage
 const mem = new Map();
-setStore({
+const memStore = {
   async get(k) {
     return mem.has(k) ? JSON.parse(mem.get(k)) : null;
   },
@@ -25,10 +25,29 @@ setStore({
     mem.set(k, JSON.stringify(v));
     return true;
   },
+  async replace(k, v, was) {
+    if (!mem.has(k) || (JSON.parse(mem.get(k))._v || 0) !== was) return false;
+    mem.set(k, JSON.stringify(v));
+    return true;
+  },
   async list({ prefix }) {
     return { blobs: [...mem.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) };
   },
-});
+};
+setStore(memStore);
+// Runs `meanwhile` right after the next read of key, before the request that read it saves: the moment
+// where another request's change used to be lost.
+function onNextRead(key, meanwhile) {
+  const get = memStore.get;
+  memStore.get = async (k) => {
+    const v = await get(k);
+    if (k === key) {
+      memStore.get = get;
+      await meanwhile();
+    }
+    return v;
+  };
+}
 
 // ---- keys and env
 const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -293,6 +312,23 @@ r = await J(await post(licence, { action: 'activate', key, machine: m3, revit: '
 assert.equal(r.status, 200, 'seat freed');
 r = await J(await post(licence, { action: 'activate', key: 'IIBT-NOPE0-NOPE0-NOPE0-NOPE0', machine: m1 }));
 assert.equal(r.status, 404);
+// two computers activating at the same moment cannot pass the computer limit
+r = await J(await post(licence, { action: 'deactivate', key, machine: m3 }));
+assert.equal(r.body.used, 1, 'one computer free');
+const m4 = 'e'.repeat(64),
+  m5 = 'f'.repeat(64);
+let other;
+onNextRead('lic/' + key, async () => {
+  other = await J(await post(licence, { action: 'activate', key, machine: m4, revit: '2026' }));
+});
+r = await J(await post(licence, { action: 'activate', key, machine: m5, revit: '2026' }));
+assert.equal(other.status, 200, 'the one that saved first gets the free computer');
+assert.equal(r.status, 403, 'the other is told the key is full, not let in');
+assert.deepEqual(
+  JSON.parse(mem.get('lic/' + key)).machines.map((m) => m.id),
+  [m1, m4],
+  'both changes kept, limit kept',
+);
 
 // 5 admin
 r = await J(await post(admin, { action: 'list' }, { 'x-admin-token': 'wrong' }));
@@ -332,10 +368,19 @@ assert.equal(r.body.licence.revit, '*');
 assert.ok(r.body.licence.expires);
 r = await J(await post(admin, { action: 'list' }, A));
 assert.equal(r.body.licences.length, [...mem.keys()].filter((k) => k.startsWith('lic/')).length, 'every licence');
-r = await J(await post(admin, { action: 'revoke', key }, A));
-assert.equal(r.body.licence.status, 'revoked');
+// a revoke saved while that computer is checking in: the check-in does not undo it
+let revoked;
+onNextRead('lic/' + key, async () => {
+  revoked = await J(await post(admin, { action: 'revoke', key }, A));
+});
+r = await J(await post(licence, { action: 'refresh', key, machine: m1, revit: '2026' }));
+assert.equal(revoked.body.licence.status, 'revoked');
+assert.equal(r.status, 403, 'the check-in sees the revoke');
+assert.equal(JSON.parse(mem.get('lic/' + key)).status, 'revoked', 'and the licence stays revoked');
 r = await J(await post(licence, { action: 'refresh', key, machine: m1, revit: '2026' }));
 assert.equal(r.status, 403, 'cancelled key stops');
+r = await J(await post(admin, { action: 'reset', key: 'IIBT-NOPE0-NOPE0-NOPE0-NOPE0' }, A));
+assert.equal(r.status, 404, 'unknown key');
 r = await J(await post(admin, { action: 'problems' }, A));
 assert.equal(r.body.problems.length, 4, 'underpaid, wrong currency, no order, second payment');
 assert.match(JSON.stringify(r.body.problems), /below the order.*refund it|refund it.*below the order/s);
@@ -452,6 +497,17 @@ function fakeSupabase() {
       rows.set(b.key, b.value);
       return new Response(null, { status: 201 });
     }
+    if (init.method === 'PATCH') {
+      // update only the row whose value->>_v matches, and answer the rows changed (return=representation)
+      assert.equal(h.Prefer, 'return=representation');
+      const key = u.searchParams.get('key').slice(3);
+      const want = u.searchParams.get('value->>_v');
+      const cur = rows.get(key);
+      const ok = cur && (want === 'is.null' ? cur._v == null : want === 'eq.' + cur._v);
+      if (!ok) return Response.json([]);
+      rows.set(key, JSON.parse(init.body).value);
+      return Response.json([{ key }]);
+    }
     const k = u.searchParams.get('key');
     if (k.startsWith('eq.')) {
       const key = k.slice(3);
@@ -481,6 +537,11 @@ for (let i = 0; i < 2005; i++) await sb.setJSON('trial/' + String(i).padStart(4,
 await sb.setJSON('pay/x', { key: 'A' });
 assert.equal((await sb.list({ prefix: 'trial/' })).blobs.length, 2005, 'listing reads every page');
 assert.deepEqual((await sb.list({ prefix: 'lic/' })).blobs, [{ key: 'lic/A' }]);
+await sb.setJSON('x/B', { n: 0 });
+assert.equal(await sb.replace('x/B', { n: 1, _v: 1 }, 0), true, 'saved: nobody changed it since it was read');
+assert.equal(await sb.replace('x/B', { n: 9, _v: 1 }, 0), false, 'refused: it changed since it was read');
+assert.deepEqual(await sb.get('x/B'), { n: 1, _v: 1 });
+assert.equal(await sb.replace('x/B', { n: 2, _v: 2 }, 1), true);
 fsb = fakeSupabase();
 sb = supabaseStore({ url: 'https://abc.supabase.co', key: 'eyJhbGciOi.legacy', fetch: fsb.fetchFn });
 await sb.get('lic/A');

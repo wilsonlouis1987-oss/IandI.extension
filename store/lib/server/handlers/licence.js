@@ -5,6 +5,7 @@ import {
   readJSON,
   getJSON,
   putJSON,
+  updateJSON,
   normKey,
   signedFile,
   signedTrial,
@@ -44,55 +45,56 @@ export default async (req) => {
   if (!/^IIBT-[A-Z0-9-]{20,40}$/.test(key))
     return json(400, { error: 'That does not look like an I&I licence key.' });
 
-  const lic = await getJSON('lic/' + key);
-  if (!lic) return json(404, { error: 'Licence key not found. Check it was copied completely.' });
-  if (lic.status !== 'active')
-    return json(403, { error: 'This licence key has been cancelled. Please contact us.' });
+  // updateJSON runs decide() on the stored licence and saves it when asked. If another request (a revoke, a
+  // second computer) saved the licence in the meantime, it runs decide() again on the new one.
+  let answer;
+  const found = await updateJSON('lic/' + key, (lic) => {
+    answer = decide(lic, b, machine);
+    return answer.save;
+  });
+  if (!found) return json(404, { error: 'Licence key not found. Check it was copied completely.' });
+  return json(answer.status, answer.body);
+};
+
+// What to answer for this licence, and whether the changed licence must be saved.
+function decide(lic, b, machine) {
+  const no = (error) => ({ status: 403, body: { error } });
+  if (lic.status !== 'active') return no('This licence key has been cancelled. Please contact us.');
 
   const action = b.action || 'activate';
   const now = new Date();
   const idx = lic.machines.findIndex((m) => m.id === machine);
 
   if (action === 'deactivate') {
-    if (idx >= 0) {
-      lic.machines.splice(idx, 1);
-      await putJSON('lic/' + key, lic);
-    }
-    return json(200, { ok: true, used: lic.machines.length, seats: lic.seats });
+    if (idx >= 0) lic.machines.splice(idx, 1);
+    return { status: 200, body: { ok: true, used: lic.machines.length, seats: lic.seats }, save: idx >= 0 };
   }
 
-  if (lic.expires && new Date(lic.expires) < now) {
-    return json(403, {
-      error:
-        'This yearly licence ended on ' +
+  if (lic.expires && new Date(lic.expires) < now)
+    return no(
+      'This yearly licence ended on ' +
         lic.expires.slice(0, 10) +
         '. Renew it on our website to keep using the tools.',
-    });
-  }
-  if (lic.revit !== '*' && b.revit && String(b.revit) !== lic.revit) {
-    return json(403, {
-      error:
-        'This key is for Revit ' +
+    );
+  if (lic.revit !== '*' && b.revit && String(b.revit) !== lic.revit)
+    return no(
+      'This key is for Revit ' +
         lic.revit +
         ', but you are running Revit ' +
         cleanText(b.revit, 8) +
         '. Each Revit version needs its own licence.',
-    });
-  }
+    );
 
   if (idx < 0) {
-    if (action === 'refresh')
-      return json(403, { error: 'This computer was removed from the licence. Activate it again.' });
-    if (lic.machines.length >= lic.seats) {
-      return json(403, {
-        error:
-          'This key is already active on ' +
+    if (action === 'refresh') return no('This computer was removed from the licence. Activate it again.');
+    if (lic.machines.length >= lic.seats)
+      return no(
+        'This key is already active on ' +
           lic.machines.length +
           ' of ' +
           lic.seats +
           ' computers. Deactivate it on an old computer first, or contact us.',
-      });
-    }
+      );
     lic.machines.push({
       id: machine,
       pc: cleanText(b.pc, 60),
@@ -102,14 +104,16 @@ export default async (req) => {
   } else {
     lic.machines[idx].last = now.toISOString();
   }
-  await putJSON('lic/' + key, lic);
-
-  return json(200, {
-    ok: true,
-    file: signedFile(lic, machine),
-    product: lic.product,
-    used: lic.machines.length,
-    seats: lic.seats,
-    expires: lic.expires,
-  });
-};
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      file: signedFile(lic, machine),
+      product: lic.product,
+      used: lic.machines.length,
+      seats: lic.seats,
+      expires: lic.expires,
+    },
+    save: true,
+  };
+}

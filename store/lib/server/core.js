@@ -54,6 +54,19 @@ export function supabaseStore({ url, key, fetch: fetchFn = (...a) => fetch(...a)
       if (!res.ok) throw new Error('Supabase ' + res.status + ': ' + (await res.text()).slice(0, 200));
       return true;
     },
+    // Saves value only if the stored record is still at version `was` (its _v field; none = 0). The update
+    // and the check are one SQL statement, so of two requests that read the same version only one saves.
+    async replace(k, value, was) {
+      const rows = await call(
+        '?select=key&key=eq.' + encodeURIComponent(k) + '&value->>_v=' + (was ? 'eq.' + was : 'is.null'),
+        {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: JSON.stringify({ value, updated_at: new Date().toISOString() }),
+        },
+      );
+      return rows.length === 1;
+    },
     async list({ prefix }) {
       const blobs = [];
       const pageSize = 1000;
@@ -127,6 +140,22 @@ export async function putJSON(key, value) {
 export async function claimJSON(key, value) {
   const s = await store();
   return s.claim(key, value);
+}
+// Read, change and save a record without losing a change that another request saved in between (two
+// computers activating at once, a revoke during a check-in). The save lands only if the record is still the
+// version that was read; otherwise it is read again and changed again. change(value) edits value in place
+// and returns true to save it; it may run more than once. Returns false if the key does not exist.
+export async function updateJSON(key, change) {
+  const s = await store();
+  for (let i = 0; i < 5; i++) {
+    const value = await s.get(key);
+    if (!value) return false;
+    const was = value._v || 0;
+    if (!change(value)) return true;
+    value._v = was + 1;
+    if (await s.replace(key, value, was)) return true;
+  }
+  throw new Error('Too many changes at once to ' + key + ', try again');
 }
 export async function listKeys(prefix) {
   const s = await store();
