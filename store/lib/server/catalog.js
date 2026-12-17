@@ -135,7 +135,7 @@ export const CATALOG = {
 // The ten tools that are fully free during the 30-day trial.
 export const TRIAL_TOOLS = ['A02', 'A07', 'B01', 'B12', 'B15', 'B16', 'B22', 'C03', 'D09', 'D13'];
 
-export const REVIT_VERSIONS = ['2025', '2026', '2027'];
+export const REVIT_VERSIONS = ['2024', '2025', '2026', '2027'];
 
 export function product(sku) {
   return Object.prototype.hasOwnProperty.call(CATALOG, sku) ? CATALOG[sku] : null;

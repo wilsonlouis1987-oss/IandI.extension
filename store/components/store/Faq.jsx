@@ -19,8 +19,8 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>Which Revit versions are supported?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            Revit 2026 is tested. 2025 and 2027 are in beta (trial download available). 2021 to 2024 are
-            coming soon. Each Revit version has its own licence.
+            Revit 2026 is tested. 2024, 2025 and 2027 are in beta. 2021 to 2023 are coming soon. Each Revit
+            version has its own licence, except All Access Yearly, which covers every supported version.
           </p>
         </div>
         <div
@@ -37,8 +37,8 @@ export default function Faq() {
           <h3 style={{ margin: '0', fontSize: '16px' }}>Is the licence a subscription?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
             You choose. All Access Pro is a one-time payment for the Revit version you buy, with free updates
-            for that version. All Access Yearly is $149 a year and covers every supported Revit version and
-            all new tools.
+            for that version. All Access Yearly is a one-year licence for every supported Revit version and
+            all new tools; to continue, buy it again (nothing renews automatically).
           </p>
         </div>
         <div

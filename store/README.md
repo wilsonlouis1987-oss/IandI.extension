@@ -20,6 +20,9 @@ licence server the Revit **Licence** button talks to, and the owner's admin page
 - **Prices and products:** `lib/server/catalog.js` only (INR in paise, USD in cents). Prices written on the store page are
   display text, so change both together.
 - **Tool list on the store page:** `lib/store/tools.js`.
+- **Revit versions on sale:** `REVIT_VERSIONS` in `lib/server/catalog.js` (checkout and licences accept only these). The
+  by-version table on the store page (`components/store/Download.jsx`) shows Buy Now for those years and
+  "Coming soon" for the rest; its `VERSIONS` list sets which years appear and their Beta / Tested labels.
 - **Licence storage:** Supabase (Postgres), one table `iilicence_records` (`key` → JSON `value`) made by
   `supabase/schema.sql`. The server reaches it through Supabase's REST API with the secret key, read from
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (or the older `SUPABASE_SERVICE_ROLE_KEY`). The table is locked with row

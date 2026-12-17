@@ -4,11 +4,10 @@ import Header from '@/components/store/Header';
 import Hero from '@/components/store/Hero';
 import RibbonPreview from '@/components/store/RibbonPreview';
 import Featured from '@/components/store/Featured';
-import Plans from '@/components/store/Plans';
-import Offices from '@/components/store/Offices';
 import ActivationNote from '@/components/store/ActivationNote';
 import Download from '@/components/store/Download';
 import DiscountNote from '@/components/store/DiscountNote';
+import YearlyPlan from '@/components/store/YearlyPlan';
 import Packs from '@/components/store/Packs';
 import Tools from '@/components/store/Tools';
 import Activation from '@/components/store/Activation';
@@ -52,12 +51,11 @@ export default function StoreHome() {
         >
           <Hero />
           <RibbonPreview />
-          <Featured />
-          <Plans />
-          <Offices />
           <ActivationNote />
           <Download />
           <DiscountNote />
+          <YearlyPlan />
+          <Featured />
           <Packs />
           <Tools />
           <Activation />

@@ -175,7 +175,7 @@ export default function Checkout() {
           {p
             ? (p.perVersion
                 ? 'One-time payment for the Revit version you choose. '
-                : 'Every supported Revit version, renews yearly. ') + `Use on up to ${p.seats} computers.`
+                : 'Every supported Revit version for one year. ') + `Use on up to ${p.seats} computers.`
             : ''}
         </p>
         <button id="pay" type="button" disabled={busy} onClick={pay}>
