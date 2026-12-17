@@ -13,14 +13,14 @@ const VERSIONS = [
   { year: '2022', tag: 'Soon' },
   { year: '2021', tag: 'Soon' },
 ];
-const PRO_REGULAR_USD = 24900; // shown struck through next to the launch price
-const PRO_REGULAR_INR = 1999900;
+export const PRO_REGULAR_USD = 24900; // shown struck through next to the launch price
+export const PRO_REGULAR_INR = 1999900;
 const PRO = CATALOG.PRO;
 const OFFICE = CATALOG.OFFICE;
 const ENT = CATALOG.ENT;
 
-const usd = (cents) => '$' + (cents / 100).toLocaleString('en-US');
-const inr = (paise) => '₹' + (paise / 100).toLocaleString('en-IN');
+export const usd = (cents) => '$' + (cents / 100).toLocaleString('en-US');
+export const inr = (paise) => '₹' + (paise / 100).toLocaleString('en-IN');
 const onSale = (year) => REVIT_VERSIONS.includes(year);
 const buyLink = (sku, year) => `/buy?sku=${sku}&revit=${year}`;
 

@@ -1,4 +1,22 @@
-// <section> section of the store page.
+// <section> section of the store page. Prices come from lib/server/catalog.js, the list checkout charges.
+import { CATALOG } from '@/lib/server/catalog';
+import { usd, inr, PRO_REGULAR_USD, PRO_REGULAR_INR } from './Download';
+
+const { PRO, TOOL, TOOL_BEP, TOOL_FOLDER, TOOL_VIEWS } = CATALOG;
+const both = (p) => `${usd(p.usd)} (${inr(p.inr)})`;
+
+// A product's price with its India price under it.
+function Money({ sku, size = '17px' }) {
+  const p = CATALOG[sku];
+  return (
+    <span style={{ lineHeight: '1.25' }}>
+      <b style={{ fontSize: size }}>{usd(p.usd)}</b>
+      <br />
+      <span style={{ fontSize: '12px', color: '#8A6414', fontWeight: '600' }}>{inr(p.inr)} in India</span>
+    </span>
+  );
+}
+
 export default function Packs() {
   return (
     <section id="packs" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -56,7 +74,7 @@ export default function Packs() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontWeight: '700', fontSize: '17px' }}>$89</span>{' '}
+            <Money sku="PACK_A" />{' '}
             <a
               href="/buy.html?sku=PACK_A"
               style={{
@@ -118,7 +136,7 @@ export default function Packs() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontWeight: '700', fontSize: '17px' }}>$99</span>{' '}
+            <Money sku="PACK_B" />{' '}
             <a
               href="/buy.html?sku=PACK_B"
               style={{
@@ -179,7 +197,7 @@ export default function Packs() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontWeight: '700', fontSize: '17px' }}>$49</span>{' '}
+            <Money sku="PACK_C" />{' '}
             <a
               href="/buy.html?sku=PACK_C"
               style={{
@@ -240,7 +258,7 @@ export default function Packs() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontWeight: '700', fontSize: '17px' }}>$89</span>{' '}
+            <Money sku="PACK_D" />{' '}
             <a
               href="/buy.html?sku=PACK_D"
               style={{
@@ -301,7 +319,7 @@ export default function Packs() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontWeight: '700', fontSize: '17px' }}>$29</span>{' '}
+            <Money sku="PACK_E" />{' '}
             <a
               href="/buy.html?sku=PACK_E"
               style={{
@@ -363,7 +381,7 @@ export default function Packs() {
               flexWrap: 'wrap',
             }}
           >
-            <span style={{ fontWeight: '700', fontSize: '17px' }}>$69</span>{' '}
+            <Money sku="PACK_F" />{' '}
             <a
               href="/buy.html?sku=PACK_F"
               style={{
@@ -406,9 +424,15 @@ export default function Packs() {
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: '700', fontSize: '22px' }}>
-            $249{' '}
-            <span style={{ fontSize: '13px', fontWeight: '600', color: '#E8C877' }}>launch price $179</span>
+          <span style={{ fontWeight: '700', fontSize: '22px', lineHeight: '1.3' }}>
+            {usd(PRO_REGULAR_USD)}{' '}
+            <span style={{ fontSize: '13px', fontWeight: '600', color: '#E8C877' }}>
+              launch price {usd(PRO.usd)}
+            </span>
+            <br />
+            <span style={{ fontSize: '13px', fontWeight: '600', color: '#E8C877' }}>
+              India {inr(PRO_REGULAR_INR)}, launch price {inr(PRO.inr)}
+            </span>
           </span>{' '}
           <a
             href="/buy.html?sku=PRO"
@@ -443,12 +467,12 @@ export default function Packs() {
           <h3 style={{ margin: '0', fontSize: '18px' }}>BEP + Project &amp; Folder Management Suite</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
             A00 BIM Execution Plan setup, A14 ISO 19650 folder system with BEP, MIDP and transmittal
-            templates, and A01 Project Info from Excel. Single prices: BEP $49, Folder System $29, Project
-            Info $19.
+            templates, and A01 Project Info from Excel. Single prices: BEP {usd(TOOL_BEP.usd)}, Folder System{' '}
+            {usd(TOOL_FOLDER.usd)}, Project Info {usd(TOOL.usd)}.
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: '700', fontSize: '20px' }}>$69</span>{' '}
+          <Money sku="SUITE_BEP" size="20px" />{' '}
           <a
             href="/buy.html?sku=SUITE_BEP"
             style={{
@@ -466,8 +490,8 @@ export default function Packs() {
         </div>
       </div>
       <p style={{ margin: '0', textAlign: 'center', fontSize: '13px', color: '#4A5568' }}>
-        Single tools: $19 each (View Discipline $22, BEP $49, Folder System $29). One-time payment per Revit
-        version, 2 computers per licence. Prices in USD; India prices in ₹ at checkout.
+        Single tools: {both(TOOL)} each; View Discipline {both(TOOL_VIEWS)}, BEP {both(TOOL_BEP)}, Folder System{' '}
+        {both(TOOL_FOLDER)}. One-time payment per Revit version, 2 computers per licence.
       </p>
     </section>
   );
