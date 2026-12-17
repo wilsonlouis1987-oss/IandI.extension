@@ -2574,6 +2574,7 @@ body.pmopen {
 .shopb {
   display: inline-flex;
   align-items: center;
+  text-decoration: none;
   gap: 8px;
   min-height: 44px;
   padding: 0 14px;
@@ -2597,7 +2598,7 @@ body.pmopen {
 .substore {
   list-style: none;
 }
-.substore button {
+.substore a {
   all: unset;
   cursor: pointer;
   display: flex;
@@ -2615,8 +2616,8 @@ body.pmopen {
   height: 18px;
   flex: none;
 }
-.substore button:hover,
-.substore button:focus-visible {
+.substore a:hover,
+.substore a:focus-visible {
   background: var(--gold);
   color: #fff;
 }
@@ -3165,7 +3166,7 @@ body.stopen {
 .subl li.substore::before {
   display: none;
 }
-.substore button {
+.substore a {
   justify-content: flex-start;
   padding: 12px 16px;
   background: var(--panel);

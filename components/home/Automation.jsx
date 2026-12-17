@@ -50,12 +50,12 @@ export default function Automation() {
               <li>Batch exports</li>
             </ul>
             <div className="autobs">
-              <button type="button" className="btn autob" data-store="">
+              <a className="btn autob" href="https://store.i-and-i-bim.com/">
                 <svg aria-hidden="true">
                   <use href="#ic-bag" />
                 </svg>
-                Open the script store
-              </button>
+                Open the tools store
+              </a>
               <a className="btn ghost autob" href="#contact">
                 Discuss a custom tool
               </a>
@@ -120,12 +120,12 @@ export default function Automation() {
             </span>
           </button>
           <div className="autobs" style={{ marginTop: '18px' }}>
-            <button type="button" className="btn autob" data-store="">
+            <a className="btn autob" href="https://store.i-and-i-bim.com/">
               <svg aria-hidden="true">
                 <use href="#ic-bag" />
               </svg>
-              Open the script store
-            </button>
+              Open the tools store
+            </a>
           </div>
         </div>
       </div>

@@ -310,12 +310,12 @@ export default function Services() {
                 <li>Parameter and data management</li>
                 <li>Model QA and standards checks</li>
                 <li className="substore">
-                  <button type="button" data-store="">
+                  <a href="https://store.i-and-i-bim.com/">
                     <svg aria-hidden="true">
                       <use href="#ic-bag" />
                     </svg>
-                    Script store: ready-made tools to buy
-                  </button>
+                    Tools store: ready-made Revit tools to buy
+                  </a>
                 </li>
               </ul>
               <a className="sublink" href="#automation">

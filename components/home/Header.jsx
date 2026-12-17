@@ -37,18 +37,17 @@ export default function Header() {
             Team
           </a>
         </nav>
-        <button
-          type="button"
+        <a
           className="shopb"
-          data-store=""
-          aria-label="Open the script store"
-          title="Script store"
+          href="https://store.i-and-i-bim.com/"
+          aria-label="I&amp;I BIM Tools store"
+          title="I&amp;I BIM Tools store"
         >
           <svg aria-hidden="true">
             <use href="#ic-bag" />
           </svg>
           <span>Store</span>
-        </button>{' '}
+        </a>{' '}
         <a className="btn ghost" href="#contact">
           <span className="pv">Private consultation</span>
           <span className="pm2">Contact</span>
