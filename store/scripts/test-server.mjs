@@ -32,6 +32,22 @@ process.env.RAZORPAY_KEY_SECRET = 'secret';
 process.env.RAZORPAY_WEBHOOK_SECRET = 'whsec';
 process.env.RESEND_API_KEY = 're_test';
 process.env.ADMIN_TOKEN = 'a-very-long-admin-password';
+process.env.SUPABASE_URL = 'https://abc.supabase.co';
+process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
+
+// ---- fake Supabase sign-in: token -> account (as /auth/v1/user answers)
+const ACCOUNTS = {
+  'tok-buyer': {
+    id: 'user-1',
+    email: 'Buyer@Firm.in',
+    email_confirmed_at: '2026-12-01T00:00:00Z',
+    user_metadata: { full_name: 'Anu Buyer' },
+  },
+  'tok-unconfirmed': { id: 'user-2', email: 'new@firm.in', email_confirmed_at: null },
+};
+let authDown = false;
+const authSeen = [];
+const BUYER = { authorization: 'Bearer tok-buyer' };
 
 // ---- fake fetch
 const mails = [];
@@ -46,6 +62,12 @@ globalThis.fetch = async (url, opt = {}) => {
   if (url === 'https://api.resend.com/emails') {
     mails.push(JSON.parse(opt.body));
     return new Response('{"id":"m1"}', { status: 200 });
+  }
+  if (url === 'https://abc.supabase.co/auth/v1/user') {
+    authSeen.push(opt.headers);
+    if (authDown) return new Response('{}', { status: 503 });
+    const a = ACCOUNTS[String(opt.headers.Authorization).replace('Bearer ', '')];
+    return a ? Response.json(a) : new Response('{"msg":"invalid JWT"}', { status: 401 });
   }
   throw new Error('unexpected fetch ' + url);
 };
@@ -64,24 +86,50 @@ let r = await J(await catalog(new Request('https://x/api/catalog')));
 assert.equal(r.status, 200);
 assert.ok(r.body.products.find((p) => p.sku === 'PRO'));
 
-// 2 order: browser cannot choose the price
+// 2 order: needs a Google sign-in; browser cannot choose the price or the licence email
+r = await J(await post(createOrder, { sku: 'PRO', revit: '2026', email: 'buyer@firm.in' }));
+assert.equal(r.status, 401, 'not signed in');
+assert.match(r.body.error, /sign in/i);
+r = await J(await post(createOrder, { sku: 'PRO', revit: '2026' }, { authorization: 'Bearer forged' }));
+assert.equal(r.status, 401, 'token Supabase does not know');
 r = await J(
-  await post(createOrder, {
-    sku: 'PRO',
-    revit: '2026',
-    email: 'Buyer@Firm.in',
-    name: 'Anu',
-    currency: 'INR',
-    amount: 1,
-  }),
+  await post(createOrder, { sku: 'PRO', revit: '2026' }, { authorization: 'Bearer tok-unconfirmed' }),
+);
+assert.equal(r.status, 401, 'account without a confirmed email');
+authDown = true;
+r = await J(await post(createOrder, { sku: 'PRO', revit: '2026' }, BUYER));
+authDown = false;
+assert.equal(r.status, 502, 'Supabase down is not "not signed in"');
+r = await J(await post(createOrder, { sku: 'PRO', revit: '2024' }, BUYER));
+assert.equal(r.status, 200, 'Revit 2024 on sale');
+r = await J(
+  await post(
+    createOrder,
+    { sku: 'PRO', revit: '2026', email: 'someone-else@evil.in', name: '', currency: 'INR', amount: 1 },
+    BUYER,
+  ),
 );
 assert.equal(r.status, 200);
 assert.equal(r.body.amount, 1499900);
+assert.equal(r.body.email, 'buyer@firm.in', 'email from the Google account, not the form');
 assert.equal(lastOrder.notes.email, 'buyer@firm.in');
-r = await J(await post(createOrder, { sku: 'PRO', email: 'x@y.in' }));
+assert.equal(lastOrder.notes.user_id, 'user-1');
+assert.equal(lastOrder.notes.name, 'Anu Buyer', 'name from Google when the form has none');
+const authCall = authSeen[authSeen.length - 1];
+assert.equal(authCall.apikey, 'sb_secret_test');
+assert.equal(authCall.Authorization, 'Bearer tok-buyer');
+r = await J(await post(createOrder, { sku: 'PRO', email: 'x@y.in' }, BUYER));
 assert.equal(r.status, 400, 'needs revit version');
-r = await J(await post(createOrder, { sku: 'NOPE', email: 'x@y.in' }));
+r = await J(await post(createOrder, { sku: 'NOPE', email: 'x@y.in' }, BUYER));
 assert.equal(r.status, 400);
+const fetchBefore = globalThis.fetch;
+globalThis.fetch = async (url, opt) => {
+  if (url === 'https://api.razorpay.com/v1/orders') throw new TypeError('fetch failed');
+  return fetchBefore(url, opt);
+};
+r = await J(await post(createOrder, { sku: 'PRO', revit: '2026' }, BUYER));
+globalThis.fetch = fetchBefore;
+assert.equal(r.status, 502, 'Razorpay unreachable: a clear error, not a crash');
 
 // 3 webhook: bad signature refused, good one makes one key and one email
 const event = JSON.stringify({
@@ -111,6 +159,7 @@ assert.equal(r.body.repeat, true, 'same payment twice = one key');
 assert.equal(mails.length, 1);
 const key = mails[0].text.match(/IIBT-[A-Z0-9-]+/)[0];
 console.log('key emailed:', key, 'to', mails[0].to[0]);
+assert.equal(JSON.parse(mem.get('lic/' + key)).userId, 'user-1', 'licence linked to the Google account');
 
 // underpaid payment is not licensed
 const low = JSON.stringify({

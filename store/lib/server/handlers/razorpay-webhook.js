@@ -72,6 +72,7 @@ export default async (req) => {
     source: 'razorpay',
     paymentId: pay.id,
     orderId: pay.order_id,
+    userId: n.user_id,
   });
   await putJSON('lic/' + lic.key, lic);
   await putJSON('pay/' + pay.id, { key: lic.key, at: lic.issued });

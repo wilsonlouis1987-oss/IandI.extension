@@ -28,6 +28,11 @@ licence server the Revit **Licence** button talks to, and the owner's admin page
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (or the older `SUPABASE_SERVICE_ROLE_KEY`). The table is locked with row
   level security, so the public (anon) key cannot read it.
 - **Contact form:** `components/store/ContactForm.jsx` posts to `/api/contact`, which emails you through Resend.
+- **Customer sign-in:** `/buy` asks customers to sign in with Google (Supabase Auth) before the Pay button
+  appears (`components/buy/Checkout.jsx`, `lib/store/supabase-browser.js`). `/api/create-order` checks the
+  sign-in with Supabase (`signedInUser` in `lib/server/core.js`), sends the licence to the Google email and keeps
+  the account id on the order and the licence (`userId`). Accounts are listed in Supabase → *Authentication* →
+  *Users*. Uses `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `..._ANON_KEY`).
 - **Website enquiries:** the enquiry form on the company website (`lib/home/projects.js` at the repository root) posts
   to `/api/enquiry`, which saves each one in the Supabase table `enquiries` (also made by `supabase/schema.sql`; see
   them in Supabase → *Table Editor* → `enquiries`). Only `https://i-and-i-bim.com` and `https://www.i-and-i-bim.com`
@@ -61,6 +66,13 @@ Supabase ones. `npx vercel env pull .env.local` copies them from the Vercel proj
    `SUPABASE_URL` and `SUPABASE_SECRET_KEY` yourself.) Then open it in Supabase → *SQL Editor* → *New query*, paste
    `supabase/schema.sql` and click **Run**: it makes the licence table and the website enquiries table. Running it
    again is safe.
+   **Google sign-in (once):** in Supabase → *Authentication* → *Sign In / Providers* → **Google**, copy the
+   *Callback URL*. In Google Cloud Console → *Google Auth Platform*: set up the consent screen (External), add
+   `i-and-i-bim.com` under *Branding* → *Authorized domains*, then *Clients* → *Create client* → *Web
+   application* with origin `https://store.i-and-i-bim.com` and that callback URL as the redirect URI; publish the
+   app under *Audience*. Paste the client ID and secret into the Supabase Google provider and enable it. In
+   Supabase → *Authentication* → *URL Configuration*, set *Site URL* to `https://store.i-and-i-bim.com` and add
+   `https://store.i-and-i-bim.com/**` to *Redirect URLs*.
 4. **Environment variables** (project → *Settings* → *Environment Variables*):
 
    | Name | Value |

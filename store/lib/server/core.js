@@ -120,6 +120,26 @@ export async function listKeys(prefix) {
   return out;
 }
 
+// ------------------------------------------------------------------ customer sign-in (Supabase Auth, Google)
+// The checkout sends the customer's Supabase session token as "Authorization: Bearer <token>". Supabase checks
+// it and returns the account, so the licence email is the customer's Google address, never typed into a form.
+// Returns null when there is no valid sign-in; throws when Supabase itself cannot be reached.
+export async function signedInUser(req) {
+  const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') || '');
+  if (!m) return null;
+  const { url, key } = supabaseSettings();
+  const res = await fetch(String(url).replace(/\/+$/, '') + '/auth/v1/user', {
+    headers: { apikey: key, Authorization: 'Bearer ' + m[1] },
+  });
+  if (res.status >= 500) throw new Error('Supabase auth ' + res.status);
+  if (!res.ok) return null;
+  const u = await res.json().catch(() => ({}));
+  const email = cleanEmail(u.email);
+  if (!u.id || !email || !(u.email_confirmed_at || u.confirmed_at)) return null;
+  const meta = u.user_metadata || {};
+  return { id: String(u.id), email, name: cleanText(meta.full_name || meta.name, 80) };
+}
+
 // ------------------------------------------------------------------ HTTP helpers
 export function json(status, body, extraHeaders) {
   return new Response(JSON.stringify(body), {
@@ -175,7 +195,7 @@ export function normKey(k) {
 }
 
 // One licence record, stored at "lic/<KEY>".
-export function newLicence({ sku, revit, tool, email, name, company, source, paymentId, orderId }) {
+export function newLicence({ sku, revit, tool, email, name, company, source, paymentId, orderId, userId }) {
   const p = product(sku);
   if (!p) throw new Error('Unknown product ' + sku);
   const now = new Date();
@@ -203,6 +223,7 @@ export function newLicence({ sku, revit, tool, email, name, company, source, pay
     source: source || 'shop',
     paymentId: paymentId || '',
     orderId: orderId || '',
+    userId: userId || '',
   };
 }
 

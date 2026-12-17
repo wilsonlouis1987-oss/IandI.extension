@@ -14,6 +14,7 @@
     "make-owner-file": "node scripts/make-owner-file.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
