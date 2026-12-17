@@ -43,6 +43,17 @@ export function supabaseStore({ url, key, fetch: fetchFn = (...a) => fetch(...a)
         body: JSON.stringify({ key: k, value, updated_at: new Date().toISOString() }),
       });
     },
+    // Insert only: the primary key refuses a key that exists (409), so of two racing requests one wins.
+    async claim(k, value) {
+      const res = await fetchFn(base, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'return=minimal' },
+        body: JSON.stringify({ key: k, value, updated_at: new Date().toISOString() }),
+      });
+      if (res.status === 409) return false;
+      if (!res.ok) throw new Error('Supabase ' + res.status + ': ' + (await res.text()).slice(0, 200));
+      return true;
+    },
     async list({ prefix }) {
       const blobs = [];
       const pageSize = 1000;
@@ -111,6 +122,11 @@ export async function getJSON(key) {
 export async function putJSON(key, value) {
   const s = await store();
   await s.setJSON(key, value);
+}
+// Saves value only if key is new: true for the one request that saved it, false when the key existed.
+export async function claimJSON(key, value) {
+  const s = await store();
+  return s.claim(key, value);
 }
 export async function listKeys(prefix) {
   const s = await store();

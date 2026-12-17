@@ -9,6 +9,7 @@ import admin from '../lib/server/handlers/admin.js';
 import catalog from '../lib/server/handlers/catalog.js';
 import contact from '../lib/server/handlers/contact.js';
 import enquiry from '../lib/server/handlers/enquiry.js';
+import { CATALOG } from '../lib/server/catalog.js';
 
 // ---- fake storage
 const mem = new Map();
@@ -18,6 +19,11 @@ setStore({
   },
   async setJSON(k, v) {
     mem.set(k, JSON.stringify(v));
+  },
+  async claim(k, v) {
+    if (mem.has(k)) return false;
+    mem.set(k, JSON.stringify(v));
+    return true;
   },
   async list({ prefix }) {
     return { blobs: [...mem.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) };
@@ -52,13 +58,17 @@ const BUYER = { authorization: 'Bearer tok-buyer' };
 // ---- fake fetch
 const mails = [];
 let lastOrder;
+const orders = new Map();
 globalThis.fetch = async (url, opt = {}) => {
   if (url === 'https://api.razorpay.com/v1/orders') {
-    lastOrder = Object.assign({ id: 'order_' + Date.now() }, JSON.parse(opt.body));
+    lastOrder = Object.assign({ id: 'order_' + (orders.size + 1) }, JSON.parse(opt.body));
+    orders.set(lastOrder.id, lastOrder);
     return new Response(JSON.stringify(lastOrder), { status: 200 });
   }
-  if (url.startsWith('https://api.razorpay.com/v1/orders/'))
-    return new Response(JSON.stringify(lastOrder), { status: 200 });
+  if (url.startsWith('https://api.razorpay.com/v1/orders/')) {
+    const o = orders.get(decodeURIComponent(url.split('/').pop()));
+    return o ? Response.json(o) : new Response('{"error":"not found"}', { status: 404 });
+  }
   if (url === 'https://api.resend.com/emails') {
     mails.push(JSON.parse(opt.body));
     return new Response('{"id":"m1"}', { status: 200 });
@@ -151,7 +161,8 @@ const event = JSON.stringify({
         amount: 1499900,
         currency: 'INR',
         email: 'buyer@firm.in',
-        notes: {},
+        // set by the buyer's browser, so it can be anything: never used
+        notes: { sku: 'TOOL', tool: 'A00', revit: '2027', email: 'thief@evil.in' },
       },
     },
   },
@@ -170,28 +181,84 @@ const key = mails[0].text.match(/IIBT-[A-Z0-9-]+/)[0];
 console.log('key emailed:', key, 'to', mails[0].to[0]);
 const dl = 'https://store.i-and-i-bim.com/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe';
 assert.ok(mails[0].text.includes(dl) && mails[0].html.includes('href="' + dl + '"'), 'licence email links the installer');
-assert.equal(JSON.parse(mem.get('lic/' + key)).userId, 'user-1', 'licence linked to the Google account');
-
-// underpaid payment is not licensed
-const low = JSON.stringify({
-  event: 'payment.captured',
-  payload: {
-    payment: {
-      entity: {
-        id: 'pay_low',
-        amount: 100,
-        currency: 'INR',
-        notes: { sku: 'PRO', email: 'a@b.in', revit: '2026' },
-      },
-    },
-  },
-});
-r = await J(
-  await post(webhook, low, {
-    'x-razorpay-signature': crypto.createHmac('sha256', 'whsec').update(low).digest('hex'),
-  }),
+const lic1 = JSON.parse(mem.get('lic/' + key));
+assert.equal(lic1.userId, 'user-1', 'licence linked to the Google account');
+assert.deepEqual(
+  [lic1.sku, lic1.revit, lic1.email, lic1.tools.length],
+  ['PRO', '2026', 'buyer@firm.in', 0],
+  "the browser's payment notes are ignored: what was bought comes from the order",
 );
+assert.equal(mails[0].to[0], 'buyer@firm.in');
+
+// webhook edge cases. hook() sends a signed event; paid() is a captured payment of a whole order.
+const hook = async (ev) => {
+  const s = JSON.stringify(ev);
+  return J(await post(webhook, s, { 'x-razorpay-signature': crypto.createHmac('sha256', 'whsec').update(s).digest('hex') }));
+};
+const paid = (id, o, extra = {}) => ({
+  event: 'payment.captured',
+  payload: { payment: { entity: { id, order_id: o.id, amount: o.amount, currency: o.currency, notes: {}, ...extra } } },
+});
+const licsFor = (payId) => [...mem.keys()].filter((k) => k.startsWith('lic/') && JSON.parse(mem.get(k)).paymentId === payId);
+const newOrder = async (b) => {
+  const res = await J(await post(createOrder, b, BUYER));
+  assert.equal(res.status, 200);
+  return orders.get(res.body.order_id);
+};
+
+// underpaid, wrong currency, no order: logged, no licence
+const o2 = await newOrder({ sku: 'PRO', revit: '2026' });
+r = await hook(paid('pay_low', o2, { amount: 100 }));
 assert.equal(r.body.ok, false);
+assert.match(JSON.parse(mem.get('problem/pay_low')).reason, /below the order/);
+r = await hook(paid('pay_usd', o2, { currency: 'USD' }));
+assert.equal(r.body.ok, false, 'paid in another currency than the order');
+r = await hook(paid('pay_noorder', { id: undefined, amount: 1499900, currency: 'INR' }));
+assert.equal(r.body.ok, false);
+assert.equal(licsFor('pay_low').length + licsFor('pay_usd').length + licsFor('pay_noorder').length, 0);
+
+// the price changes after the order was made (e.g. launch price ends): the buyer still gets the licence
+CATALOG.PRO.inr = 1999900;
+r = await hook(paid('pay_old_price', o2));
+CATALOG.PRO.inr = 1499900;
+assert.equal(r.body.ok, true, 'paid the price of the order');
+assert.equal(licsFor('pay_old_price').length, 1);
+
+// a second payment on the same order: no second licence, logged for a refund
+r = await hook(paid('pay_second', o2));
+assert.equal(r.body.ok, false);
+assert.equal(licsFor('pay_second').length, 0);
+assert.match(JSON.parse(mem.get('problem/dup-pay_second')).reason, /second payment.*refund/);
+
+// Razorpay sends the same event twice at the same moment: one licence, one email
+const o3 = await newOrder({ sku: 'PACK_E', revit: '2026', currency: 'USD' });
+const mailsBeforeRace = mails.length;
+const race = await Promise.all([hook(paid('pay_race', o3)), hook(paid('pay_race', o3))]);
+assert.ok(race.some((x) => x.status === 200 && x.body.ok));
+assert.ok(race.every((x) => x.status === 200 || x.status === 409), 'the other one: done already, or "send again later"');
+assert.equal(licsFor('pay_race').length, 1, 'one licence for one payment');
+assert.equal(mails.length, mailsBeforeRace + 1, 'one email');
+r = await hook(paid('pay_race', o3));
+assert.equal(r.body.repeat, true, "Razorpay's later resend: already done");
+
+// an earlier attempt claimed the order and stopped before saving the licence: a later resend finishes it
+const o4 = await newOrder({ sku: 'PACK_C', revit: '2025' });
+const claimed = { payment: 'pay_crash', key: 'IIBT-CRASH-00000-00000-00000', at: new Date().toISOString() };
+mem.set('order/' + o4.id, JSON.stringify(claimed));
+r = await hook(paid('pay_crash', o4));
+assert.equal(r.status, 409, 'claimed seconds ago: maybe still running, so wait');
+mem.set('order/' + o4.id, JSON.stringify({ ...claimed, at: '2026-12-17T00:00:00Z' }));
+r = await hook(paid('pay_crash', o4));
+assert.equal(r.body.ok, true);
+assert.equal(JSON.parse(mem.get('lic/IIBT-CRASH-00000-00000-00000')).sku, 'PACK_C', 'licence saved with the claimed key');
+
+// Razorpay cannot be reached for the order: not 2xx, so Razorpay sends the event again later
+const fetchOk = globalThis.fetch;
+globalThis.fetch = async (u, o) => (String(u).includes('/v1/orders/') ? new Response('', { status: 503 }) : fetchOk(u, o));
+r = await hook(paid('pay_later', o4));
+globalThis.fetch = fetchOk;
+assert.equal(r.status, 502);
+assert.equal(mem.has('pay/pay_later'), false, 'nothing saved, so the retry starts clean');
 
 // 4 activation, offline signature check, seats, wrong Revit, deactivate
 const m1 = 'a'.repeat(64),
@@ -242,6 +309,7 @@ r = await J(await post(admin, { action: 'list' }, { 'x-admin-token': 'short' }))
 assert.equal(r.status, 500);
 assert.match(r.body.error, /shorter than 16/, 'too-short setting is reported, not wrong password');
 process.env.ADMIN_TOKEN = 'a-very-long-admin-password';
+const mailsBeforeAdmin = mails.length;
 r = await J(
   await post(
     admin,
@@ -258,18 +326,19 @@ r = await J(
 );
 assert.equal(r.status, 200);
 assert.equal(r.body.licence.seats, 10);
-assert.equal(mails.length, 2);
+assert.equal(mails.length, mailsBeforeAdmin + 1);
 r = await J(await post(admin, { action: 'create', sku: 'YEAR', email: 'y@y.in' }, A));
 assert.equal(r.body.licence.revit, '*');
 assert.ok(r.body.licence.expires);
 r = await J(await post(admin, { action: 'list' }, A));
-assert.equal(r.body.licences.length, 3);
+assert.equal(r.body.licences.length, [...mem.keys()].filter((k) => k.startsWith('lic/')).length, 'every licence');
 r = await J(await post(admin, { action: 'revoke', key }, A));
 assert.equal(r.body.licence.status, 'revoked');
 r = await J(await post(licence, { action: 'refresh', key, machine: m1, revit: '2026' }));
 assert.equal(r.status, 403, 'cancelled key stops');
 r = await J(await post(admin, { action: 'problems' }, A));
-assert.equal(r.body.problems.length, 1, 'underpaid payment logged');
+assert.equal(r.body.problems.length, 4, 'underpaid, wrong currency, no order, second payment');
+assert.match(JSON.stringify(r.body.problems), /below the order.*refund it|refund it.*below the order/s);
 
 // 6 trial registered on the server: same start date however often it is asked for
 const tm = 'd'.repeat(64);
@@ -372,9 +441,14 @@ function fakeSupabase() {
     seen.push({ method: init.method || 'GET', path: u.pathname, h });
     assert.equal(u.pathname, '/rest/v1/iilicence_records');
     if ((init.method || 'GET') === 'POST') {
-      assert.ok(String(h.Prefer).includes('resolution=merge-duplicates'), 'upsert');
-      assert.equal(u.searchParams.get('on_conflict'), 'key');
       const b = JSON.parse(init.body);
+      if (!String(h.Prefer).includes('resolution=merge-duplicates')) {
+        // plain insert: the primary key refuses an existing key, as Postgres does
+        if (rows.has(b.key)) return Response.json({ code: '23505' }, { status: 409 });
+        rows.set(b.key, b.value);
+        return new Response(null, { status: 201 });
+      }
+      assert.equal(u.searchParams.get('on_conflict'), 'key', 'upsert');
       rows.set(b.key, b.value);
       return new Response(null, { status: 201 });
     }
@@ -398,6 +472,9 @@ await sb.setJSON('lic/A', { key: 'A' });
 await sb.setJSON('lic/A', { key: 'A', status: 'revoked' }); // same key again = update
 assert.deepEqual(await sb.get('lic/A'), { key: 'A', status: 'revoked' });
 assert.equal(await sb.get('lic/none'), null);
+assert.equal(await sb.claim('order/1', { payment: 'p1' }), true, 'claim a new key');
+assert.equal(await sb.claim('order/1', { payment: 'p2' }), false, 'a second claim is refused');
+assert.deepEqual(await sb.get('order/1'), { payment: 'p1' }, 'and changes nothing');
 assert.equal(fsb.seen[0].h.apikey, 'sb_secret_test');
 assert.equal(fsb.seen[0].h.Authorization, undefined, 'new secret keys go in apikey only');
 for (let i = 0; i < 2005; i++) await sb.setJSON('trial/' + String(i).padStart(4, '0'), { i });

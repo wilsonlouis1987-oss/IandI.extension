@@ -164,7 +164,7 @@ export default function Checkout() {
         description: o.product,
         prefill: { email: o.email, name: o.name },
         readonly: { email: true },
-        notes: { sku: body.sku, revit: body.revit, tool: body.tool, email: o.email },
+        // No notes here: the order made on the server carries what was bought (see razorpay-webhook.js).
         theme: { color: '#D8AD58' },
         handler: (resp) => setDone({ email: o.email, paymentId: resp.razorpay_payment_id }),
         modal: {
