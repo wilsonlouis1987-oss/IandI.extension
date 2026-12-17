@@ -2,7 +2,7 @@
 // the trial download, the single-user licence (All Access Pro) and the office licence.
 // A version is on sale when it is in REVIT_VERSIONS (lib/server/catalog.js); the others show "Coming soon".
 // Prices come from the same catalogue the checkout charges, so the page and the payment always agree.
-import { CATALOG, REVIT_VERSIONS } from '@/lib/server/catalog';
+import { CATALOG, REVIT_VERSIONS, INSTALLER } from '@/lib/server/catalog';
 
 const VERSIONS = [
   { year: '2027', tag: 'Beta' },
@@ -13,8 +13,8 @@ const VERSIONS = [
   { year: '2022', tag: 'Soon' },
   { year: '2021', tag: 'Soon' },
 ];
-const INSTALLER = '/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe';
 const PRO_REGULAR_USD = 24900; // shown struck through next to the launch price
+const PRO_REGULAR_INR = 1999900;
 const PRO = CATALOG.PRO;
 const OFFICE = CATALOG.OFFICE;
 const ENT = CATALOG.ENT;
@@ -138,12 +138,13 @@ function Version({ label, v, children }) {
   );
 }
 
-function Price({ main, was, india }) {
+function Price({ main, was, india, indiaWas }) {
   return (
     <span style={{ textAlign: 'right', lineHeight: '1.25', whiteSpace: 'nowrap' }}>
       {was && <s style={{ fontSize: '12px', color: '#4A5568', marginRight: '4px' }}>{was}</s>}
       <b style={{ fontSize: '16px' }}>{main}</b>
       <br />
+      {indiaWas && <s style={{ fontSize: '12px', color: '#4A5568', marginRight: '4px' }}>{indiaWas}</s>}
       <span style={{ fontSize: '12px', color: '#8A6414', fontWeight: '600' }}>{india} in India</span>
     </span>
   );
@@ -177,11 +178,16 @@ export default function Download() {
         kicker="MOST POPULAR"
         title="All Access Pro · Single User"
         subtitle={`One user, on up to ${PRO.seats} of their computers`}
-        note="One-time payment for the Revit version you buy, with free updates for that version. Buy Now opens the secure Razorpay checkout; your key arrives by email."
+        note="One-time payment for the Revit version you buy, with free updates for that version. Launch price for the first 3 months. Buy Now opens the secure Razorpay checkout; your key arrives by email."
       >
         {VERSIONS.map((v) => (
           <Version key={v.year} label="Licence for" v={v}>
-            <Price main={usd(PRO.usd)} was={usd(PRO_REGULAR_USD)} india={inr(PRO.inr)} />
+            <Price
+              main={usd(PRO.usd)}
+              was={usd(PRO_REGULAR_USD)}
+              india={inr(PRO.inr)}
+              indiaWas={inr(PRO_REGULAR_INR)}
+            />
             <a href={buyLink('PRO', v.year)} style={goldButton}>
               Buy Now
             </a>

@@ -2,7 +2,7 @@
 // Header: Authorization: Bearer <Supabase session token> (the customer signed in with Google).
 // Makes a Razorpay order at the catalogue price (the browser never sets the price). The licence goes to the
 // signed-in customer's Google email, and the order carries their account id.
-import { product, REVIT_VERSIONS } from '../catalog.js';
+import { CATALOG, product, REVIT_VERSIONS } from '../catalog.js';
 import { json, readJSON, cleanText, env, razorpayAuth, signedInUser } from '../core.js';
 
 export default async (req) => {
@@ -30,6 +30,11 @@ export default async (req) => {
 
   const tool = sku === 'TOOL' ? cleanText(b.tool, 40) : '';
   if (sku === 'TOOL' && !tool) return json(400, { error: 'Please choose the tool' });
+  // A tool sold on its own at its own price (e.g. BEP $49) cannot be bought as "any other single tool".
+  const own = Object.values(CATALOG).find(
+    (x) => sku === 'TOOL' && x.tools.length === 1 && x.tools[0].toUpperCase() === tool.toUpperCase(),
+  );
+  if (own) return json(400, { error: `${tool} has its own price: choose "${own.name}" in the product list` });
 
   const currency = b.currency === 'USD' ? 'USD' : 'INR';
   const amount = currency === 'USD' ? p.usd : p.inr;

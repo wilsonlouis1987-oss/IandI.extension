@@ -102,6 +102,15 @@ authDown = false;
 assert.equal(r.status, 502, 'Supabase down is not "not signed in"');
 r = await J(await post(createOrder, { sku: 'PRO', revit: '2024' }, BUYER));
 assert.equal(r.status, 200, 'Revit 2024 on sale');
+// tools with their own price: sold at that price, and not as "any other single tool" at $19
+r = await J(await post(createOrder, { sku: 'TOOL_BEP', revit: '2026', currency: 'USD' }, BUYER));
+assert.equal(r.status, 200);
+assert.equal(r.body.amount, 4900, 'BEP tool $49');
+r = await J(await post(createOrder, { sku: 'TOOL', revit: '2026', tool: 'a00' }, BUYER));
+assert.equal(r.status, 400, 'A00 not sold as a $19 single tool');
+assert.ok(r.body.error.includes('BEP tool'));
+r = await J(await post(createOrder, { sku: 'TOOL', revit: '2026', tool: 'B14', currency: 'USD' }, BUYER));
+assert.equal(r.body.amount, 1900, 'any other tool $19');
 r = await J(
   await post(
     createOrder,
@@ -159,6 +168,8 @@ assert.equal(r.body.repeat, true, 'same payment twice = one key');
 assert.equal(mails.length, 1);
 const key = mails[0].text.match(/IIBT-[A-Z0-9-]+/)[0];
 console.log('key emailed:', key, 'to', mails[0].to[0]);
+const dl = 'https://store.i-and-i-bim.com/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe';
+assert.ok(mails[0].text.includes(dl) && mails[0].html.includes('href="' + dl + '"'), 'licence email links the installer');
 assert.equal(JSON.parse(mem.get('lic/' + key)).userId, 'user-1', 'licence linked to the Google account');
 
 // underpaid payment is not licensed

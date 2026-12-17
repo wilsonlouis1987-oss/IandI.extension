@@ -50,7 +50,7 @@ export const CATALOG = {
     usd: 399900,
   },
   PACK_A: {
-    name: 'Pack A - Setup & Standards',
+    name: 'Pack A - Setup, BEP & Views',
     groups: 'A',
     tools: [],
     seats: 2,
@@ -119,9 +119,40 @@ export const CATALOG = {
     inr: 549900,
     usd: 6900,
   },
-  // Single tools: SKU "TOOL" plus the tool code chosen at checkout (any code in the tool list).
+  // Single tools with a price of their own. create-order refuses their codes under TOOL below.
+  TOOL_BEP: {
+    name: 'BEP tool (A00)',
+    groups: '',
+    tools: ['A00'],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 399900,
+    usd: 4900,
+  },
+  TOOL_FOLDER: {
+    name: 'Folder System',
+    groups: '',
+    tools: ['Folder Structure'],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 299900,
+    usd: 2900,
+  },
+  TOOL_VIEWS: {
+    name: 'View Discipline (A10)',
+    groups: '',
+    tools: ['A10'],
+    seats: 2,
+    years: 0,
+    perVersion: true,
+    inr: 199900,
+    usd: 2200,
+  },
+  // Any other single tool: SKU "TOOL" plus the tool code chosen at checkout (any code in the tool list).
   TOOL: {
-    name: 'Single tool',
+    name: 'Any other single tool',
     groups: '',
     tools: [],
     seats: 2,
@@ -136,6 +167,9 @@ export const CATALOG = {
 export const TRIAL_TOOLS = ['A02', 'A07', 'B01', 'B12', 'B15', 'B16', 'B22', 'C03', 'D09', 'D13'];
 
 export const REVIT_VERSIONS = ['2024', '2025', '2026', '2027'];
+
+// The Revit extension installer, served by the store. Used by the Download buttons and the licence email.
+export const INSTALLER = '/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe';
 
 export function product(sku) {
   return Object.prototype.hasOwnProperty.call(CATALOG, sku) ? CATALOG[sku] : null;

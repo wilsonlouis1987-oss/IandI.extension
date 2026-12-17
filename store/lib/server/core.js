@@ -1,7 +1,7 @@
 // Moved from netlify/functions/lib/core.mjs of the handover. Used by the API routes in app/api/.
 // I&I BIM Tools licence server - shared code for every function.
 import crypto from 'node:crypto';
-import { product } from './catalog.js';
+import { product, INSTALLER } from './catalog.js';
 
 // ------------------------------------------------------------------ settings (environment variables, set in the Vercel project)
 export function env(name, fallback) {
@@ -295,7 +295,9 @@ export async function sendKeyEmail(lic) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { skipped: true };
   const from = env('MAIL_FROM', 'I&I BIM Tools <licence@i-and-i-bim.com>');
-  const store = env('SHOP_URL', '');
+  const store = env('SHOP_URL', 'https://store.i-and-i-bim.com').trim().replace(/\/+$/, '');
+  // A link, not an attachment: Gmail and most company mail servers block .exe attachments.
+  const download = store + INSTALLER;
   const ver = lic.revit === '*' ? 'every supported Revit version' : 'Revit ' + lic.revit;
   const until = lic.expires
     ? 'Valid until ' + lic.expires.slice(0, 10) + '.'
@@ -308,11 +310,13 @@ export async function sendKeyEmail(lic) {
     '',
     'For: ' + ver + '. Computers: up to ' + lic.seats + '. ' + until,
     '',
-    'To activate: in Revit open the I&I BIM Tools tab, click Licence, paste the key and click Activate.',
+    '1. Install: download the I&I BIM Tools installer and run it. It needs pyRevit (free) in Revit.',
+    '    ' + download,
+    '2. Activate: in Revit open the I&I BIM Tools tab, click Licence, paste the key and click Activate.',
     'Moving to a new computer? Click Licence > Deactivate on the old one first.',
     '',
     'Keep this email: it is your proof of purchase.',
-    store ? 'Downloads and help: ' + store : '',
+    'Help: ' + store,
     '',
     'I&I BIM Engineering Consultant, Kochi',
   ].join('\n');
@@ -332,10 +336,14 @@ export async function sendKeyEmail(lic) {
     '. ' +
     esc(until) +
     '</p>' +
-    '<p><b>To activate:</b> in Revit open the I&amp;I BIM Tools tab, click <b>Licence</b>, paste the key and click <b>Activate</b>.<br>' +
+    '<p><b>1. Install:</b> download the installer and run it. It needs pyRevit (free) in Revit.</p>' +
+    '<p><a href="' +
+    esc(download) +
+    '" style="display:inline-block;background:#0E1A2B;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:8px">Download I&amp;I BIM Tools</a></p>' +
+    '<p><b>2. Activate:</b> in Revit open the I&amp;I BIM Tools tab, click <b>Licence</b>, paste the key and click <b>Activate</b>.<br>' +
     'Moving to a new computer? Click Licence &gt; Deactivate on the old one first.</p>' +
     '<p>Keep this email: it is your proof of purchase.</p>' +
-    (store ? '<p>Downloads and help: <a href="' + esc(store) + '">' + esc(store) + '</a></p>' : '') +
+    '<p>Help: <a href="' + esc(store) + '">' + esc(store) + '</a></p>' +
     '<p style="color:#4A5568">I&amp;I BIM Engineering Consultant, Kochi</p></div>';
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
