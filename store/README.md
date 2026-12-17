@@ -15,6 +15,7 @@ licence server the Revit **Licence** button talks to, and the owner's admin page
 | `POST /api/licence` | Activate / refresh / deactivate / trial (called by Revit) | `lib/server/handlers/licence.js` |
 | `POST /api/admin` | Admin actions | `lib/server/handlers/admin.js` |
 | `POST /api/contact` | Contact form → email to `CONTACT_TO` (Reply-To = customer) | `lib/server/handlers/contact.js` |
+| `POST /api/enquiry` | Enquiry form on i-and-i-bim.com → row in Supabase table `enquiries` (+ email to `CONTACT_TO` when Resend is set up) | `lib/server/handlers/enquiry.js` |
 
 - **Prices and products:** `lib/server/catalog.js` only (INR in paise, USD in cents). Prices written on the store page are
   display text, so change both together.
@@ -24,6 +25,11 @@ licence server the Revit **Licence** button talks to, and the owner's admin page
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (or the older `SUPABASE_SERVICE_ROLE_KEY`). The table is locked with row
   level security, so the public (anon) key cannot read it.
 - **Contact form:** `components/store/ContactForm.jsx` posts to `/api/contact`, which emails you through Resend.
+- **Website enquiries:** the enquiry form on the company website (`lib/home/projects.js` at the repository root) posts
+  to `/api/enquiry`, which saves each one in the Supabase table `enquiries` (also made by `supabase/schema.sql`; see
+  them in Supabase → *Table Editor* → `enquiries`). Only `https://i-and-i-bim.com` and `https://www.i-and-i-bim.com`
+  may send; `ENQUIRY_ORIGINS` (comma-separated) adds more, such as `http://localhost:3000` while working on the site.
+  If saving fails, the website shows the enquiry for the visitor to copy and email instead.
 
 ## Work on it
 
@@ -50,7 +56,8 @@ Supabase ones. `npx vercel env pull .env.local` copies them from the Vercel proj
 3. **Database:** in the project → *Storage* → *Create Database* → **Supabase** → create it and connect it to the
    project; Vercel adds `SUPABASE_URL` and the keys for you. (A Supabase project made on supabase.com works too: add
    `SUPABASE_URL` and `SUPABASE_SECRET_KEY` yourself.) Then open it in Supabase → *SQL Editor* → *New query*, paste
-   `supabase/schema.sql` and click **Run**: it makes the licence table.
+   `supabase/schema.sql` and click **Run**: it makes the licence table and the website enquiries table. Running it
+   again is safe.
 4. **Environment variables** (project → *Settings* → *Environment Variables*):
 
    | Name | Value |
@@ -59,7 +66,7 @@ Supabase ones. `npx vercel env pull .env.local` copies them from the Vercel proj
    | `RAZORPAY_WEBHOOK_SECRET` | Any long random text; enter the same text in the Razorpay webhook |
    | `LICENCE_PRIVATE_KEY` | The single line in `LICENCE_PRIVATE_KEY.txt` from step 1 |
    | `RESEND_API_KEY`, `MAIL_FROM` | Resend API key, and a sender on a domain verified in Resend |
-   | `CONTACT_TO` | Where contact-form messages go (one address, or several separated by commas) |
+   | `CONTACT_TO` | Where contact-form messages and website enquiries go (one address, or several separated by commas) |
    | `ADMIN_TOKEN` | Your admin password (16 or more characters) |
    | `SHOP_URL` | `https://store.i-and-i-bim.com` |
 

@@ -98,25 +98,29 @@ export default function Contact() {
               required
             />
           </div>
+          <div className="hp" aria-hidden="true">
+            <label htmlFor="hp">Leave this empty</label>
+            <input id="hp" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
           <div className="f full">
             <span className="err" id="er" role="alert" />
             <div className="cta">
-              <button className="btn" type="submit">
-                Prepare enquiry
+              <button className="btn" type="submit" id="sb">
+                Send enquiry
               </button>
             </div>
           </div>
           <div className="done" id="dn" aria-live="polite">
-            <h3>Your enquiry is ready</h3>
-            <p style={{ fontSize: '14px', color: 'var(--mute)' }}>
+            <h3 id="dh">Your enquiry is ready</h3>
+            <p id="dp" style={{ fontSize: '14px', color: 'var(--mute)' }}>
               Copy it and email it to info@i-and-i-bim.com, or call to talk it through.
             </p>
             <pre id="tx" />
             <div className="cta">
-              <button className="btn" type="button" id="cp">
+              <button className="btn fb" type="button" id="cp">
                 Copy enquiry
               </button>
-              <a className="btn ghost" href="mailto:info@i-and-i-bim.com?subject=Project%20enquiry">
+              <a className="btn ghost fb" href="mailto:info@i-and-i-bim.com?subject=Project%20enquiry">
                 Email info@i-and-i-bim.com
               </a>
               <a className="btn ghost" href="tel:+919526004440">

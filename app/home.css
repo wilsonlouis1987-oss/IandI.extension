@@ -1123,6 +1123,22 @@ textarea::placeholder {
   color: var(--mute);
   overflow-wrap: anywhere;
 }
+/* Enquiry sent: the copy and email buttons are only for when sending failed. */
+.done.sent .fb {
+  display: none;
+}
+#fm button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+/* Spam trap: hidden from people, filled in only by bots. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 /* footer */
 footer {
   border-top: 1px solid var(--line);

@@ -1,13 +1,14 @@
 // Offline test of the whole flow with fake Razorpay / Resend / storage:  npm test
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-import { setStore, signedOwner, supabaseStore } from '../lib/server/core.js';
+import { setStore, signedOwner, supabaseStore, setInserter, supabaseInserter } from '../lib/server/core.js';
 import createOrder from '../lib/server/handlers/create-order.js';
 import webhook from '../lib/server/handlers/razorpay-webhook.js';
 import licence from '../lib/server/handlers/licence.js';
 import admin from '../lib/server/handlers/admin.js';
 import catalog from '../lib/server/handlers/catalog.js';
 import contact from '../lib/server/handlers/contact.js';
+import enquiry from '../lib/server/handlers/enquiry.js';
 
 // ---- fake storage
 const mem = new Map();
@@ -362,5 +363,138 @@ assert.equal(r.status, 200);
 assert.equal(fsb.rows.get('lic/' + sbKey).machines.length, 1);
 r = await J(await post(admin, { action: 'list' }, A));
 assert.equal(r.body.licences.length, 1);
+
+// 10 website enquiries: saved as rows; only from the company website; spam trap; validation; email is extra
+const saved = [];
+let failInsert = false;
+setInserter(async (table, row) => {
+  if (failInsert) throw new Error('Supabase 404: relation "public.enquiries" does not exist');
+  saved.push({ table, row });
+});
+const SITE = { origin: 'https://i-and-i-bim.com' };
+const goodEnquiry = {
+  name: ' Anu ',
+  contact: 'Anu@Firm.in',
+  company: 'Firm',
+  service: 'MEP coordination',
+  project: 'Office, Kochi',
+  message: 'Need clash detection\nfor 3 floors <b>',
+  page: 'https://i-and-i-bim.com/#contact',
+  website: '',
+};
+let res = await post(enquiry, goodEnquiry, SITE);
+assert.equal(res.status, 200);
+assert.equal(res.headers.get('access-control-allow-origin'), 'https://i-and-i-bim.com');
+assert.equal(saved.length, 1);
+assert.equal(saved[0].table, 'enquiries');
+assert.deepEqual(saved[0].row, {
+  name: 'Anu',
+  contact: 'Anu@Firm.in',
+  company: 'Firm',
+  service: 'MEP coordination',
+  project: 'Office, Kochi',
+  message: 'Need clash detection\nfor 3 floors  b',
+  page: 'https://i-and-i-bim.com/#contact',
+});
+// optional fields left empty are saved as empty (null), not as ""
+await post(
+  enquiry,
+  { name: 'B', contact: '9526004440', message: 'Hi' },
+  { origin: 'https://www.i-and-i-bim.com' },
+);
+assert.deepEqual(saved[1].row, {
+  name: 'B',
+  contact: '9526004440',
+  company: null,
+  service: null,
+  project: null,
+  message: 'Hi',
+  page: null,
+});
+// the browser's cross-site check before the POST
+res = await enquiry(new Request('https://x/api/enquiry', { method: 'OPTIONS', headers: SITE }));
+assert.equal(res.status, 204);
+assert.equal(res.headers.get('access-control-allow-origin'), 'https://i-and-i-bim.com');
+assert.match(res.headers.get('access-control-allow-headers'), /content-type/);
+// other sites, and requests with no site at all, are refused and nothing is saved
+for (const h of [{ origin: 'https://evil.example' }, {}]) {
+  res = await post(enquiry, goodEnquiry, h);
+  assert.equal(res.status, 403);
+  assert.equal(res.headers.get('access-control-allow-origin'), null);
+}
+res = await enquiry(
+  new Request('https://x/api/enquiry', { method: 'OPTIONS', headers: { origin: 'https://evil.example' } }),
+);
+assert.equal(res.status, 403);
+process.env.ENQUIRY_ORIGINS = 'http://localhost:3000';
+assert.equal(
+  (await post(enquiry, goodEnquiry, { origin: 'http://localhost:3000' })).status,
+  200,
+  'extra origin',
+);
+delete process.env.ENQUIRY_ORIGINS;
+assert.equal(saved.length, 3);
+// spam trap and missing fields: nothing saved
+assert.equal((await post(enquiry, { ...goodEnquiry, website: 'http://spam' }, SITE)).status, 200);
+for (const miss of ['name', 'contact', 'message'])
+  assert.equal((await post(enquiry, { ...goodEnquiry, [miss]: '  ' }, SITE)).status, 400, 'needs ' + miss);
+assert.equal((await post(enquiry, 'not json', SITE)).status, 400);
+assert.equal(saved.length, 3);
+// email to the team when Resend is set up, with Reply-To only when the contact is an email address
+process.env.CONTACT_TO = 'info@i-and-i-bim.com, owner@i-and-i-bim.com';
+const mailsBefore = mails.length;
+await post(enquiry, goodEnquiry, SITE);
+let em = mails[mails.length - 1];
+assert.equal(mails.length, mailsBefore + 1);
+assert.deepEqual(em.to, ['info@i-and-i-bim.com', 'owner@i-and-i-bim.com']);
+assert.equal(em.reply_to, 'anu@firm.in');
+assert.ok(em.subject.includes('MEP coordination') && em.text.includes('Need clash detection\nfor 3 floors'));
+await post(enquiry, { ...goodEnquiry, contact: '+91 95260 04440' }, SITE);
+assert.equal(mails[mails.length - 1].reply_to, undefined, 'phone number: no Reply-To');
+// a refused email does not fail the enquiry: it is already saved
+const realFetch = globalThis.fetch;
+globalThis.fetch = async () => new Response('domain not verified', { status: 403 });
+res = await post(enquiry, goodEnquiry, SITE);
+globalThis.fetch = realFetch;
+assert.equal(res.status, 200);
+assert.equal(saved.length, 6);
+delete process.env.CONTACT_TO;
+// no email when Resend is not set up; the row is still saved
+const mailsNow = mails.length;
+assert.equal((await post(enquiry, goodEnquiry, SITE)).status, 200);
+assert.equal(mails.length, mailsNow);
+assert.equal(saved.length, 7);
+// Supabase down or the table missing: the visitor is told it was not saved
+failInsert = true;
+res = await post(enquiry, goodEnquiry, SITE);
+assert.equal(res.status, 502);
+assert.equal(
+  res.headers.get('access-control-allow-origin'),
+  'https://i-and-i-bim.com',
+  'site can read the error',
+);
+failInsert = false;
+// the real inserter: one POST to /rest/v1/enquiries with the secret key
+const sentRows = [];
+const ins = supabaseInserter({
+  url: 'https://abc.supabase.co/',
+  key: 'sb_secret_test',
+  fetch: async (url, init) => {
+    sentRows.push({ url, init });
+    return new Response(null, { status: 201 });
+  },
+});
+await ins('enquiries', { name: 'A' });
+assert.equal(sentRows[0].url, 'https://abc.supabase.co/rest/v1/enquiries');
+assert.equal(sentRows[0].init.method, 'POST');
+assert.equal(sentRows[0].init.headers.apikey, 'sb_secret_test');
+assert.equal(sentRows[0].init.headers.Prefer, 'return=minimal');
+assert.deepEqual(JSON.parse(sentRows[0].init.body), { name: 'A' });
+const badIns = supabaseInserter({
+  url: 'https://abc.supabase.co',
+  key: 'k',
+  fetch: async () => new Response('{"message":"relation does not exist"}', { status: 404 }),
+});
+await assert.rejects(badIns('enquiries', {}), /Supabase 404/);
 
 console.log('ALL SERVER TESTS PASSED');

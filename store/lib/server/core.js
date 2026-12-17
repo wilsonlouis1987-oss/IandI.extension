@@ -24,10 +24,8 @@ export function setStore(s) {
   _store = s;
 }
 export function supabaseStore({ url, key, fetch: fetchFn = (...a) => fetch(...a) }) {
-  const base = String(url).replace(/\/+$/, '') + '/rest/v1/' + TABLE;
-  const headers = { apikey: key, 'Content-Type': 'application/json' };
-  // Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys go in apikey only.
-  if (String(key).startsWith('eyJ')) headers.Authorization = 'Bearer ' + key;
+  const base = restBase(url) + TABLE;
+  const headers = supabaseHeaders(key);
   async function call(query, init = {}) {
     const res = await fetchFn(base + query, { ...init, headers: { ...headers, ...(init.headers || {}) } });
     if (!res.ok) throw new Error('Supabase ' + res.status + ': ' + (await res.text()).slice(0, 200));
@@ -64,13 +62,46 @@ export function supabaseStore({ url, key, fetch: fetchFn = (...a) => fetch(...a)
     },
   };
 }
-async function store() {
-  if (_store) return _store;
-  _store = supabaseStore({
+function restBase(url) {
+  return String(url).replace(/\/+$/, '') + '/rest/v1/';
+}
+function supabaseHeaders(key) {
+  const headers = { apikey: key, 'Content-Type': 'application/json' };
+  // Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys go in apikey only.
+  if (String(key).startsWith('eyJ')) headers.Authorization = 'Bearer ' + key;
+  return headers;
+}
+function supabaseSettings() {
+  return {
     url: env('SUPABASE_URL', process.env.NEXT_PUBLIC_SUPABASE_URL),
     key: process.env.SUPABASE_SECRET_KEY || env('SUPABASE_SERVICE_ROLE_KEY'),
-  });
+  };
+}
+async function store() {
+  if (_store) return _store;
+  _store = supabaseStore(supabaseSettings());
   return _store;
+}
+
+// Plain tables (not key/value): website enquiries go in table "enquiries", one row each.
+// Tests pass their own inserter through setInserter().
+let _insert = null;
+export function setInserter(fn) {
+  _insert = fn;
+}
+export function supabaseInserter({ url, key, fetch: fetchFn = (...a) => fetch(...a) }) {
+  return async (table, row) => {
+    const res = await fetchFn(restBase(url) + table, {
+      method: 'POST',
+      headers: { ...supabaseHeaders(key), Prefer: 'return=minimal' },
+      body: JSON.stringify(row),
+    });
+    if (!res.ok) throw new Error('Supabase ' + res.status + ': ' + (await res.text()).slice(0, 200));
+  };
+}
+export async function insertRow(table, row) {
+  if (!_insert) _insert = supabaseInserter(supabaseSettings());
+  await _insert(table, row);
 }
 export async function getJSON(key) {
   const s = await store();
@@ -117,6 +148,15 @@ export function cleanText(t, max) {
     .replace(/[\u0000-\u001f<>]/g, ' ')
     .trim()
     .slice(0, max || 120);
+}
+
+export function cleanMessage(t) {
+  // like cleanText, but keeps line breaks; at most 5000 characters
+  return String(t || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0009\u000b-\u001f<>]/g, ' ')
+    .trim()
+    .slice(0, 5000);
 }
 
 // ------------------------------------------------------------------ licence keys
@@ -280,6 +320,29 @@ export async function sendKeyEmail(lic) {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from, to: [lic.email], subject: 'Your I&I BIM Tools licence key', text, html }),
+  });
+  if (!res.ok) throw new Error('Resend ' + res.status + ': ' + (await res.text()).slice(0, 200));
+  return { sent: true };
+}
+// Sends a plain-text email to the team (CONTACT_TO, comma-separated) through Resend.
+// Returns { skipped: true } when Resend or CONTACT_TO is not set up; throws if Resend refuses.
+export async function emailTeam({ subject, text, replyTo }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = String(process.env.CONTACT_TO || '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (!apiKey || !to.length) return { skipped: true };
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env('MAIL_FROM', 'I&I BIM Tools <licence@i-and-i-bim.com>'),
+      to,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+      subject,
+      text,
+    }),
   });
   if (!res.ok) throw new Error('Resend ' + res.status + ': ' + (await res.text()).slice(0, 200));
   return { sent: true };
