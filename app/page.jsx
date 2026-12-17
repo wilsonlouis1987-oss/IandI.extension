@@ -22,7 +22,7 @@ import Services from '@/components/home/Services';
 import Stats from '@/components/home/Stats';
 import Studio from '@/components/home/Studio';
 import Team from '@/components/home/Team';
-import ToolsStore from '@/components/home/ToolsStore';
+import WhyVideoOverlay from '@/components/home/WhyVideoOverlay';
 import HomeScripts from '@/components/home/HomeScripts';
 import { STRUCTURED_DATA } from '@/lib/home/structured-data';
 
@@ -80,7 +80,7 @@ export default function HomePage() {
         <Team />
         <Contact />
       </main>
-      <ToolsStore />
+      <WhyVideoOverlay />
       <ProjectModal />
       <Footer />
       <FloatingCall />
