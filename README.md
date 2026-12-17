@@ -6,6 +6,7 @@ I&I BIM Tools is a pyRevit extension that runs Dynamo automation graphs for Revi
 - **Store, checkout and licence server:** https://store.i-and-i-bim.com/ (Next.js app in [`store/`](store/), hosted on Vercel; setup in [store/README.md](store/README.md))
 - **Revit extension v2.0 source (167 tools + Licence button):** [revit/IandI.extension](revit/IandI.extension/) — installer built by `.github/workflows/build-installer.yml`
 - **Latest installer release:** https://github.com/wilsonlouis1987-oss/IandI.extension/releases/latest
+- **Project status, history and to-do list:** [docs/PROJECT_KNOWLEDGE.md](docs/PROJECT_KNOWLEDGE.md)
 
 ## Website (Next.js)
 
@@ -18,7 +19,7 @@ The company website is a [Next.js](https://nextjs.org/) App Router project expor
 | `app/store/` | `/store.html`: forwards old links to store.i-and-i-bim.com |
 | `components/home/` | One component per page section (header, hero, services, projects, team, contact, footer, ...) |
 | `components/home/HomeScripts.jsx` | Client component that runs the page's interactive scripts once after load |
-| `lib/home/` | The interactive scripts (project gallery and modal, project ring, store, sliders, enquiry form, team cards) and the project data |
+| `lib/home/` | The interactive scripts (project gallery and modal, project ring, sliders, "Why us" video, enquiry form, team cards) and the project data |
 | `public/` | Images and video (`public/media/`), `sitemap.xml` and the Google verification file |
 
 Requires Node.js 20.9 or later.
