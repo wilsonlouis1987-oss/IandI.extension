@@ -54,7 +54,7 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>Can I use it on my laptop and office PC?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            Yes. A single-user licence covers one person on up to [2] computers.
+            Yes. A single-user licence covers one person on up to 2 computers.
           </p>
         </div>
         <div
