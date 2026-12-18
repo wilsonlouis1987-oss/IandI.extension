@@ -15,18 +15,12 @@ export default function Contact() {
             workflow with our team.
           </p>
           <div>
-            <a className="phone" href="tel:+919526004440">
-              <svg aria-hidden="true">
-                <use href="#ic-phone" />
-              </svg>
-              <b>952 600 4440</b>
-            </a>{' '}
-            <a className="phone" href="tel:+918089660777">
+            <span className="phone">
               <svg aria-hidden="true">
                 <use href="#ic-phone" />
               </svg>
               <b>808 966 0777</b>
-            </a>{' '}
+            </span>{' '}
             <a className="phone" href="mailto:info@i-and-i-bim.com">
               <svg aria-hidden="true">
                 <use href="#ic-mail" />
@@ -49,7 +43,7 @@ export default function Contact() {
               <p>
                 I&amp;I BIM Engineering Consultant · Kochi, Kerala
                 <br />
-                <a href="tel:+919526004440">952 600 4440</a> · <a href="tel:+918089660777">808 966 0777</a>
+                808 966 0777
               </p>
             </div>
             <button type="button" className="eqx" id="eqx" aria-label="Close the enquiry form">
@@ -113,7 +107,7 @@ export default function Contact() {
           <div className="done" id="dn" aria-live="polite">
             <h3 id="dh">Your enquiry is ready</h3>
             <p id="dp" style={{ fontSize: '14px', color: 'var(--mute)' }}>
-              Copy it and email it to info@i-and-i-bim.com, or call to talk it through.
+              Copy it and email it to info@i-and-i-bim.com, or call 808 966 0777 to talk it through.
             </p>
             <pre id="tx" />
             <div className="cta">
@@ -122,9 +116,6 @@ export default function Contact() {
               </button>
               <a className="btn ghost fb" href="mailto:info@i-and-i-bim.com?subject=Project%20enquiry">
                 Email info@i-and-i-bim.com
-              </a>
-              <a className="btn ghost" href="tel:+919526004440">
-                Call 952 600 4440
               </a>
             </div>
           </div>

@@ -74,7 +74,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>Contact</h2>
       <p style={p}>
         For questions or complaints about your data: I&amp;I BIM Engineering Consultant, Kochi, Kerala, India.
-        Email <a href="mailto:info@i-and-i-bim.com">info@i-and-i-bim.com</a>, phone +91 952 600 4440.
+        Email <a href="mailto:info@i-and-i-bim.com">info@i-and-i-bim.com</a>, phone +91 808 966 0777.
       </p>
       <p style={p}>When this policy changes, we update this page and the date at the top.</p>
     </LegalPage>

@@ -7,10 +7,7 @@ export default function Header() {
           <span className="tbl">
             Kochi, Kerala · Projects across Qatar, Saudi Arabia, Belgium, the US and India
           </span>
-          <span className="tbr">
-            <a href="tel:+919526004440">952 600 4440</a>
-            <a href="tel:+918089660777">808 966 0777</a>
-          </span>
+          <span className="tbr">808 966 0777</span>
         </div>
       </div>
       <div className="nav">

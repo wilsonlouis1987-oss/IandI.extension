@@ -6,7 +6,6 @@ import initFamiliesSlider from '@/lib/home/families-slider';
 import initProjectRing from '@/lib/home/project-ring';
 import initWhyUs from '@/lib/home/why-us';
 import initWhyVideo from '@/lib/home/why-video';
-import initFloatingCall from '@/lib/home/floating-call';
 import initEnquiry from '@/lib/home/enquiry';
 import initTeamProfiles from '@/lib/home/team-profiles';
 
@@ -17,7 +16,6 @@ const INITS = [
   initProjectRing,
   initWhyUs,
   initWhyVideo,
-  initFloatingCall,
   initEnquiry,
   initTeamProfiles,
 ];

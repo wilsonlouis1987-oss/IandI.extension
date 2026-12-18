@@ -1033,7 +1033,7 @@ header {
   padding: 18px 0;
   border-top: 1px solid var(--line);
 }
-.phone:last-of-type {
+.phone:last-child {
   border-bottom: 1px solid var(--line);
 }
 .phone svg {
@@ -1048,7 +1048,7 @@ header {
     serif;
   white-space: nowrap;
 }
-.phone:hover b {
+a.phone:hover b {
   color: var(--gold);
 }
 .loc {
@@ -1316,11 +1316,6 @@ footer small {
   color: var(--mute);
 }
 .tbr {
-  display: flex;
-  gap: 18px;
-}
-.tbr a {
-  text-decoration: none;
   color: var(--gold);
 }
 /* who */
@@ -1437,34 +1432,6 @@ footer small {
 .fgrid a:hover {
   color: var(--gold);
 }
-.fcall {
-  display: none;
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 20;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #ffffff;
-  place-items: center;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
-}
-.fcall svg {
-  width: 26px;
-  height: 26px;
-}
-.fcall {
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-.fcall.away {
-  opacity: 0;
-  transform: scale(0.6);
-  pointer-events: none;
-}
 @media (max-width: 900px) {
   .wgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1474,9 +1441,6 @@ footer small {
   }
   .fbrand {
     grid-column: 1/-1;
-  }
-  .fcall {
-    display: grid;
   }
 }
 @media (max-width: 640px) {
@@ -1598,7 +1562,7 @@ footer small {
 .topbar .tb {
   color: #cfc8bc;
 }
-.tbr a {
+.tbr {
   color: #e8c172;
 }
 header {
@@ -1674,9 +1638,6 @@ footer small {
   color: #9a9285;
 }
 .pgal figcaption {
-  color: #fff;
-}
-.fcall {
   color: #fff;
 }
 .intro.solo {
@@ -4901,11 +4862,6 @@ footer .flogo {
     font-size: 13px;
     color: var(--mute);
     line-height: 1.5;
-  }
-  #contact .eqh a {
-    color: var(--gold);
-    text-decoration: none;
-    white-space: nowrap;
   }
   #contact .eqx {
     flex: none;

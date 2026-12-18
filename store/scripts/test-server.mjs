@@ -661,12 +661,12 @@ assert.deepEqual(saved[0].row, {
 // optional fields left empty are saved as empty (null), not as ""
 await post(
   enquiry,
-  { name: 'B', contact: '9526004440', message: 'Hi' },
+  { name: 'B', contact: '9876543210', message: 'Hi' },
   { origin: 'https://www.i-and-i-bim.com' },
 );
 assert.deepEqual(saved[1].row, {
   name: 'B',
-  contact: '9526004440',
+  contact: '9876543210',
   company: null,
   service: null,
   project: null,
@@ -711,7 +711,7 @@ assert.equal(mails.length, mailsBefore + 1);
 assert.deepEqual(em.to, ['info@i-and-i-bim.com', 'owner@i-and-i-bim.com']);
 assert.equal(em.reply_to, 'anu@firm.in');
 assert.ok(em.subject.includes('MEP coordination') && em.text.includes('Need clash detection\nfor 3 floors'));
-await post(enquiry, { ...goodEnquiry, contact: '+91 95260 04440' }, SITE);
+await post(enquiry, { ...goodEnquiry, contact: '+91 98765 43210' }, SITE);
 assert.equal(mails[mails.length - 1].reply_to, undefined, 'phone number: no Reply-To');
 // a refused email does not fail the enquiry: it is already saved
 const realFetch = globalThis.fetch;

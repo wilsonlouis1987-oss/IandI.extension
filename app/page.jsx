@@ -6,7 +6,6 @@ import Clients from '@/components/home/Clients';
 import Contact from '@/components/home/Contact';
 import Families from '@/components/home/Families';
 import Faq from '@/components/home/Faq';
-import FloatingCall from '@/components/home/FloatingCall';
 import Footer from '@/components/home/Footer';
 import Header from '@/components/home/Header';
 import Hero from '@/components/home/Hero';
@@ -83,7 +82,6 @@ export default function HomePage() {
       <WhyVideoOverlay />
       <ProjectModal />
       <Footer />
-      <FloatingCall />
       <HomeScripts />
     </>
   );
