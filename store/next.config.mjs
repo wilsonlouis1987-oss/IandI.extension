@@ -19,6 +19,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // No other website may show these pages inside its own (in a frame), so nobody can trick a signed-in
+        // admin or buyer into clicking buttons hidden under their page. Razorpay's window inside the checkout
+        // is not affected: these rules are about who frames us, not what we frame.
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+        ],
+      },
+      {
         source: '/admin',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex' },
