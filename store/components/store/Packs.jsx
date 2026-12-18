@@ -1,5 +1,5 @@
 // <section> section of the store page. Prices come from lib/server/catalog.js, the list checkout charges.
-import { CATALOG } from '@/lib/server/catalog';
+import { CATALOG, computers } from '@/lib/server/catalog';
 import { usd, inr, PRO_REGULAR_USD, PRO_REGULAR_INR } from './Download';
 
 const { PRO, TOOL, TOOL_BEP, TOOL_FOLDER, TOOL_VIEWS } = CATALOG;
@@ -491,7 +491,7 @@ export default function Packs() {
       </div>
       <p style={{ margin: '0', textAlign: 'center', fontSize: '13px', color: '#4A5568' }}>
         Single tools: {both(TOOL)} each; View Discipline {both(TOOL_VIEWS)}, BEP {both(TOOL_BEP)}, Folder System{' '}
-        {both(TOOL_FOLDER)}. One-time payment per Revit version, 2 computers per licence.
+        {both(TOOL_FOLDER)}. One-time payment per Revit version, {computers(TOOL.seats)} per licence.
       </p>
     </section>
   );

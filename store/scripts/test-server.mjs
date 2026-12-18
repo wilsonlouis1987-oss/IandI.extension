@@ -300,21 +300,21 @@ assert.ok(
 );
 r = await J(await post(licence, { action: 'activate', key, machine: m1, revit: '2026' }));
 assert.equal(r.body.used, 1, 'same PC again uses no extra seat');
+assert.equal(r.body.seats, 1, 'a single-user licence is one computer');
 r = await J(await post(licence, { action: 'activate', key, machine: m2, revit: '2026' }));
-assert.equal(r.body.used, 2);
-r = await J(await post(licence, { action: 'activate', key, machine: m3, revit: '2026' }));
-assert.equal(r.status, 403, 'third PC refused');
+assert.equal(r.status, 403, 'second PC refused');
+assert.match(r.body.error, /already active on another computer.*Deactivate/);
 r = await J(await post(licence, { action: 'activate', key, machine: m1, revit: '2025' }));
 assert.equal(r.status, 403, 'wrong Revit refused');
-r = await J(await post(licence, { action: 'deactivate', key, machine: m2 }));
-assert.equal(r.body.used, 1);
-r = await J(await post(licence, { action: 'activate', key, machine: m3, revit: '2026' }));
-assert.equal(r.status, 200, 'seat freed');
+r = await J(await post(licence, { action: 'deactivate', key, machine: m1 }));
+assert.equal(r.body.used, 0);
+r = await J(await post(licence, { action: 'activate', key, machine: m2, revit: '2026' }));
+assert.equal(r.status, 200, 'moved to the other PC after deactivating');
 r = await J(await post(licence, { action: 'activate', key: 'IIBT-NOPE0-NOPE0-NOPE0-NOPE0', machine: m1 }));
 assert.equal(r.status, 404);
 // two computers activating at the same moment cannot pass the computer limit
-r = await J(await post(licence, { action: 'deactivate', key, machine: m3 }));
-assert.equal(r.body.used, 1, 'one computer free');
+r = await J(await post(licence, { action: 'deactivate', key, machine: m2 }));
+assert.equal(r.body.used, 0, 'computer free');
 const m4 = 'e'.repeat(64),
   m5 = 'f'.repeat(64);
 let other;
@@ -326,8 +326,8 @@ assert.equal(other.status, 200, 'the one that saved first gets the free computer
 assert.equal(r.status, 403, 'the other is told the key is full, not let in');
 assert.deepEqual(
   JSON.parse(mem.get('lic/' + key)).machines.map((m) => m.id),
-  [m1, m4],
-  'both changes kept, limit kept',
+  [m4],
+  'one computer, the limit kept',
 );
 
 // 5 admin
@@ -361,7 +361,7 @@ r = await J(
   ),
 );
 assert.equal(r.status, 200);
-assert.equal(r.body.licence.seats, 10);
+assert.equal(r.body.licence.seats, 5, 'Office: 5 users, one computer each');
 assert.equal(mails.length, mailsBeforeAdmin + 1);
 r = await J(await post(admin, { action: 'create', sku: 'YEAR', email: 'y@y.in' }, A));
 assert.equal(r.body.licence.revit, '*');
@@ -373,11 +373,11 @@ let revoked;
 onNextRead('lic/' + key, async () => {
   revoked = await J(await post(admin, { action: 'revoke', key }, A));
 });
-r = await J(await post(licence, { action: 'refresh', key, machine: m1, revit: '2026' }));
+r = await J(await post(licence, { action: 'refresh', key, machine: m4, revit: '2026' }));
 assert.equal(revoked.body.licence.status, 'revoked');
 assert.equal(r.status, 403, 'the check-in sees the revoke');
 assert.equal(JSON.parse(mem.get('lic/' + key)).status, 'revoked', 'and the licence stays revoked');
-r = await J(await post(licence, { action: 'refresh', key, machine: m1, revit: '2026' }));
+r = await J(await post(licence, { action: 'refresh', key, machine: m4, revit: '2026' }));
 assert.equal(r.status, 403, 'cancelled key stops');
 r = await J(await post(admin, { action: 'reset', key: 'IIBT-NOPE0-NOPE0-NOPE0-NOPE0' }, A));
 assert.equal(r.status, 404, 'unknown key');

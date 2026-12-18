@@ -5,7 +5,7 @@
 
 export const GROUPS = 'ABCDEF';
 
-// seats = computers the key may be activated on (users x 2)
+// seats = computers the key may be activated on at the same time: one per user
 // groups = tool groups unlocked; tools = single tool codes unlocked
 // years = 0 for a licence that never ends, 1 for the yearly plan
 export const CATALOG = {
@@ -13,7 +13,7 @@ export const CATALOG = {
     name: 'All Access Pro',
     groups: 'ABCDEF',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 1499900,
@@ -23,7 +23,7 @@ export const CATALOG = {
     name: 'All Access Yearly',
     groups: 'ABCDEF',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 1,
     perVersion: false,
     inr: 999900,
@@ -33,7 +33,7 @@ export const CATALOG = {
     name: 'Office licence (5 users)',
     groups: 'ABCDEF',
     tools: [],
-    seats: 10,
+    seats: 5,
     years: 0,
     perVersion: true,
     inr: 7999900,
@@ -43,7 +43,7 @@ export const CATALOG = {
     name: 'Enterprise licence (25 users)',
     groups: 'ABCDEF',
     tools: [],
-    seats: 50,
+    seats: 25,
     years: 0,
     perVersion: true,
     inr: 31999900,
@@ -53,7 +53,7 @@ export const CATALOG = {
     name: 'Pack A - Setup, BEP & Views',
     groups: 'A',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 699900,
@@ -63,7 +63,7 @@ export const CATALOG = {
     name: 'Pack B - Model Creation',
     groups: 'B',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 799900,
@@ -73,7 +73,7 @@ export const CATALOG = {
     name: 'Pack C - Interiors & Finishes',
     groups: 'C',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 399900,
@@ -83,7 +83,7 @@ export const CATALOG = {
     name: 'Pack D - Documentation & Sheets',
     groups: 'D',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 699900,
@@ -93,7 +93,7 @@ export const CATALOG = {
     name: 'Pack E - Export & QA',
     groups: 'E',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 249900,
@@ -103,7 +103,7 @@ export const CATALOG = {
     name: 'Pack F - BIM Data & Manager',
     groups: 'F',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 549900,
@@ -113,7 +113,7 @@ export const CATALOG = {
     name: 'BEP + Project & Folder Suite',
     groups: '',
     tools: ['A00', 'A01', 'A06', 'Folder Structure'],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 549900,
@@ -124,7 +124,7 @@ export const CATALOG = {
     name: 'BEP tool (A00)',
     groups: '',
     tools: ['A00'],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 399900,
@@ -134,7 +134,7 @@ export const CATALOG = {
     name: 'Folder System',
     groups: '',
     tools: ['Folder Structure'],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 299900,
@@ -144,7 +144,7 @@ export const CATALOG = {
     name: 'View Discipline (A10)',
     groups: '',
     tools: ['A10'],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 199900,
@@ -155,7 +155,7 @@ export const CATALOG = {
     name: 'Any other single tool',
     groups: '',
     tools: [],
-    seats: 2,
+    seats: 1,
     years: 0,
     perVersion: true,
     inr: 149900,
@@ -170,6 +170,9 @@ export const REVIT_VERSIONS = ['2024', '2025', '2026', '2027'];
 
 // The Revit extension installer, served by the store. Used by the Download buttons and the licence email.
 export const INSTALLER = '/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe';
+
+// 'one computer' / '5 computers', for the page, checkout and email.
+export const computers = (n) => (n === 1 ? 'one computer' : n + ' computers');
 
 export function product(sku) {
   return Object.prototype.hasOwnProperty.call(CATALOG, sku) ? CATALOG[sku] : null;

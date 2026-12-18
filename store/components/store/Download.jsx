@@ -2,7 +2,7 @@
 // the trial download, the single-user licence (All Access Pro) and the office licence.
 // A version is on sale when it is in REVIT_VERSIONS (lib/server/catalog.js); the others show "Coming soon".
 // Prices come from the same catalogue the checkout charges, so the page and the payment always agree.
-import { CATALOG, REVIT_VERSIONS, INSTALLER } from '@/lib/server/catalog';
+import { CATALOG, REVIT_VERSIONS, INSTALLER, computers } from '@/lib/server/catalog';
 
 const VERSIONS = [
   { year: '2027', tag: 'Beta' },
@@ -177,7 +177,7 @@ export default function Download() {
         highlight
         kicker="MOST POPULAR"
         title="All Access Pro · Single User"
-        subtitle={`One user, on up to ${PRO.seats} of their computers`}
+        subtitle={`One user, on ${computers(PRO.seats)}`}
         note="One-time payment for the Revit version you buy, with free updates for that version. Launch price for the first 3 months. Buy Now opens the secure Razorpay checkout; your key arrives by email."
       >
         {VERSIONS.map((v) => (
@@ -197,10 +197,10 @@ export default function Download() {
 
       <Column
         title="Office Licence"
-        subtitle={`Up to ${OFFICE.seats / 2} users, ${usd(OFFICE.usd)} per Revit version`}
+        subtitle={`Up to ${OFFICE.seats} users, one computer each, ${usd(OFFICE.usd)} per Revit version`}
         note={
           <>
-            Bigger team? Enterprise, up to {ENT.seats / 2} users: {usd(ENT.usd)} ({inr(ENT.inr)}) per Revit
+            Bigger team? Enterprise, up to {ENT.seats} users: {usd(ENT.usd)} ({inr(ENT.inr)}) per Revit
             version, <a href="/buy?sku=ENT">buy online</a>. More users, invoices or purchase orders:{' '}
             <a href="#contact">send us a message</a>.
           </>

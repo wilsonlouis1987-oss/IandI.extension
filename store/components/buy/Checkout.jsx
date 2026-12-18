@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/store/supabase-browser';
+import { computers } from '@/lib/server/catalog';
 
 function money(p, cur) {
   const v = cur === 'USD' ? p.usd / 100 : p.inr / 100;
@@ -254,7 +255,7 @@ export default function Checkout() {
           {p
             ? (p.perVersion
                 ? 'One-time payment for the Revit version you choose. '
-                : 'Every supported Revit version for one year. ') + `Use on up to ${p.seats} computers.`
+                : 'Every supported Revit version for one year. ') + `Use on ${computers(p.seats)}.`
             : ''}
         </p>
         {auth.status === 'in' ? (

@@ -1,7 +1,7 @@
 // Moved from netlify/functions/lib/core.mjs of the handover. Used by the API routes in app/api/.
 // I&I BIM Tools licence server - shared code for every function.
 import crypto from 'node:crypto';
-import { product, INSTALLER } from './catalog.js';
+import { product, INSTALLER, computers } from './catalog.js';
 
 // ------------------------------------------------------------------ settings (environment variables, set in the Vercel project)
 export function env(name, fallback) {
@@ -353,7 +353,7 @@ export async function sendKeyEmail(lic) {
     'Your licence key:',
     '    ' + lic.key,
     '',
-    'For: ' + ver + '. Computers: up to ' + lic.seats + '. ' + until,
+    'For: ' + ver + '. Use on ' + computers(lic.seats) + ' at a time. ' + until,
     '',
     '1. Install: download the I&I BIM Tools installer and run it. It needs pyRevit (free) in Revit.',
     '    ' + download,
@@ -376,9 +376,9 @@ export async function sendKeyEmail(lic) {
     '</p>' +
     '<p>For: ' +
     esc(ver) +
-    '. Computers: up to ' +
-    lic.seats +
-    '. ' +
+    '. Use on ' +
+    computers(lic.seats) +
+    ' at a time. ' +
     esc(until) +
     '</p>' +
     '<p><b>1. Install:</b> download the installer and run it. It needs pyRevit (free) in Revit.</p>' +

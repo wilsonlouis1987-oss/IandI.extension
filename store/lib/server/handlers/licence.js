@@ -87,6 +87,11 @@ function decide(lic, b, machine) {
 
   if (idx < 0) {
     if (action === 'refresh') return no('This computer was removed from the licence. Activate it again.');
+    if (lic.machines.length >= lic.seats && lic.seats === 1)
+      return no(
+        'This key is already active on another computer. In Revit there, click Licence, then Deactivate, ' +
+          'and try again here. Lost that computer? Contact us.',
+      );
     if (lic.machines.length >= lic.seats)
       return no(
         'This key is already active on ' +

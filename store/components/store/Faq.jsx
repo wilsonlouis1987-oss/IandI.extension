@@ -54,7 +54,7 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>Can I use it on my laptop and office PC?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            Yes. A single-user licence covers one person on up to 2 computers.
+            A single-user licence works on one computer at a time. To switch, click Licence, then Deactivate in Revit on one computer, and activate the key on the other.
           </p>
         </div>
         <div
@@ -87,7 +87,7 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>Can I move my licence to a new computer?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            [Transfer policy to be confirmed.]
+            Yes. In Revit on the old computer, click Licence, then Deactivate, and activate the key on the new one. If the old computer is lost or broken, contact us and we free the key for you.
           </p>
         </div>
         <div
