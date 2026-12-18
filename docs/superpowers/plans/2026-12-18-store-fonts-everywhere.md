@@ -18,6 +18,7 @@
 - Logo height in the header: 64 px; 44 px at 640 px wide and below.
 - The website keeps its colours and layout (cream pages, bronze accents, navy hero, dark footer). No text, price, link or behaviour changes.
 - Every page fits a 375 px wide phone: `document.documentElement.scrollWidth === innerWidth`.
+- Store logo motion (owner's pick, "Glow and stars"), copied from the main site: glow `drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(232, 193, 114, 0.25))`; stars twinkle `4.5s ease-in-out infinite` (the site's `rgtw`); a gold shine crosses the logo `6s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite` (the site's `lshine`). Reduced motion: no shine, stars still.
 
 ## Review Focus
 
@@ -78,12 +79,27 @@
 - Modify: `store/components/buy/Checkout.jsx` (`.co-bar`)
 - Modify: `store/app/buy/checkout.css`
 
-- [ ] **Step 1: Markup** — `a.co-brand` holds `<img src="/img/logo.png" alt="I&I BIM Engineering Consultant">` and the name span "I&I BIM Tools" with `<small>for Autodesk Revit</small>`, divider as in the store header; "Secure checkout" stays on the right; no menu.
+- [ ] **Step 1: Markup** — `a.co-brand` holds `<img src="/img/logo-hero.png" alt="I&I BIM Engineering Consultant">` (from Task 5; still, no motion while paying) and the name span "I&I BIM Tools" with `<small>for Autodesk Revit</small>`, divider as in the store header; "Secure checkout" stays on the right; no menu.
 - [ ] **Step 2: Styles** — bar height 64 px, logo 40 px tall (32 px at 640 px and below, where the name span hides).
 - [ ] **Step 3: Verify** — on `/buy`: `.co-bar img` height 40 at 1280 px, 32 at 375 px; `scrollWidth === innerWidth` at 375 px; the four checkout steps still work up to the Google sign-in button (no sign-in).
 - [ ] **Step 4: Commit** — both files by path, `-m "Checkout: store logo and name in the bar"`.
 
-### Task 5: The two remaining pages
+### Task 5: Store logo glow and stars
+
+**Files:**
+- Create: `store/public/img/logo-hero.png` (copy of the website's `public/media/logo-hero.png`: the same logo with a see-through background, which the glow and the shine need; `logo.png` is opaque and stays the favicon)
+- Modify: `store/components/store/Header.jsx`, `store/components/store/header.css`
+
+**Interfaces:**
+- Produces: `/img/logo-hero.png`, used by Task 4's checkout bar.
+
+- [ ] **Step 1: Verify the gap** — on the store home, `document.getAnimations().filter(a => a.effect.target.closest('header')).length === 0`.
+- [ ] **Step 2: Markup** — the header logo becomes `<span className="hdr-fx">` holding the `img` (`/img/logo-hero.png`), `<span className="hdr-shine" aria-hidden="true">` and `<span className="hdr-stars" aria-hidden="true">` with six `<i>`.
+- [ ] **Step 3: Styles** in `header.css` — the glow on the `img`; the shine masked by `/img/logo-hero.png`, gradient and timing as the main site's `.lshine`; stars 2 px white dots placed around the bridge towers, each with its own delay; `@media (prefers-reduced-motion: reduce)` hides the shine and stops the stars.
+- [ ] **Step 4: Verify** — on `/` and `/refund`: the header `img` filter contains `drop-shadow`; `getAnimations()` in the header lists the shine and six twinkles; with reduced motion emulated, none; screenshot the header.
+- [ ] **Step 5: Commit** — the three files by path, `-m "Store: logo glow, shine and stars as on the main site"`.
+
+### Task 6: The two remaining pages
 
 **Files:**
 - Modify: `app/store/page.jsx` (the website's `/store` forwarding page)
@@ -93,8 +109,8 @@
 - [ ] **Step 2: Verify** — computed `fontFamily` of `body` starts with `Inter` on both; the forwarding page still forwards to the store.
 - [ ] **Step 3: Commit** — the three files by path, `-m "Store fonts on the forwarding and admin pages"`.
 
-### Task 6: Publish
+### Task 7: Publish
 
 - [ ] **Step 1:** push to `main` (with `pull --rebase` first: the ribbon session pushes too); wait for "Publish I&I website to GitHub Pages" and "Store tests and build" to succeed.
 - [ ] **Step 2:** deploy the store with the usual Vercel command.
-- [ ] **Step 3: Verify live** — https://i-and-i-bim.com/ and https://store.i-and-i-bim.com/ (`/`, `/buy`, `/refund`): the font checks from Tasks 1 and 5 and the header checks from Tasks 2 to 4 pass on the live pages.
+- [ ] **Step 3: Verify live** — https://i-and-i-bim.com/ and https://store.i-and-i-bim.com/ (`/`, `/buy`, `/refund`): the font checks from Tasks 1 and 6, the header checks from Tasks 2 to 4 and the logo checks from Task 5 pass on the live pages.
