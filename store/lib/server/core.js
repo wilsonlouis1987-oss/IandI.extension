@@ -286,8 +286,11 @@ export function signingKey() {
   const s = raw.replace(/\\r/g, '').replace(/\\n/g, '\n');
   const m = /-----BEGIN ([A-Z ]+)-----([\s\S]*?)-----END \1-----/.exec(s);
   const body = m ? m[2].replace(/[^A-Za-z0-9+/=]/g, '') : '';
-  if (!body)
-    throw new Error('LICENCE_PRIVATE_KEY is not a private key: paste the whole of LICENCE_PRIVATE_KEY.txt into Vercel');
+  if (!body) {
+    // Only the shape, never the content: enough to tell a wrong or cut-off paste.
+    const shape = `${raw.length} characters, BEGIN line ${/-----BEGIN/.test(s) ? 'found' : 'missing'}, END line ${/-----END/.test(s) ? 'found' : 'missing'}`;
+    throw new Error(`LICENCE_PRIVATE_KEY is not a private key (${shape}): paste the whole of LICENCE_PRIVATE_KEY.txt into Vercel`);
+  }
   try {
     const pem = `-----BEGIN ${m[1]}-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`;
     _key = { raw, key: crypto.createPrivateKey(pem) };
