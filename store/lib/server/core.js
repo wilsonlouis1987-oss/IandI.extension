@@ -277,22 +277,24 @@ export function newLicence({ sku, revit, tool, email, name, company, source, pay
 // RSA-SHA256 (PKCS#1 v1.5), so .NET RSACryptoServiceProvider.VerifyData can check it inside Revit.
 // The licence signing key from the LICENCE_PRIVATE_KEY setting, however it was pasted into Vercel: the one-line
 // LICENCE_PRIVATE_KEY.txt (line breaks written as \n), the private_key.pem file (real line breaks), or a paste
-// whose line breaks became spaces or vanished, or that gained quotes or spaces around it. The PEM is rebuilt
-// from its BEGIN/END lines and the base64 between them. Never logs or returns the key.
+// whose line breaks became spaces or vanished, that gained quotes or spaces around it, or that lost its BEGIN/END
+// lines. The PEM is rebuilt from the base64 of the key. Never logs or returns the key.
 let _key = { raw: null, key: null };
 export function signingKey() {
   const raw = env('LICENCE_PRIVATE_KEY');
   if (_key.raw === raw) return _key.key;
   const s = raw.replace(/\\r/g, '').replace(/\\n/g, '\n');
   const m = /-----BEGIN ([A-Z ]+)-----([\s\S]*?)-----END \1-----/.exec(s);
-  const body = m ? m[2].replace(/[^A-Za-z0-9+/=]/g, '') : '';
-  if (!body) {
+  // Saved without its BEGIN/END lines (Vercel's dashboard did this once): what is left is still the key.
+  const label = m ? m[1] : 'PRIVATE KEY';
+  const body = (m ? m[2] : s).replace(/[^A-Za-z0-9+/=]/g, '');
+  if (body.length < 100) {
     // Only the shape, never the content: enough to tell a wrong or cut-off paste.
     const shape = `${raw.length} characters, BEGIN line ${/-----BEGIN/.test(s) ? 'found' : 'missing'}, END line ${/-----END/.test(s) ? 'found' : 'missing'}`;
     throw new Error(`LICENCE_PRIVATE_KEY is not a private key (${shape}): paste the whole of LICENCE_PRIVATE_KEY.txt into Vercel`);
   }
   try {
-    const pem = `-----BEGIN ${m[1]}-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`;
+    const pem = `-----BEGIN ${label}-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END ${label}-----\n`;
     _key = { raw, key: crypto.createPrivateKey(pem) };
   } catch (e) {
     throw new Error('LICENCE_PRIVATE_KEY could not be read as a private key (' + e.message + '): paste LICENCE_PRIVATE_KEY.txt again');

@@ -429,6 +429,8 @@ const pastes = {
   'in quotes, with spaces': '  "' + keyLine + '"  ',
   'line breaks became spaces': keyPem.replace(/\n/g, ' '),
   'line breaks lost': keyPem.replace(/\n/g, ''),
+  // as Vercel's dashboard saved it once: the BEGIN/END text gone, everything between kept
+  'BEGIN and END lines lost': keyLine.replace('-----BEGIN PRIVATE KEY-----', '').replace('-----END PRIVATE KEY-----', ''),
 };
 for (const [how, value] of Object.entries(pastes)) {
   process.env.LICENCE_PRIVATE_KEY = value;
