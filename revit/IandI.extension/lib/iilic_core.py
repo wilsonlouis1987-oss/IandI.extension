@@ -35,7 +35,8 @@ from System.Security.Cryptography import RSACryptoServiceProvider, SHA256Managed
 # ------------------------------------------------------------------ settings
 SERVER = u'https://store.i-and-i-bim.com'           # the store's licence server (store/ in this repository)
 SHOP = SERVER + u'/buy.html'
-PUBLIC_KEY_XML = u'PASTE_PUBLIC_KEY_XML_HERE'       # from store/: npm run make-keys (public_key.xml)
+# Public half of the licence signing key (store/: npm run make-keys, public_key.xml). Safe to publish.
+PUBLIC_KEY_XML = u'<RSAKeyValue><Modulus>k7CMaBEcxXeifUSE55nKNB3+gYD/HT6mfBxVSXS0SfrrbDmEnDmbLq3J9f8y0VTeZTh+KT8TKfWf9bT5VsSjMdkDaFovJ043LXVrtl+OyF5qL4zIwyVfDsNnjoHJY8aU3xqx22y8XF6kb3ta7T0DmJbYFkBWjBMkRkWU+rc2Cty5119Qy5+QjQBrMYR4erRqrSnt5bCeF/ucBewXplzNCTKiy35TLpWkW3WRMYi2Mxy1/ggSpy7OGlPDDxUQ/zT00tDF73P8T5wLoFyHL/SzJhPd/1B0kQYGh22cHjm2GYwyu5Sri013RBWO6Vraf64uq0g1AM5NlDLk9Vk6wgS2iw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>'
 TRIAL_DAYS = 30
 GRACE_DAYS = 23                                     # offline days allowed after the 7-day re-check is due
 TRIAL_TOOLS = (u'A02', u'A07', u'B01', u'B12', u'B15', u'B16', u'B22', u'C03', u'D09', u'D13')
