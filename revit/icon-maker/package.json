@@ -1,0 +1,12 @@
+{
+  "name": "iandi-icon-maker",
+  "private": true,
+  "description": "Makes the icon.png of every I&I BIM Tools button: npm install, then npm run icons",
+  "scripts": {
+    "icons": "node make-icons.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@tabler/icons": "3.59.0"
+  }
+}
