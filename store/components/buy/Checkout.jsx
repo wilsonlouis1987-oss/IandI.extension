@@ -4,14 +4,29 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/store/supabase-browser';
 import { computers } from '@/lib/server/catalog';
 
-function money(p, cur) {
-  const v = cur === 'USD' ? p.usd / 100 : p.inr / 100;
-  return cur === 'USD' ? '$' + v.toLocaleString('en-US') : '₹' + v.toLocaleString('en-IN');
-}
+// Checkout in four steps (sign in, licence, your details, payment) beside a price details panel.
+// Products come from app/buy/page.jsx; /api/create-order makes the order at the catalogue price (the browser
+// never sets it), then Razorpay's window takes the payment and /api/razorpay-webhook emails the licence key.
+// Customers sign in with Google (Supabase Auth) first; the licence goes to that Google email.
 
-// The checkout form: prices come from /api/catalog, the order from /api/create-order (the server sets the
-// price), then Razorpay's window takes the payment. The licence key is emailed by /api/razorpay-webhook.
-// Customers sign in with Google (Supabase Auth) before they can pay; the licence goes to that Google email.
+const fmt = (amount, cur) =>
+  cur === 'USD' ? '$' + (amount / 100).toLocaleString('en-US') : '₹' + (amount / 100).toLocaleString('en-IN');
+const price = (p, cur) => (cur === 'USD' ? p.usd : p.inr);
+const regular = (p, cur) => (p.regular && (cur === 'USD' ? p.regular.usd : p.regular.inr)) || 0;
+
+// What the licence covers, in one line.
+function about(p) {
+  const what =
+    p.groups === 'ABCDEF'
+      ? 'All 167 tools'
+      : p.groups
+        ? 'Every tool in pack ' + p.groups
+        : p.tools > 1
+          ? p.tools + ' tools'
+          : 'One tool';
+  const term = p.years ? 'every supported Revit version for one year' : 'one-time payment, one Revit version';
+  return `${what}, on ${computers(p.seats)}, ${term}`;
+}
 
 function GoogleIcon() {
   return (
@@ -35,19 +50,52 @@ function GoogleIcon() {
     </svg>
   );
 }
-export default function Checkout() {
-  const [catalog, setCatalog] = useState(null); // { products, revits, bySku }
-  const [form, setForm] = useState({
-    sku: '',
-    revit: '',
-    tool: '',
-    currency: 'INR',
-    name: '',
-    company: '',
-  });
+const Check = () => (
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16">
+    <path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+  </svg>
+);
+const Lock = () => (
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16">
+    <rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor" />
+    <path d="M5.2 7V5a2.8 2.8 0 015.6 0v2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+  </svg>
+);
+const Shield = () => (
+  <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24">
+    <path d="M12 2.5l8 3v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10v-6z" fill="#E3E7EC" />
+    <path d="M8.2 12.2l2.6 2.5 5-5.2" fill="none" stroke="#1A7F37" strokeWidth="2" />
+  </svg>
+);
+
+// One step of the checkout. state: 'active' (open), 'done' (closed, with a summary) or 'todo' (closed).
+function Step({ n, title, state, summary, onChange, children }) {
+  return (
+    <section className={'co-step ' + state} aria-current={state === 'active' ? 'step' : undefined}>
+      <div className="co-step-head">
+        <span className="co-num">{state === 'done' ? <Check /> : n}</span>
+        <div className="co-step-text">
+          <h2>{title}</h2>
+          {state === 'done' && summary ? <p>{summary}</p> : null}
+        </div>
+        {state === 'done' && onChange ? (
+          <button type="button" className="co-change" onClick={onChange}>
+            Change
+          </button>
+        ) : null}
+      </div>
+      {state === 'active' ? <div className="co-step-body">{children}</div> : null}
+    </section>
+  );
+}
+
+export default function Checkout({ products, revits, installer, initial }) {
+  const bySku = Object.fromEntries(products.map((x) => [x.sku, x]));
+  const [form, setForm] = useState({ ...initial, name: '', company: '' });
+  const [open, setOpen] = useState('licence'); // the open step once signed in: licence | details | pay
   const [msg, setMsg] = useState(null); // { text, ok }
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(null); // { email, paymentId }
+  const [done, setDone] = useState(null); // { email, paymentId, product, amount }
   // auth.status: 'loading' | 'out' | 'in' | 'off' (sign-in not set up); auth.user when signed in
   const [auth, setAuth] = useState({ status: 'loading', user: null });
 
@@ -82,47 +130,44 @@ export default function Checkout() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  useEffect(() => {
-    fetch('/api/catalog')
-      .then((r) => r.json())
-      .then((d) => {
-        const bySku = Object.fromEntries(d.products.map((p) => [p.sku, p]));
-        const revits = d.revit.slice().reverse();
-        const q = new URLSearchParams(window.location.search);
-        setCatalog({ products: d.products, revits, bySku });
-        setForm((f) => ({
-          ...f,
-          sku: q.get('sku') && bySku[q.get('sku')] ? q.get('sku') : d.products[0]?.sku || '',
-          revit: q.get('revit') && revits.includes(q.get('revit')) ? q.get('revit') : revits[0] || '',
-          tool: q.get('tool') || f.tool,
-          currency: q.get('currency') === 'USD' ? 'USD' : f.currency,
-        }));
-      })
-      .catch(() => setMsg({ text: 'Could not load prices. Please refresh the page.', ok: false }));
-  }, []);
-
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
-  const p = catalog?.bySku[form.sku];
+  const p = bySku[form.sku];
+  const total = price(p, form.currency);
+  const was = regular(p, form.currency);
+  const saving = was > total ? was - total : 0;
+  const signedIn = auth.status === 'in';
+  const order = ['licence', 'details', 'pay'];
+  const stateOf = (s) =>
+    !signedIn ? 'todo' : s === open ? 'active' : order.indexOf(s) < order.indexOf(open) ? 'done' : 'todo';
+  const toolMissing = p.sku === 'TOOL' && !form.tool.trim();
+  const licenceLine = (p.perVersion ? 'Revit ' + form.revit + ', ' : 'Every Revit version, ') + computers(p.seats);
+  const productName = p.name + (p.sku === 'TOOL' && form.tool.trim() ? ' (' + form.tool.trim() + ')' : '');
+
+  function go(step) {
+    setMsg(null);
+    setOpen(step);
+  }
 
   async function signIn() {
     // Come back to this page with the same product, version and currency chosen.
     const q = new URLSearchParams({ sku: form.sku, currency: form.currency });
-    if (p?.perVersion) q.set('revit', form.revit);
+    if (p.perVersion) q.set('revit', form.revit);
     if (form.tool.trim()) q.set('tool', form.tool.trim());
     setBusy(true);
-    setMsg({ text: 'Opening Google sign-in...', ok: true });
+    setMsg({ text: 'Opening Google sign-in…', ok: true });
     const { error } = await supabase().auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.origin + '/buy?' + q.toString() },
     });
     if (error) {
       setBusy(false);
-      setMsg({ text: 'Could not open Google sign-in: ' + error.message, ok: false });
+      setMsg({ text: 'Google sign-in could not open: ' + error.message, ok: false });
     }
   }
 
   async function signOut() {
     await supabase().auth.signOut();
+    setOpen('licence');
     setMsg(null);
   }
 
@@ -136,13 +181,13 @@ export default function Checkout() {
       currency: form.currency,
     };
     setBusy(true);
-    setMsg({ text: 'Opening secure checkout...', ok: true });
+    setMsg({ text: 'Opening the secure payment window…', ok: true });
     try {
       const { data } = await supabase().auth.getSession();
       const token = data.session?.access_token;
       if (!token) {
         setAuth({ status: 'out', user: null });
-        throw new Error('Please sign in with Google first.');
+        throw new Error('Your sign-in has ended. Sign in with Google again to pay.');
       }
       const r = await fetch('/api/create-order', {
         method: 'POST',
@@ -152,10 +197,10 @@ export default function Checkout() {
       const o = await r.json().catch(() => ({}));
       if (r.status === 401) {
         await supabase().auth.signOut();
-        throw new Error('Your sign-in has expired. Please sign in with Google again.');
+        throw new Error('Your sign-in has ended. Sign in with Google again to pay.');
       }
-      if (!r.ok) throw new Error(o.error || 'Could not start the payment.');
-      if (!window.Razorpay) throw new Error('The payment window could not load. Please refresh the page.');
+      if (!r.ok) throw new Error(o.error || 'The payment could not start. Try again in a minute.');
+      if (!window.Razorpay) throw new Error('The payment window did not load. Refresh the page and try again.');
       const rz = new window.Razorpay({
         key: o.key_id,
         order_id: o.order_id,
@@ -167,18 +212,24 @@ export default function Checkout() {
         readonly: { email: true },
         // No notes here: the order made on the server carries what was bought (see razorpay-webhook.js).
         theme: { color: '#D8AD58' },
-        handler: (resp) => setDone({ email: o.email, paymentId: resp.razorpay_payment_id }),
+        handler: (resp) =>
+          setDone({
+            email: o.email,
+            paymentId: resp.razorpay_payment_id,
+            product: o.product,
+            amount: fmt(o.amount, o.currency),
+          }),
         modal: {
           ondismiss: () => {
             setBusy(false);
-            setMsg({ text: 'Payment was not completed. You can try again.', ok: false });
+            setMsg({ text: 'The payment window was closed before paying. Nothing was charged.', ok: false });
           },
         },
       });
       rz.on('payment.failed', (e) => {
         setBusy(false);
         setMsg({
-          text: 'Payment failed: ' + ((e.error && e.error.description) || 'please try again.'),
+          text: 'Payment failed: ' + ((e.error && e.error.description) || 'try another method.'),
           ok: false,
         });
       });
@@ -190,120 +241,253 @@ export default function Checkout() {
     }
   }
 
+  const message = msg ? (
+    <p className={'co-msg ' + (msg.ok ? 'ok' : 'err')} role="status">
+      {msg.text}
+    </p>
+  ) : null;
+
   return (
-    <>
-      <div className={'card' + (done ? ' hide' : '')} id="form">
-        <h1>Buy I&amp;I BIM Tools</h1>
-        <label>
-          Product
-          <select id="sku" value={form.sku} onChange={set('sku')}>
-            {catalog?.products.map((x) => (
-              <option key={x.sku} value={x.sku}>
-                {x.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="row">
-          <label id="revitWrap" className={p && !p.perVersion ? 'hide' : undefined}>
-            Revit version
-            <select id="revit" value={form.revit} onChange={set('revit')}>
-              {catalog?.revits.map((v) => (
-                <option key={v} value={v}>
-                  {'Revit ' + v}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label id="toolWrap" className={p?.sku === 'TOOL' ? undefined : 'hide'}>
-            Tool code (for example B14)
-            <input id="tool" maxLength={40} placeholder="B14" value={form.tool} onChange={set('tool')} />
-          </label>
-          <label>
-            Pay in
-            <select id="currency" value={form.currency} onChange={set('currency')}>
-              <option value="INR">₹ INR (India)</option>
-              <option value="USD">$ USD (outside India)</option>
-            </select>
-          </label>
-        </div>
-        {auth.status === 'in' && (
-          <div className="account" id="account">
-            <span>
-              Signed in with Google as <b>{auth.user.email}</b>. Your licence key is sent to this email.
-            </span>
-            <button type="button" className="link" onClick={signOut} disabled={busy}>
-              Sign out
-            </button>
+    <div className="co">
+      <header className="co-bar">
+        <a href="/" className="co-brand">
+          I&amp;I BIM Tools
+        </a>
+        <span className="co-secure">
+          <Lock /> Secure checkout
+        </span>
+      </header>
+
+      <main className="co-main">
+        {done ? (
+          <section className="co-done" aria-labelledby="done-title">
+            <div className="co-done-head">
+              <span className="co-done-tick">
+                <Check />
+              </span>
+              <div>
+                <h1 id="done-title">Payment received</h1>
+                <p>
+                  Your licence key is on its way to <b>{done.email}</b>. Not there in 5 minutes? Check spam.
+                </p>
+              </div>
+            </div>
+            <dl className="co-done-list">
+              <div>
+                <dt>Licence</dt>
+                <dd>{done.product}</dd>
+              </div>
+              <div>
+                <dt>Paid</dt>
+                <dd>{done.amount}</dd>
+              </div>
+              <div>
+                <dt>Payment ID</dt>
+                <dd>{done.paymentId}</dd>
+              </div>
+            </dl>
+            <h2>Next steps</h2>
+            <ol className="co-next">
+              <li>Download and run the installer. It needs pyRevit (free) in Revit.</li>
+              <li>
+                In Revit, open the I&amp;I BIM Tools tab, click <b>Licence</b>, paste the key from the email and
+                click <b>Activate</b>.
+              </li>
+            </ol>
+            <div className="co-done-actions">
+              <a className="co-btn" href={installer}>
+                Download installer
+              </a>
+              <a className="co-link" href="/">
+                Back to the store
+              </a>
+            </div>
+          </section>
+        ) : (
+          <div className="co-grid">
+            <div className="co-steps">
+              <Step
+                n={1}
+                title="Sign in"
+                state={signedIn ? 'done' : 'active'}
+                summary={signedIn ? auth.user.email : ''}
+                onChange={signedIn ? signOut : undefined}
+              >
+                {auth.status === 'out' ? (
+                  <>
+                    <p className="co-lead">
+                      Sign in with your Google account to buy. Your licence key is sent to its email address.
+                    </p>
+                    <button type="button" className="co-google" disabled={busy} onClick={signIn}>
+                      <GoogleIcon /> Continue with Google
+                    </button>
+                    <p className="co-fine">New here? Signing in creates your I&amp;I BIM account.</p>
+                  </>
+                ) : auth.status === 'off' ? (
+                  <p className="co-lead">
+                    Online payment is being set up. To buy now, <a href="/#contact">send us a message</a>.
+                  </p>
+                ) : (
+                  <p className="co-lead">Checking whether you are signed in…</p>
+                )}
+                {message}
+              </Step>
+
+              <Step
+                n={2}
+                title="Licence"
+                state={stateOf('licence')}
+                summary={productName + ', ' + licenceLine}
+                onChange={() => go('licence')}
+              >
+                <label className="co-field">
+                  <span>Product</span>
+                  <select value={form.sku} onChange={set('sku')}>
+                    {products.map((x) => (
+                      <option key={x.sku} value={x.sku}>
+                        {x.name}
+                      </option>
+                    ))}
+                  </select>
+                  <small>{about(p)}</small>
+                </label>
+                {p.perVersion ? (
+                  <fieldset className="co-choice">
+                    <legend>Revit version</legend>
+                    {revits.map((v) => (
+                      <label key={v}>
+                        <input
+                          type="radio"
+                          name="revit"
+                          value={v}
+                          checked={form.revit === v}
+                          onChange={set('revit')}
+                        />
+                        <span>Revit {v}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                ) : null}
+                {p.sku === 'TOOL' ? (
+                  <label className="co-field">
+                    <span>Tool code</span>
+                    <input maxLength={40} placeholder="For example B14" value={form.tool} onChange={set('tool')} />
+                    <small>The code shown on the tool in the store&apos;s tool list.</small>
+                  </label>
+                ) : null}
+                <fieldset className="co-choice">
+                  <legend>Pay in</legend>
+                  <label>
+                    <input
+                      type="radio"
+                      name="currency"
+                      value="INR"
+                      checked={form.currency === 'INR'}
+                      onChange={set('currency')}
+                    />
+                    <span>₹ Rupees, in India</span>
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="currency"
+                      value="USD"
+                      checked={form.currency === 'USD'}
+                      onChange={set('currency')}
+                    />
+                    <span>$ US dollars, outside India</span>
+                  </label>
+                </fieldset>
+                <button type="button" className="co-btn" disabled={toolMissing} onClick={() => go('details')}>
+                  Continue
+                </button>
+                {toolMissing ? <p className="co-fine">Enter the tool code to continue.</p> : null}
+              </Step>
+
+              <Step
+                n={3}
+                title="Your details"
+                state={stateOf('details')}
+                summary={form.name.trim() + (form.company.trim() ? ', ' + form.company.trim() : '')}
+                onChange={() => go('details')}
+              >
+                <div className="co-email">
+                  <span>Licence key sent to</span>
+                  <b>{auth.user?.email}</b>
+                </div>
+                <div className="co-row">
+                  <label className="co-field">
+                    <span>Your name</span>
+                    <input autoComplete="name" value={form.name} onChange={set('name')} />
+                  </label>
+                  <label className="co-field">
+                    <span>Company (optional)</span>
+                    <input autoComplete="organization" value={form.company} onChange={set('company')} />
+                  </label>
+                </div>
+                <button type="button" className="co-btn" onClick={() => go('pay')}>
+                  Continue
+                </button>
+              </Step>
+
+              <Step n={4} title="Payment" state={stateOf('pay')}>
+                <p className="co-lead">
+                  Pay with UPI, a card or net banking in Razorpay&apos;s secure window. Your licence key is emailed
+                  as soon as the payment goes through.
+                </p>
+                <button type="button" className="co-btn co-pay" disabled={busy} onClick={pay}>
+                  Pay {fmt(total, form.currency)}
+                </button>
+                {message}
+                <p className="co-fine">
+                  By paying you accept our <a href="/refund">refund and cancellation policy</a>.
+                </p>
+              </Step>
+            </div>
+
+            <aside className="co-side" id="price-details" aria-label="Price details">
+              <div className="co-card">
+                <div className="co-item">
+                  <b>{productName}</b>
+                  <span>{licenceLine}</span>
+                </div>
+                <h2>Price details</h2>
+                <dl className="co-prices">
+                  <div>
+                    <dt>Price (1 licence)</dt>
+                    <dd>{fmt(was || total, form.currency)}</dd>
+                  </div>
+                  {saving ? (
+                    <div className="co-off">
+                      <dt>Launch discount</dt>
+                      <dd>−{fmt(saving, form.currency)}</dd>
+                    </div>
+                  ) : null}
+                  <div className="co-total">
+                    <dt>Total amount</dt>
+                    <dd>{fmt(total, form.currency)}</dd>
+                  </div>
+                </dl>
+                {saving ? <p className="co-save">You save {fmt(saving, form.currency)} on this order</p> : null}
+              </div>
+              <div className="co-trust">
+                <Shield />
+                <p>
+                  Secure payments by Razorpay. Licence key by email right after payment.{' '}
+                  <a href="/refund">Refund policy</a>
+                </p>
+              </div>
+            </aside>
+
+            <div className="co-mbar">
+              <div>
+                <b>{fmt(total, form.currency)}</b>
+                <a href="#price-details">View price details</a>
+              </div>
+            </div>
           </div>
         )}
-        <div className={'row' + (auth.status === 'in' ? '' : ' hide')}>
-          <label>
-            Your name
-            <input id="name" autoComplete="name" value={form.name} onChange={set('name')} />
-          </label>
-          <label>
-            Company (optional)
-            <input id="company" autoComplete="organization" value={form.company} onChange={set('company')} />
-          </label>
-        </div>
-        <div className="price">
-          <span id="pname">{p ? p.name + (p.years ? ' (per year)' : '') : '-'}</span>
-          <b id="pprice">{p ? money(p, form.currency) : '-'}</b>
-        </div>
-        <p className="small" id="pnote">
-          {p
-            ? (p.perVersion
-                ? 'One-time payment for the Revit version you choose. '
-                : 'Every supported Revit version for one year. ') + `Use on ${computers(p.seats)}.`
-            : ''}
-        </p>
-        {auth.status === 'in' ? (
-          <button id="pay" type="button" disabled={busy} onClick={pay}>
-            Pay securely with Razorpay
-          </button>
-        ) : auth.status === 'out' ? (
-          <>
-            <button id="signin" type="button" className="google" disabled={busy} onClick={signIn}>
-              <GoogleIcon /> Sign in with Google to continue
-            </button>
-            <p className="small">
-              Sign in with your Google (Gmail) account to buy. New here? Signing in creates your I&amp;I BIM
-              account, and your licence key is sent to that Google email.
-            </p>
-          </>
-        ) : auth.status === 'off' ? (
-          <p className="small">Online purchase is being set up. Please contact us to buy a licence.</p>
-        ) : (
-          <p className="small">Checking sign-in...</p>
-        )}
-        <div
-          className={'msg' + (msg ? (msg.ok ? ' ok' : ' err') : '')}
-          id="msg"
-          role="status"
-          aria-live="polite"
-        >
-          {msg?.text}
-        </div>
-        <p className="small">
-          UPI, cards and net banking. Your licence key is emailed as soon as the payment succeeds. Prices
-          include launch discounts. <a href="/refund">Refund policy</a>
-        </p>
-      </div>
-      <div className={'card' + (done ? '' : ' hide')} id="done">
-        <h1>Thank you!</h1>
-        <p>
-          Your payment was received. Your licence key is on its way to <b id="doneEmail">{done?.email}</b>{' '}
-          (check spam if it is not there in 5 minutes).
-        </p>
-        <p>
-          <b>To activate:</b> in Revit open the I&amp;I BIM Tools tab, click <b>Licence</b>, paste the key and
-          click <b>Activate</b>.
-        </p>
-        <p className="small">
-          Payment ID: <span id="payId">{done?.paymentId}</span>. Keep it in case you need to contact us.
-        </p>
-      </div>
-    </>
+      </main>
+    </div>
   );
 }

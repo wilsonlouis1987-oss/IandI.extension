@@ -3,7 +3,6 @@
 import { CATALOG, computers } from '@/lib/server/catalog';
 
 const YEAR = CATALOG.YEAR;
-const YEAR_REGULAR_USD = 14900; // shown struck through next to the launch price
 const usd = (cents) => '$' + (cents / 100).toLocaleString('en-US');
 const inr = (paise) => '₹' + (paise / 100).toLocaleString('en-IN');
 
@@ -35,7 +34,7 @@ export default function YearlyPlan() {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'center' }}>
         <span style={{ lineHeight: '1.25', textAlign: 'right' }}>
-          <s style={{ fontSize: '13px', color: '#4A5568', marginRight: '4px' }}>{usd(YEAR_REGULAR_USD)}</s>
+          <s style={{ fontSize: '13px', color: '#4A5568', marginRight: '4px' }}>{usd(YEAR.regular.usd)}</s>
           <b style={{ fontSize: '20px' }}>{usd(YEAR.usd)}</b>
           <span style={{ fontSize: '14px', color: '#4A5568' }}> / year</span>
           <br />

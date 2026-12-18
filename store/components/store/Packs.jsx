@@ -1,6 +1,6 @@
 // <section> section of the store page. Prices come from lib/server/catalog.js, the list checkout charges.
 import { CATALOG, computers } from '@/lib/server/catalog';
-import { usd, inr, PRO_REGULAR_USD, PRO_REGULAR_INR } from './Download';
+import { usd, inr } from './Download';
 
 const { PRO, TOOL, TOOL_BEP, TOOL_FOLDER, TOOL_VIEWS } = CATALOG;
 const both = (p) => `${usd(p.usd)} (${inr(p.inr)})`;
@@ -425,13 +425,13 @@ export default function Packs() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
           <span style={{ fontWeight: '700', fontSize: '22px', lineHeight: '1.3' }}>
-            {usd(PRO_REGULAR_USD)}{' '}
+            {usd(PRO.regular.usd)}{' '}
             <span style={{ fontSize: '13px', fontWeight: '600', color: '#E8C877' }}>
               launch price {usd(PRO.usd)}
             </span>
             <br />
             <span style={{ fontSize: '13px', fontWeight: '600', color: '#E8C877' }}>
-              India {inr(PRO_REGULAR_INR)}, launch price {inr(PRO.inr)}
+              India {inr(PRO.regular.inr)}, launch price {inr(PRO.inr)}
             </span>
           </span>{' '}
           <a

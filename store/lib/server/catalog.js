@@ -8,6 +8,7 @@ export const GROUPS = 'ABCDEF';
 // seats = computers the key may be activated on at the same time: one per user
 // groups = tool groups unlocked; tools = single tool codes unlocked
 // years = 0 for a licence that never ends, 1 for the yearly plan
+// regular = the price after the launch offer, shown struck through next to the price charged (display only)
 export const CATALOG = {
   PRO: {
     name: 'All Access Pro',
@@ -18,6 +19,7 @@ export const CATALOG = {
     perVersion: true,
     inr: 1499900,
     usd: 17900,
+    regular: { inr: 1999900, usd: 24900 },
   },
   YEAR: {
     name: 'All Access Yearly',
@@ -28,6 +30,7 @@ export const CATALOG = {
     perVersion: false,
     inr: 999900,
     usd: 11900,
+    regular: { usd: 14900 },
   },
   OFFICE: {
     name: 'Office licence (5 users)',

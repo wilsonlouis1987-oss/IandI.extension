@@ -1,4 +1,4 @@
-/* Checkout page styles, from the <style> block of the handover buy.html. */
+/* Plain page styles, used by the refund page (/refund). The checkout has its own: checkout.css. */
 :root {
   --ink: #0e1a2b;
   --muted: #4a5568;

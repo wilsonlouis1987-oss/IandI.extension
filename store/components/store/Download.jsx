@@ -13,8 +13,6 @@ const VERSIONS = [
   { year: '2022', tag: 'Soon' },
   { year: '2021', tag: 'Soon' },
 ];
-export const PRO_REGULAR_USD = 24900; // shown struck through next to the launch price
-export const PRO_REGULAR_INR = 1999900;
 const PRO = CATALOG.PRO;
 const OFFICE = CATALOG.OFFICE;
 const ENT = CATALOG.ENT;
@@ -184,9 +182,9 @@ export default function Download() {
           <Version key={v.year} label="Licence for" v={v}>
             <Price
               main={usd(PRO.usd)}
-              was={usd(PRO_REGULAR_USD)}
+              was={usd(PRO.regular.usd)}
               india={inr(PRO.inr)}
-              indiaWas={inr(PRO_REGULAR_INR)}
+              indiaWas={inr(PRO.regular.inr)}
             />
             <a href={buyLink('PRO', v.year)} style={goldButton}>
               Buy Now
