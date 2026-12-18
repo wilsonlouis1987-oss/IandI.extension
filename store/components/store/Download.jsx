@@ -153,7 +153,7 @@ export default function Download() {
     <section id="download" style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'stretch' }}>
       <Column
         title="Download"
-        subtitle="30-day trial: 10 tools free, others preview-only"
+        subtitle="30-day trial: 10 tools free, no key needed; the others need a licence"
         note={
           <>
             One installer for all versions. It adds the I&amp;I BIM Tools tab to Revit (needs the free

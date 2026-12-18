@@ -36,7 +36,7 @@ To add a project to the gallery, add an entry to `lib/home/projects-data.js` and
 
 ## Licensing (v2.0)
 
-- **Trial:** the 10 tools A02, A07, B01, B12, B15, B16, B22, C03, D09 and D13 run fully for 30 days on each computer; every other tool runs in preview (shows the result without changing the model) until a licence is activated.
+- **Trial:** the 10 tools A02, A07, B01, B12, B15, B16, B22, C03, D09 and D13 run fully for 30 days on each computer, without a key; every other tool shows a "licence needed" message and stops until a licence is activated.
 - **Licences:** bought on the store (Razorpay), emailed as a key, and activated in Revit with the **Licence** button. The licence server is part of the store app in [`store/`](store/) (`/api/licence`); the check inside Revit is `revit/IandI.extension/lib/iilic_core.py`.
 - **Owner computers:** a signed owner file per computer (`npm run make-owner-file` in `store/`), see [store/README.md](store/README.md).
 

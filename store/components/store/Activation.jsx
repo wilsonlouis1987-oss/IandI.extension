@@ -45,7 +45,7 @@ export default function Activation() {
           <h3 style={{ margin: '0', fontSize: '17px' }}>Download and set up</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
             Download the installer and run it; it adds the I&amp;I BIM Tools tab to Revit. 10 tools work fully
-            for 30 days; the rest run in preview.
+            for 30 days, no key needed; the others need a licence.
           </p>
         </div>
         <div

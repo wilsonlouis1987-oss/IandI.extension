@@ -40,7 +40,7 @@ const BADGE_FREE = {
   borderRadius: '999px',
   padding: '3px 9px',
 };
-const BADGE_PREVIEW = { ...BADGE_FREE, color: '#78350F', background: '#FEF3C7' };
+const BADGE_LICENCE = { ...BADGE_FREE, color: '#78350F', background: '#FEF3C7' };
 
 const PILLS = [
   ...TOOL_GROUPS.map((g) => ({
@@ -56,7 +56,7 @@ function ToolCard({ tool, show }) {
     <div className="tool" data-g={tool.group} style={show ? CARD : { ...CARD, display: 'none' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
         <span style={CODE}>{tool.code}</span>
-        <span style={tool.free ? BADGE_FREE : BADGE_PREVIEW}>{tool.free ? 'FREE 30 DAYS' : 'PREVIEW'}</span>
+        <span style={tool.free ? BADGE_FREE : BADGE_LICENCE}>{tool.free ? 'FREE 30 DAYS' : 'LICENCE'}</span>
       </div>
       <h3 style={{ margin: '0', fontSize: '16px', lineHeight: '1.3' }}>{tool.name}</h3>
       <p style={{ margin: '0', fontSize: '13px', color: '#4A5568', lineHeight: '1.5' }}>{tool.description}</p>
@@ -89,7 +89,7 @@ export default function ToolFilter() {
         ))}
       </div>
       <p id="shownLabel" style={{ margin: '0', textAlign: 'center', fontSize: '13px', color: '#4A5568' }}>
-        {`${shown.length} tools · ${free} free for 30 days · ${shown.length - free} preview-only`}
+        {`${shown.length} tools · ${free} free for 30 days · ${shown.length - free} need a licence`}
       </p>
       <div
         style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}

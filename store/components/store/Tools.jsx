@@ -7,8 +7,8 @@ export default function Tools() {
       <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <h2 style={{ margin: '0', fontSize: '28px' }}>Every tool, explained</h2>
         <p style={{ margin: '0', fontSize: '15px', color: '#4A5568' }}>
-          Pick a group to see what each tool does. Green tools are free for 30 days. All others run in preview
-          until you buy a licence.
+          Pick a group to see what each tool does. Green tools are free for 30 days; the others need a
+          licence.
         </p>
       </div>
       <ToolFilter />

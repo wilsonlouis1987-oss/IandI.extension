@@ -11,8 +11,7 @@ export default function RefundPage() {
     <LegalPage title="Refund and cancellation policy" updated="18 December 2026">
       <p style={p}>
         I&amp;I BIM Tools are downloadable software licences sold by I&amp;I BIM Engineering Consultant, Kochi.
-        Please try them before you buy: the free 30-day trial runs 10 tools fully and every other tool in
-        preview.
+        Please try them before you buy: the free 30-day trial runs 10 tools fully, without a licence key.
       </p>
 
       <h2 style={h2}>Full refund within 7 days</h2>

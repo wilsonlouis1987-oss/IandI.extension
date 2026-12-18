@@ -8,7 +8,8 @@ How it works
     works offline and cannot be edited by hand.
   * Every 7 days the file is refreshed in the background.  Without internet the tools keep working for
     GRACE_DAYS more, then ask for a connection.
-  * Trial: the ten TRIAL_TOOLS run fully for 30 days from the first run; every other tool runs as preview.
+  * Trial: the ten TRIAL_TOOLS run fully for 30 days from the first run; every other tool needs a licence
+    (all tools check with dyn_guard() / require(), which stop; guard() also offers a preview mode, used by none).
   * Owner computers: an owner file signed with the I&I private key, made for one computer
     (store/: npm run make-owner-file -- <computer id>) and saved as %APPDATA%\\IandI\\owner.json, lets every
     tool run on that computer.  It cannot be made without the private key or copied to another computer.
@@ -371,7 +372,7 @@ def status_text(uiapp=None):
         trial = u'Trial: %s days left for the 10 free tools.' % left
     else:
         trial = u'Trial: ended. The 10 free tools are locked until you activate a licence.'
-    return u'%s\nAll other tools run in preview.\n\nBuy a licence: %s%s%s' % (trial, SHOP, extra, computer)
+    return u'%s\nThe other tools need a licence key.\n\nBuy a licence: %s%s%s' % (trial, SHOP, extra, computer)
 
 
 # ------------------------------------------------------------------ the guard used at the top of every tool

@@ -18,8 +18,8 @@ export default function TermsPage() {
 
       <h2 style={h2}>Free trial</h2>
       <p style={p}>
-        The free trial runs 10 tools fully for 30 days from the first run, and every other tool in preview. Each
-        computer gets one trial.
+        The free trial runs 10 tools fully for 30 days from the first run, without a licence key. The other tools
+        need a licence. Each computer gets one trial.
       </p>
 
       <h2 style={h2}>Your licence</h2>

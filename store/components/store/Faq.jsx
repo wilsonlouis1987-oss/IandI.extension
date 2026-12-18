@@ -103,8 +103,8 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>What happens after the 30 days?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            The 10 free tools lock until you activate a licence key. A licence unlocks all 167 tools. [To be
-            confirmed: whether previews of the other tools keep working.]
+            The 10 free tools stop until you activate a licence key. A licence unlocks all 167 tools for the Revit
+            version you bought it for.
           </p>
         </div>
         <div

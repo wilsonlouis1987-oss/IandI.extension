@@ -14,8 +14,8 @@ export default function Hero() {
         I&amp;I BIM Tools for Revit <span style={{ color: '#B07D1E' }}>Download &amp; Licensing</span>
       </h1>
       <p style={{ margin: '0', fontSize: '17px', color: '#4A5568', maxWidth: '720px', lineHeight: '1.5' }}>
-        Use 10 tools fully free for 30 days and preview all the others before you buy. After the trial, a
-        licence key unlocks everything. The key is emailed the moment payment succeeds.
+        Use 10 tools fully free for 30 days, no key needed. A licence key unlocks all 167 tools; it is emailed
+        the moment payment succeeds.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
         <a

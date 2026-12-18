@@ -12,7 +12,7 @@ The installer copies the tab and `lib` to `%APPDATA%\pyRevit\Extensions\I_and_I_
 In `lib\iilic_core.py`, `SERVER` is already set to `https://store.i-and-i-bim.com` (the store app in `store/`). Set:
 - `PUBLIC_KEY_XML = u'<RSAKeyValue>...</RSAKeyValue>'` (from `npm run make-keys` in `store/`)
 
-Until it is set, the licence check cannot reach the server. **Every tool will stay locked or in preview.**
+It has been set since 18 December 2026 (the private half is the store's LICENCE_PRIVATE_KEY setting). Without it, no licence or trial file can be checked and every tool stays locked.
 
 **Your own PCs:** each one gets an owner file, so every tool runs without a licence key. In Revit click *Licence → Licence status* and copy *This computer's ID*; in `store/` run `npm run make-owner-file -- <ID> "Office PC 1"`; copy the file it makes to that PC as `%APPDATA%\IandI\owner.json` and restart Revit. The file is signed with your private key and works only on that one computer, so never give it to customers.
 
