@@ -15,7 +15,18 @@ import {
 
 const MACHINE_RE = /^[a-f0-9]{32,64}$/;
 
+// A failure here (for example a bad LICENCE_PRIVATE_KEY setting) answers Revit with a clear message, not an
+// empty error; the reason goes to the Vercel log.
 export default async (req) => {
+  try {
+    return await handle(req);
+  } catch (e) {
+    console.error('licence: ' + e.message);
+    return json(503, { error: 'The licence server is not ready. Please try again later, or contact us.' });
+  }
+};
+
+async function handle(req) {
   if (req.method !== 'POST') return json(405, { error: 'POST only' });
   const b = await readJSON(req);
   if (!b) return json(400, { error: 'Bad request' });
@@ -54,7 +65,7 @@ export default async (req) => {
   });
   if (!found) return json(404, { error: 'Licence key not found. Check it was copied completely.' });
   return json(answer.status, answer.body);
-};
+}
 
 // What to answer for this licence, and whether the changed licence must be saved.
 function decide(lic, b, machine) {

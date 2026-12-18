@@ -275,6 +275,28 @@ export function newLicence({ sku, revit, tool, email, name, company, source, pay
 
 // ------------------------------------------------------------------ signed licence file (checked offline by Revit)
 // RSA-SHA256 (PKCS#1 v1.5), so .NET RSACryptoServiceProvider.VerifyData can check it inside Revit.
+// The licence signing key from the LICENCE_PRIVATE_KEY setting, however it was pasted into Vercel: the one-line
+// LICENCE_PRIVATE_KEY.txt (line breaks written as \n), the private_key.pem file (real line breaks), or a paste
+// whose line breaks became spaces or vanished, or that gained quotes or spaces around it. The PEM is rebuilt
+// from its BEGIN/END lines and the base64 between them. Never logs or returns the key.
+let _key = { raw: null, key: null };
+export function signingKey() {
+  const raw = env('LICENCE_PRIVATE_KEY');
+  if (_key.raw === raw) return _key.key;
+  const s = raw.replace(/\\r/g, '').replace(/\\n/g, '\n');
+  const m = /-----BEGIN ([A-Z ]+)-----([\s\S]*?)-----END \1-----/.exec(s);
+  const body = m ? m[2].replace(/[^A-Za-z0-9+/=]/g, '') : '';
+  if (!body)
+    throw new Error('LICENCE_PRIVATE_KEY is not a private key: paste the whole of LICENCE_PRIVATE_KEY.txt into Vercel');
+  try {
+    const pem = `-----BEGIN ${m[1]}-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`;
+    _key = { raw, key: crypto.createPrivateKey(pem) };
+  } catch (e) {
+    throw new Error('LICENCE_PRIVATE_KEY could not be read as a private key (' + e.message + '): paste LICENCE_PRIVATE_KEY.txt again');
+  }
+  return _key.key;
+}
+
 export const RECHECK_DAYS = 7;
 export function signedFile(lic, machine) {
   const now = new Date();
@@ -296,7 +318,7 @@ export function signedFile(lic, machine) {
     check_after: checkAfter,
   };
   const body = Buffer.from(JSON.stringify(payload), 'utf8');
-  const sig = crypto.sign('sha256', body, env('LICENCE_PRIVATE_KEY').replace(/\\n/g, '\n'));
+  const sig = crypto.sign('sha256', body, signingKey());
   return { payload: body.toString('base64'), sig: sig.toString('base64') };
 }
 
@@ -312,7 +334,7 @@ export function signedTrial(t) {
     server_time: new Date().toISOString(),
   };
   const body = Buffer.from(JSON.stringify(payload), 'utf8');
-  const sig = crypto.sign('sha256', body, env('LICENCE_PRIVATE_KEY').replace(/\\n/g, '\n'));
+  const sig = crypto.sign('sha256', body, signingKey());
   return { payload: body.toString('base64'), sig: sig.toString('base64') };
 }
 
@@ -332,7 +354,7 @@ export function signedOwner(machine, label) {
     issued: new Date().toISOString(),
   };
   const body = Buffer.from(JSON.stringify(payload), 'utf8');
-  const sig = crypto.sign('sha256', body, env('LICENCE_PRIVATE_KEY').replace(/\\n/g, '\n'));
+  const sig = crypto.sign('sha256', body, signingKey());
   return { payload: body.toString('base64'), sig: sig.toString('base64') };
 }
 

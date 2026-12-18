@@ -419,6 +419,30 @@ r = await J(await post(admin, { action: 'problems' }, A));
 assert.equal(r.body.problems.length, 4, 'underpaid, wrong currency, no order, second payment');
 assert.match(JSON.stringify(r.body.problems), /below the order.*refund it|refund it.*below the order/s);
 
+// the signing key works however it was pasted into Vercel; a wrong value gets a clear answer, not an empty 500
+const keyLine = process.env.LICENCE_PRIVATE_KEY; // LICENCE_PRIVATE_KEY.txt: one line, line breaks written as \n
+const keyPem = keyLine.replace(/\\n/g, '\n');
+const pastes = {
+  'one line (LICENCE_PRIVATE_KEY.txt)': keyLine,
+  'the .pem file': keyPem,
+  'Windows line breaks': keyPem.replace(/\n/g, '\r\n'),
+  'in quotes, with spaces': '  "' + keyLine + '"  ',
+  'line breaks became spaces': keyPem.replace(/\n/g, ' '),
+  'line breaks lost': keyPem.replace(/\n/g, ''),
+};
+for (const [how, value] of Object.entries(pastes)) {
+  process.env.LICENCE_PRIVATE_KEY = value;
+  r = await J(await post(licence, { action: 'trial', machine: '9'.repeat(64) }));
+  assert.equal(r.status, 200, how);
+  const signed = Buffer.from(r.body.file.payload, 'base64');
+  assert.ok(crypto.verify('sha256', signed, publicKey, Buffer.from(r.body.file.sig, 'base64')), how);
+}
+process.env.LICENCE_PRIVATE_KEY = '<RSAKeyValue><Modulus>AQAB</Modulus></RSAKeyValue>'; // the public key by mistake
+r = await J(await post(licence, { action: 'trial', machine: '9'.repeat(64) }));
+assert.equal(r.status, 503, 'a wrong key setting: a clear answer');
+assert.match(r.body.error, /not ready/);
+process.env.LICENCE_PRIVATE_KEY = keyLine;
+
 // 6 trial registered on the server: same start date however often it is asked for
 const tm = 'd'.repeat(64);
 r = await J(await post(licence, { action: 'trial', machine: tm, pc: 'PC9' }));
