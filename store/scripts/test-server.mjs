@@ -34,7 +34,8 @@ const memStore = {
     return true;
   },
   async list({ prefix }) {
-    return { blobs: [...mem.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) };
+    const keys = [...mem.keys()].filter((k) => k.startsWith(prefix));
+    return { blobs: keys.map((key) => ({ key, value: JSON.parse(mem.get(key)) })) };
   },
 };
 setStore(memStore);
@@ -550,7 +551,8 @@ function fakeSupabase() {
     const limit = Number(u.searchParams.get('limit'));
     const offset = Number(u.searchParams.get('offset'));
     const keys = [...rows.keys()].filter((x) => x.startsWith(prefix)).sort();
-    return Response.json(keys.slice(offset, offset + limit).map((key) => ({ key })));
+    assert.equal(u.searchParams.get('select'), 'key,value', 'a list reads the values in the same request');
+    return Response.json(keys.slice(offset, offset + limit).map((key) => ({ key, value: rows.get(key) })));
   };
   return { rows, seen, fetchFn };
 }
@@ -568,7 +570,7 @@ assert.equal(fsb.seen[0].h.Authorization, undefined, 'new secret keys go in apik
 for (let i = 0; i < 2005; i++) await sb.setJSON('trial/' + String(i).padStart(4, '0'), { i });
 await sb.setJSON('pay/x', { key: 'A' });
 assert.equal((await sb.list({ prefix: 'trial/' })).blobs.length, 2005, 'listing reads every page');
-assert.deepEqual((await sb.list({ prefix: 'lic/' })).blobs, [{ key: 'lic/A' }]);
+assert.deepEqual((await sb.list({ prefix: 'lic/' })).blobs, [{ key: 'lic/A', value: { key: 'A', status: 'revoked' } }]);
 await sb.setJSON('x/B', { n: 0 });
 assert.equal(await sb.replace('x/B', { n: 1, _v: 1 }, 0), true, 'saved: nobody changed it since it was read');
 assert.equal(await sb.replace('x/B', { n: 9, _v: 1 }, 0), false, 'refused: it changed since it was read');
@@ -591,8 +593,11 @@ assert.ok(fsb.rows.has('lic/' + sbKey), 'licence stored as a row');
 r = await J(await post(licence, { action: 'activate', key: sbKey, machine: m1, revit: '2026' }));
 assert.equal(r.status, 200);
 assert.equal(fsb.rows.get('lic/' + sbKey).machines.length, 1);
+for (let i = 0; i < 1200; i++) fsb.rows.set('lic/IIBT-BULK-' + String(i).padStart(5, '0'), { key: 'B' + i, machines: [], issued: '' });
+const readsBefore = fsb.seen.length;
 r = await J(await post(admin, { action: 'list' }, A));
-assert.equal(r.body.licences.length, 1);
+assert.equal(r.body.licences.length, 1201, 'every licence listed');
+assert.equal(fsb.seen.length - readsBefore, 2, '1201 licences in 2 requests (1000 per page), not one request each');
 
 // 10 website enquiries: saved as rows; only from the company website; spam trap; validation; email is extra
 const saved = [];

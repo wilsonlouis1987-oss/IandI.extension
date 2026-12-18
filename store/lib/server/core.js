@@ -67,19 +67,20 @@ export function supabaseStore({ url, key, fetch: fetchFn = (...a) => fetch(...a)
       );
       return rows.length === 1;
     },
+    // Every record whose key starts with prefix, with its value: one request per 1000 records.
     async list({ prefix }) {
       const blobs = [];
       const pageSize = 1000;
       for (let offset = 0; ; offset += pageSize) {
         const rows = await call(
-          '?select=key&key=like.' +
+          '?select=key,value&key=like.' +
             encodeURIComponent(prefix + '*') +
             '&order=key&limit=' +
             pageSize +
             '&offset=' +
             offset,
         );
-        for (const r of rows) blobs.push({ key: r.key });
+        for (const r of rows) blobs.push({ key: r.key, value: r.value });
         if (rows.length < pageSize) break;
       }
       return { blobs };
@@ -157,12 +158,10 @@ export async function updateJSON(key, change) {
   }
   throw new Error('Too many changes at once to ' + key + ', try again');
 }
-export async function listKeys(prefix) {
+// [{ key, value }] of every record whose key starts with prefix, read in one go (not one request per record).
+export async function listJSON(prefix) {
   const s = await store();
-  const out = [];
-  const res = await s.list({ prefix });
-  for (const b of res.blobs) out.push(b.key);
-  return out;
+  return (await s.list({ prefix })).blobs;
 }
 
 // ------------------------------------------------------------------ customer sign-in (Supabase Auth, Google)

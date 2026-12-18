@@ -10,7 +10,7 @@ import {
   getJSON,
   putJSON,
   updateJSON,
-  listKeys,
+  listJSON,
   newLicence,
   sendKeyEmail,
   adminOk,
@@ -29,10 +29,8 @@ export default async (req) => {
 
   switch (b.action) {
     case 'list': {
-      const keys = await listKeys('lic/');
       const out = [];
-      for (const k of keys) {
-        const l = await getJSON(k);
+      for (const { value: l } of await listJSON('lic/')) {
         if (l)
           out.push({
             key: l.key,
@@ -111,9 +109,7 @@ export default async (req) => {
       return json(200, { licence: l });
     }
     case 'problems': {
-      const keys = await listKeys('problem/');
-      const out = [];
-      for (const k of keys) out.push(Object.assign({ id: k }, await getJSON(k)));
+      const out = (await listJSON('problem/')).map(({ key, value }) => Object.assign({ id: key }, value));
       return json(200, { problems: out });
     }
     default:
