@@ -2,6 +2,6 @@ title: "Interior"
 tooltip: "I&I BIM Tools - Interior"
 author: "I&I BIM Engineering Consultant"
 layout:
-  - RCP Setup
-  - Interior Design
-  - Interior
+  - "C01 Room Names and Finishes"
+  - "RCP Setup"
+  - "More Interior"

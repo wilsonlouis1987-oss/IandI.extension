@@ -1,0 +1,12 @@
+title: "Disciplines"
+tooltip: "I&I BIM Tools - Disciplines"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - "Architecture"
+  - "Structure"
+  - "MEP"
+  - "HVAC"
+  - "Plumbing"
+  - "Electrical"
+  - "Fire Protection"
+  - "Interior"

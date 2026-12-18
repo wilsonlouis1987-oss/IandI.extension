@@ -1,0 +1,7 @@
+title: "Setup Menus"
+tooltip: "I&I BIM Tools - Setup Menus"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - "Template"
+  - "Disciplines"
+  - "Standards"

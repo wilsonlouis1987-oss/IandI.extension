@@ -1,0 +1,11 @@
+title: "Walls + Doors"
+tooltip: "I&I BIM Tools - Walls + Doors"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - "B03 Walls from CAD"
+  - "B04 Doors from CAD"
+  - "B12 Line or CAD to Wall"
+  - "B13 Wall Layers from Image"
+  - "B29 Connect Walls"
+  - "B30 Change Wall Type"
+  - "B20 Doors Clear of Columns"

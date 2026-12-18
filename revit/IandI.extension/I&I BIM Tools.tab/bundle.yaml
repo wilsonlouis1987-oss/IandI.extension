@@ -1,12 +1,9 @@
 title: "I&I BIM Tools"
 layout:
-  - Setup
-  - BIM Standards
-  - Model
-  - Toolkit
-  - Interior
-  - Drawings
-  - Issue
-  - Data
-  - BIM Manager
-  - I&I
+  - "Setup"
+  - "Model"
+  - "Annotate"
+  - "Sheets"
+  - "Interior"
+  - "Issue"
+  - "I&I"

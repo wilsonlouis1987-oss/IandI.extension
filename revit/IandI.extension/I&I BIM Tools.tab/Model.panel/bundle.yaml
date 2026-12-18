@@ -2,6 +2,9 @@ title: "Model"
 tooltip: "I&I BIM Tools - Model"
 author: "I&I BIM Engineering Consultant"
 layout:
-  - Model
-  - More Model
-  - Site and Facade
+  - "Walls + Doors"
+  - "B14 3D Model from Plan Image"
+  - "B07 Slabs on Columns"
+  - "B08 Roof from Lines or CAD"
+  - "Model Menus"
+  - "More Model"

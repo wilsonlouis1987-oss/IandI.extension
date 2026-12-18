@@ -2,5 +2,9 @@ title: "Setup"
 tooltip: "I&I BIM Tools - Setup"
 author: "I&I BIM Engineering Consultant"
 layout:
-  - Project Template
-  - Setup
+  - "A00 New Project ISO19650"
+  - "A02 Levels from Excel"
+  - "A07 Project Units"
+  - "A13 BIM Standards"
+  - "Setup Menus"
+  - "More Setup"

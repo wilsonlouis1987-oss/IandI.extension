@@ -1,0 +1,3 @@
+title: "Auto Annotate"
+tooltip: "ANNOTATE the open plan: room tags with area, door tags D1 D2.., window tags W1 W2.., wall tags, grid-to-grid chain + overall dimensions; sections / elevations: level heads + level and grid dimensions. Missing tags are loaded. Run again = no duplicates."
+author: "I&I BIM Engineering Consultant"

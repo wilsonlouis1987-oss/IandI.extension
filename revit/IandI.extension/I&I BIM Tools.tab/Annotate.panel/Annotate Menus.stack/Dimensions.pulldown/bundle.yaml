@@ -1,0 +1,10 @@
+title: "Dimensions"
+tooltip: "I&I BIM Tools - Dimensions"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - "D16a Grid to Grid Dimensions"
+  - "D16b Wall to Wall Dimensions"
+  - "D16c Wall to Door Dimensions"
+  - "D16d Wall to Window Dimensions"
+  - "D16e Wall Thickness Dimensions"
+  - "D16f Overall Dimensions"

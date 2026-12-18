@@ -1,0 +1,8 @@
+title: "Stairs"
+tooltip: "I&I BIM Tools - Stairs"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - "B09 Stairs from CAD Layers"
+  - "B10 Stairs in Stair Rooms"
+  - "B18 Stairs from Lines"
+  - "B24 Automatic Stair Generator"

@@ -1,3 +1,0 @@
-title: "B14 3D Model from Plan Image"
-tooltip: "PLAN TO 3D: JPG / PNG / PDF floor plan -> dimensions written on the plan are read for the scale -> plan picture at true scale (else: a dimension line, PDF 1:100, outer wall thickness or building width) -> walls with their thickness (solid, hatched, double-line, thin inner walls; grey floor fills ignored), doors and windows in the gaps, 3D view"
-author: "I&I BIM Engineering Consultant"

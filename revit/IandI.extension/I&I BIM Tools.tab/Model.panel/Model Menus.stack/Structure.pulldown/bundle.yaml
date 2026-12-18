@@ -1,0 +1,10 @@
+title: "Structure"
+tooltip: "I&I BIM Tools - Structure"
+author: "I&I BIM Engineering Consultant"
+layout:
+  - "B05 Resize Columns"
+  - "B19 Columns and Beams"
+  - "B06 Footings and Beams"
+  - "B40 Footings Below Columns"
+  - "B21 Lintels and Jambs"
+  - "B16 Slab on Outer Wall"

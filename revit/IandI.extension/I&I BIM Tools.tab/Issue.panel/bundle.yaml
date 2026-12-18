@@ -2,5 +2,6 @@ title: "Issue"
 tooltip: "I&I BIM Tools - Issue"
 author: "I&I BIM Engineering Consultant"
 layout:
-  - Revit Version Converter
-  - Issue
+  - "E02 Export PDF DWG ISO"
+  - "E01 Model QA Report"
+  - "More Issue"

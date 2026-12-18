@@ -1,6 +1,6 @@
 # I&I BIM Tools – pyRevit extension (v2.0.0)
 
-Adds an **I&I BIM Tools** tab to Revit with **10 panels and 167 tools**, plus a **Licence** button.
+Adds an **I&I BIM Tools** tab to Revit with **7 groups and 167 tools**, plus a **Licence** button.
 
 ## Build the installer
 - **GitHub:** push a change under `revit/` (or run *Actions → Build Revit installer → Run workflow*). The workflow `.github/workflows/build-installer.yml` compiles `setup.iss`, and the installer `.exe` appears under *Actions → the run → Artifacts*.
