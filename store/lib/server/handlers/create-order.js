@@ -4,6 +4,7 @@
 // signed-in customer's Google email, and the order carries their account id.
 import { CATALOG, product, REVIT_VERSIONS } from '../catalog.js';
 import { json, readJSON, cleanText, env, razorpayAuth, signedInUser } from '../core.js';
+import { singleTool } from '../single-tool.js';
 
 export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'POST only' });
@@ -28,13 +29,16 @@ export default async (req) => {
   if (p.perVersion && !REVIT_VERSIONS.includes(revit))
     return json(400, { error: 'Please choose your Revit version' });
 
-  const tool = sku === 'TOOL' ? cleanText(b.tool, 40) : '';
-  if (sku === 'TOOL' && !tool) return json(400, { error: 'Please choose the tool' });
-  // A tool sold on its own at its own price (e.g. BEP $49) cannot be bought as "any other single tool".
-  const own = Object.values(CATALOG).find(
-    (x) => sku === 'TOOL' && x.tools.length === 1 && x.tools[0].toUpperCase() === tool.toUpperCase(),
-  );
-  if (own) return json(400, { error: `${tool} has its own price: choose "${own.name}" in the product list` });
+  // Any other single tool: the licence gets the exact ID the Revit extension checks, never the typed text.
+  let tool = '';
+  if (sku === 'TOOL') {
+    const t = singleTool(b.tool);
+    if (t.error) return json(400, { error: t.error });
+    tool = t.id;
+    // A tool sold on its own at its own price (e.g. BEP $49) cannot be bought here at the single-tool price.
+    const own = Object.values(CATALOG).find((x) => x.tools.length === 1 && x.tools[0] === tool);
+    if (own) return json(400, { error: `${t.name} has its own price: choose "${own.name}" in the product list` });
+  }
 
   const currency = b.currency === 'USD' ? 'USD' : 'INR';
   const amount = currency === 'USD' ? p.usd : p.inr;

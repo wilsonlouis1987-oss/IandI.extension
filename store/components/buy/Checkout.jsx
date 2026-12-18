@@ -175,7 +175,7 @@ export default function Checkout({ products, revits, installer, initial }) {
     const body = {
       sku: form.sku,
       revit: form.revit,
-      tool: form.tool.trim().toUpperCase(),
+      tool: form.tool.trim(), // the server finds the tool and saves the exact ID Revit checks
       name: form.name.trim(),
       company: form.company.trim(),
       currency: form.currency,
@@ -370,9 +370,9 @@ export default function Checkout({ products, revits, installer, initial }) {
                 ) : null}
                 {p.sku === 'TOOL' ? (
                   <label className="co-field">
-                    <span>Tool code</span>
+                    <span>Tool code or name</span>
                     <input maxLength={40} placeholder="For example B14" value={form.tool} onChange={set('tool')} />
-                    <small>The code shown on the tool in the store&apos;s tool list.</small>
+                    <small>As shown in the store&apos;s tool list, for example B14 or Door Schedule.</small>
                   </label>
                 ) : null}
                 <fieldset className="co-choice">

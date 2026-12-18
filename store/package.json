@@ -11,7 +11,8 @@
     "test": "node scripts/test-server.mjs",
     "make-keys": "node scripts/make-keys.mjs",
     "format": "prettier --write app components lib scripts",
-    "make-owner-file": "node scripts/make-owner-file.mjs"
+    "make-owner-file": "node scripts/make-owner-file.mjs",
+    "tool-ids": "node scripts/tool-ids.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

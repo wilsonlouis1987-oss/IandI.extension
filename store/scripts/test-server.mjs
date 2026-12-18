@@ -10,6 +10,9 @@ import catalog from '../lib/server/handlers/catalog.js';
 import contact from '../lib/server/handlers/contact.js';
 import enquiry from '../lib/server/handlers/enquiry.js';
 import { CATALOG } from '../lib/server/catalog.js';
+import { existsSync } from 'node:fs';
+import { readToolIds, TAB } from './tool-ids.mjs';
+import { TOOL_IDS } from '../lib/server/tool-ids.js';
 
 // ---- fake storage
 const mem = new Map();
@@ -146,6 +149,28 @@ assert.equal(r.status, 400, 'A00 not sold as a $19 single tool');
 assert.ok(r.body.error.includes('BEP tool'));
 r = await J(await post(createOrder, { sku: 'TOOL', revit: '2026', tool: 'B14', currency: 'USD' }, BUYER));
 assert.equal(r.body.amount, 1900, 'any other tool $19');
+// single tools: the order (and so the licence) carries the exact ID the Revit extension checks
+const toolOrder = async (tool) => J(await post(createOrder, { sku: 'TOOL', revit: '2026', tool }, BUYER));
+for (const [typed, id] of [
+  ['d03a', 'D03a'],
+  ['D03A', 'D03a'],
+  [' Ceiling From Rooms ', 'Ceiling from Rooms'],
+  ['A14.05', 'A14'],
+  ['door schedule', 'Door Schedule'],
+]) {
+  r = await toolOrder(typed);
+  assert.equal(r.status, 200, typed);
+  assert.equal(lastOrder.notes.tool, id, typed + ' -> ' + id);
+}
+r = await toolOrder('B99');
+assert.equal(r.status, 400);
+assert.match(r.body.error, /No tool has the code "B99"/, 'unknown code refused before paying');
+r = await toolOrder('MGR');
+assert.match(r.body.error, /shared by several tools/, 'a code several tools share needs the name');
+r = await toolOrder('E05');
+assert.match(r.body.error, /free/, 'a tool with no licence check is not sold');
+r = await toolOrder('Folder Structure');
+assert.match(r.body.error, /Folder System/, 'Folder Structure has its own price');
 r = await J(
   await post(
     createOrder,
@@ -703,4 +728,12 @@ const badIns = supabaseInserter({
 await assert.rejects(badIns('enquiries', {}), /Supabase 404/);
 
 assert.deepEqual(mailedBeforeSaved, [], 'every licence was saved before its email was sent');
+// lib/server/tool-ids.js matches the Revit extension (checked wherever the extension is there, as on GitHub)
+const tab = process.env.TOOL_TAB || TAB;
+if (existsSync(tab)) {
+  const { ids, missing } = readToolIds(tab);
+  assert.deepEqual(missing, [], 'every tool in the store list has its script in the extension');
+  assert.deepEqual(ids, TOOL_IDS, 'lib/server/tool-ids.js is out of date: run npm run tool-ids');
+  console.log('tool IDs match the extension:', Object.keys(ids).length, 'tools');
+} else console.log('tool IDs: the Revit extension is not here, comparison skipped');
 console.log('ALL SERVER TESTS PASSED');

@@ -3,6 +3,7 @@
 // {action: "revoke"|"restore", key} | {action: "reset", key} (frees all computers) | {action: "resend", key}
 // {action: "problems"}
 import { product, REVIT_VERSIONS } from '../catalog.js';
+import { singleTool } from '../single-tool.js';
 import {
   json,
   readJSON,
@@ -62,8 +63,9 @@ export default async (req) => {
       if (!email) return json(400, { error: 'Valid email needed' });
       if (p.perVersion && !REVIT_VERSIONS.includes(String(b.revit)))
         return json(400, { error: 'Choose a Revit version' });
-      const tool = b.sku === 'TOOL' ? cleanText(b.tool, 40) : '';
-      if (b.sku === 'TOOL' && !tool) return json(400, { error: 'Tool code needed' });
+      const t = b.sku === 'TOOL' ? singleTool(b.tool) : {};
+      if (t.error) return json(400, { error: t.error });
+      const tool = t.id || '';
       const lic = newLicence({
         sku: b.sku,
         revit: b.revit,
