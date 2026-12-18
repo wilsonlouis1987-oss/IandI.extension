@@ -1123,8 +1123,9 @@ textarea::placeholder {
   color: var(--mute);
   overflow-wrap: anywhere;
 }
-/* Enquiry sent: the copy and email buttons are only for when sending failed. */
-.done.sent .fb {
+/* Enquiry sent: only the thank-you heading. The enquiry text and the copy, email and call buttons are
+   only for when sending failed. */
+.done.sent > :not(h3) {
   display: none;
 }
 #fm button[type='submit']:disabled {
