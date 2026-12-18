@@ -4,5 +4,7 @@ export default function sitemap() {
     { url: 'https://store.i-and-i-bim.com/' },
     { url: 'https://store.i-and-i-bim.com/buy' },
     { url: 'https://store.i-and-i-bim.com/refund' },
+    { url: 'https://store.i-and-i-bim.com/terms' },
+    { url: 'https://store.i-and-i-bim.com/privacy' },
   ];
 }

@@ -321,7 +321,9 @@ export default function Checkout({ products, revits, installer, initial }) {
                     <button type="button" className="co-google" disabled={busy} onClick={signIn}>
                       <GoogleIcon /> Continue with Google
                     </button>
-                    <p className="co-fine">New here? Signing in creates your I&amp;I BIM account.</p>
+                    <p className="co-fine">
+                      New here? Signing in creates your I&amp;I BIM account. <a href="/privacy">Privacy policy</a>
+                    </p>
                   </>
                 ) : auth.status === 'off' ? (
                   <p className="co-lead">
@@ -440,7 +442,8 @@ export default function Checkout({ products, revits, installer, initial }) {
                 </button>
                 {message}
                 <p className="co-fine">
-                  By paying you accept our <a href="/refund">refund and cancellation policy</a>.
+                  By paying you accept our <a href="/terms">terms</a> and{' '}
+                  <a href="/refund">refund policy</a>. <a href="/privacy">Privacy</a>
                 </p>
               </Step>
             </div>
