@@ -1,7 +1,7 @@
 // Offline test of the whole flow with fake Razorpay / Resend / storage:  npm test
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-import { setStore, signedOwner, supabaseStore, setInserter, supabaseInserter } from '../lib/server/core.js';
+import { setStore, signedOwner, supabaseStore, setInserter, supabaseInserter, getJSON } from '../lib/server/core.js';
 import createOrder from '../lib/server/handlers/create-order.js';
 import webhook from '../lib/server/handlers/razorpay-webhook.js';
 import licence from '../lib/server/handlers/licence.js';
@@ -76,6 +76,7 @@ const BUYER = { authorization: 'Bearer tok-buyer' };
 
 // ---- fake fetch
 const mails = [];
+const mailedBeforeSaved = [];
 let lastOrder;
 const orders = new Map();
 globalThis.fetch = async (url, opt = {}) => {
@@ -89,7 +90,12 @@ globalThis.fetch = async (url, opt = {}) => {
     return o ? Response.json(o) : new Response('{"error":"not found"}', { status: 404 });
   }
   if (url === 'https://api.resend.com/emails') {
-    mails.push(JSON.parse(opt.body));
+    const m = JSON.parse(opt.body);
+    // a licence email may go out only once its licence is saved in the database (checked at the end:
+    // an error thrown here would be caught by the code that sends the email)
+    const k = m.subject.includes('licence key') && m.text.match(/IIBT-[A-Z0-9-]+/)[0];
+    if (k && !(await getJSON('lic/' + k))) mailedBeforeSaved.push(k);
+    mails.push(m);
     return new Response('{"id":"m1"}', { status: 200 });
   }
   if (url === 'https://abc.supabase.co/auth/v1/user') {
@@ -203,11 +209,12 @@ assert.ok(mails[0].text.includes(dl) && mails[0].html.includes('href="' + dl + '
 const lic1 = JSON.parse(mem.get('lic/' + key));
 assert.equal(lic1.userId, 'user-1', 'licence linked to the Google account');
 assert.deepEqual(
-  [lic1.sku, lic1.revit, lic1.email, lic1.tools.length],
-  ['PRO', '2026', 'buyer@firm.in', 0],
+  [lic1.sku, lic1.revit, lic1.email, lic1.tools.length, lic1.paymentId, lic1.orderId],
+  ['PRO', '2026', 'buyer@firm.in', 0, 'pay_1', lastOrder.id],
   "the browser's payment notes are ignored: what was bought comes from the order",
 );
 assert.equal(mails[0].to[0], 'buyer@firm.in');
+assert.deepEqual(lic1.paid, { amount: 1499900, currency: 'INR', method: '' }, 'amount paid saved on the licence');
 
 // webhook edge cases. hook() sends a signed event; paid() is a captured payment of a whole order.
 const hook = async (ev) => {
@@ -695,4 +702,5 @@ const badIns = supabaseInserter({
 });
 await assert.rejects(badIns('enquiries', {}), /Supabase 404/);
 
+assert.deepEqual(mailedBeforeSaved, [], 'every licence was saved before its email was sent');
 console.log('ALL SERVER TESTS PASSED');

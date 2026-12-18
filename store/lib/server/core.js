@@ -240,7 +240,8 @@ export function normKey(k) {
 }
 
 // One licence record, stored at "lic/<KEY>".
-export function newLicence({ sku, revit, tool, email, name, company, source, paymentId, orderId, userId }) {
+// paid: { amount (paise or cents), currency, method } of the Razorpay payment; none for keys made in /admin.
+export function newLicence({ sku, revit, tool, email, name, company, source, paymentId, orderId, userId, paid }) {
   const p = product(sku);
   if (!p) throw new Error('Unknown product ' + sku);
   const now = new Date();
@@ -269,6 +270,7 @@ export function newLicence({ sku, revit, tool, email, name, company, source, pay
     paymentId: paymentId || '',
     orderId: orderId || '',
     userId: userId || '',
+    paid: paid || null,
   };
 }
 

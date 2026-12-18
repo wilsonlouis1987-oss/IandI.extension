@@ -69,6 +69,7 @@ export default async (req) => {
     paymentId: pay.id,
     orderId: order.id,
     userId: n.user_id,
+    paid: { amount: Number(pay.amount), currency: pay.currency, method: pay.method || '' },
   });
   // One licence per order. Only one request can claim the order, even when Razorpay sends the event twice at
   // the same moment. A second payment on the same order (a retry, a late UPI success) is logged for a refund.
@@ -88,6 +89,7 @@ export default async (req) => {
     // An earlier attempt claimed the order but stopped before saving the licence: finish it with that key.
     lic.key = first.key;
   }
+  // Everything is saved before the email goes out: if a save fails, no email is sent and Razorpay tries again.
   await putJSON('lic/' + lic.key, lic);
   await putJSON('pay/' + pay.id, { key: lic.key, at: lic.issued });
 
