@@ -1,6 +1,7 @@
 // Builds lib/server/tool-ids.js: for each tool in lib/store/tools.js, the ID that its script in the Revit
-// extension checks (the first argument of guard(), require() or dyn_guard()), or null when the script checks
-// no licence (the tool is free). A single-tool licence must carry exactly that ID, or it unlocks nothing.
+// extension checks (the first argument of its guard(), require() or dyn_guard() call, also under another
+// name such as _iandi_require()), or null when the script checks no licence (the tool is free).
+// A single-tool licence must carry exactly that ID, or it unlocks nothing.
 //
 //   npm run tool-ids                 rewrite the file from ../revit (run after adding or renaming a tool)
 //   npm run tool-ids -- <tab folder> read the extension from somewhere else
@@ -38,7 +39,8 @@ function scripts(tab) {
       const p = join(d, f);
       if (statSync(p).isDirectory()) return walk(p);
       if (!/^script\.(py|dyn)$/.test(f)) return;
-      const m = readFileSync(p, 'utf8').match(/\b(?:dyn_guard|guard|require)\(\s*u?['"]([^'"]+)['"]/);
+      // dyn_guard(...), iilic_core.guard(...), _iandi_require(...): any name ending in guard or require
+      const m = readFileSync(p, 'utf8').match(/(?:guard|require)\(\s*u?['"]([^'"]+)['"]/);
       out.push({ button: p.split(/[\\/]/).slice(-2, -1)[0].replace(/\.\w+button$/, ''), id: m ? m[1] : null });
     });
   walk(tab);

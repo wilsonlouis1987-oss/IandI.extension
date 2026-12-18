@@ -167,8 +167,8 @@ assert.equal(r.status, 400);
 assert.match(r.body.error, /No tool has the code "B99"/, 'unknown code refused before paying');
 r = await toolOrder('MGR');
 assert.match(r.body.error, /shared by several tools/, 'a code several tools share needs the name');
-r = await toolOrder('E05');
-assert.match(r.body.error, /free/, 'a tool with no licence check is not sold');
+r = await toolOrder('e05');
+assert.equal(lastOrder.notes.tool, 'Revit Version Converter', 'a tool checked by its button name');
 r = await toolOrder('Folder Structure');
 assert.match(r.body.error, /Folder System/, 'Folder Structure has its own price');
 r = await J(

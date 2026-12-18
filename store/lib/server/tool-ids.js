@@ -151,7 +151,7 @@ export const TOOL_IDS = {
   "Door Schedule": "Door Schedule",
   "Window Schedule": "Window Schedule",
   "Material List": "Material List",
-  "Revit Version Converter": null,
+  "Revit Version Converter": "Revit Version Converter",
   "Asset ID Numbers": "Asset ID Numbers",
   "Asset Information": "Asset Information",
   "Asset Schedules": "Asset Schedules",
@@ -165,7 +165,7 @@ export const TOOL_IDS = {
   "Model Problems": "Model Problems",
   "Progress Report": "Progress Report",
   "Folder Structure": "Folder Structure",
-  "Working Time Tracker": null,
-  "I&I Assistant": null,
-  "Scripts List": null
+  "Working Time Tracker": "Tracker",
+  "I&I Assistant": "I&I Assistant",
+  "Scripts List": "Scripts List"
 };
