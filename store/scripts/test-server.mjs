@@ -240,6 +240,7 @@ assert.deepEqual(
   "the browser's payment notes are ignored: what was bought comes from the order",
 );
 assert.equal(mails[0].to[0], 'buyer@firm.in');
+assert.equal(mails[0].reply_to, 'info@i-and-i-bim.com', 'replies to the licence email reach the company inbox');
 assert.deepEqual(lic1.paid, { amount: 1499900, currency: 'INR', method: '' }, 'amount paid saved on the licence');
 
 // webhook edge cases. hook() sends a signed event; paid() is a captured payment of a whole order.

@@ -394,7 +394,15 @@ export async function sendKeyEmail(lic) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [lic.email], subject: 'Your I&I BIM Tools licence key', text, html }),
+    // Replies go to the company inbox (Zoho), not to the sending address, which has no mailbox.
+    body: JSON.stringify({
+      from,
+      to: [lic.email],
+      reply_to: env('REPLY_TO', 'info@i-and-i-bim.com'),
+      subject: 'Your I&I BIM Tools licence key',
+      text,
+      html,
+    }),
   });
   if (!res.ok) throw new Error('Resend ' + res.status + ': ' + (await res.text()).slice(0, 200));
   return { sent: true };
