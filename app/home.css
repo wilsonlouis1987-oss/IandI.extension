@@ -61,6 +61,12 @@ p {
 a {
   color: inherit;
 }
+/* Computers have no dialler, so there the phone number is plain text; phones open the dialler. */
+@media (hover: hover) and (pointer: fine) {
+  a[href^='tel:'] {
+    pointer-events: none;
+  }
+}
 img {
   max-width: 100%;
   height: auto;
@@ -1316,6 +1322,11 @@ footer small {
   color: var(--mute);
 }
 .tbr {
+  display: flex;
+  gap: 18px;
+}
+.tbr a {
+  text-decoration: none;
   color: var(--gold);
 }
 /* who */
@@ -1562,7 +1573,7 @@ footer small {
 .topbar .tb {
   color: #cfc8bc;
 }
-.tbr {
+.tbr a {
   color: #e8c172;
 }
 header {
@@ -4862,6 +4873,11 @@ footer .flogo {
     font-size: 13px;
     color: var(--mute);
     line-height: 1.5;
+  }
+  #contact .eqh a {
+    color: var(--gold);
+    text-decoration: none;
+    white-space: nowrap;
   }
   #contact .eqx {
     flex: none;

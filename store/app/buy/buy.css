@@ -162,3 +162,9 @@ button.link {
   font-weight: 600;
   text-decoration: underline;
 }
+/* Computers have no dialler, so there the phone number is plain text; phones open the dialler. */
+@media (hover: hover) and (pointer: fine) {
+  a[href^='tel:'] {
+    pointer-events: none;
+  }
+}

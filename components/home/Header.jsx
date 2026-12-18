@@ -7,7 +7,9 @@ export default function Header() {
           <span className="tbl">
             Kochi, Kerala · Projects across Qatar, Saudi Arabia, Belgium, the US and India
           </span>
-          <span className="tbr">808 966 0777</span>
+          <span className="tbr">
+            <a href="mailto:info@i-and-i-bim.com">info@i-and-i-bim.com</a>
+          </span>
         </div>
       </div>
       <div className="nav">

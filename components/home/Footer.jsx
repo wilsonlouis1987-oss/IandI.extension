@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Contact</h4>
-            <span>808 966 0777</span>
+            <a href="tel:+918089660777">808 966 0777</a>
             <a href="mailto:info@i-and-i-bim.com">info@i-and-i-bim.com</a>
             <span>Kochi, Kerala, India</span>
             <a href="#contact">Send an enquiry</a>

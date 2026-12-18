@@ -7,6 +7,7 @@ import initProjectRing from '@/lib/home/project-ring';
 import initWhyUs from '@/lib/home/why-us';
 import initWhyVideo from '@/lib/home/why-video';
 import initEnquiry from '@/lib/home/enquiry';
+import initMailLinks from '@/lib/home/mail-links';
 import initTeamProfiles from '@/lib/home/team-profiles';
 
 // Same order as the original <script> tags at the end of index.html.
@@ -18,6 +19,7 @@ const INITS = [
   initWhyVideo,
   initEnquiry,
   initTeamProfiles,
+  initMailLinks,
 ];
 
 let started = false;

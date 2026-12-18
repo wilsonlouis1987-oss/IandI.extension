@@ -94,7 +94,7 @@ export default function TermsPage() {
         When these terms change, we update this page and the date at the top; the terms you accepted still apply
         to licences already bought. These terms are governed by the laws of India, and the courts of Kochi
         (Ernakulam), Kerala have jurisdiction. Contact: I&amp;I BIM Engineering Consultant, Kochi, Kerala, India,{' '}
-        <a href="mailto:info@i-and-i-bim.com">info@i-and-i-bim.com</a>, +91 808 966 0777.
+        <a href="mailto:info@i-and-i-bim.com">info@i-and-i-bim.com</a>, <a href="tel:+918089660777">+91 808 966 0777</a>.
       </p>
     </LegalPage>
   );

@@ -15,12 +15,12 @@ export default function Contact() {
             workflow with our team.
           </p>
           <div>
-            <span className="phone">
+            <a className="phone" href="tel:+918089660777">
               <svg aria-hidden="true">
                 <use href="#ic-phone" />
               </svg>
               <b>808 966 0777</b>
-            </span>{' '}
+            </a>{' '}
             <a className="phone" href="mailto:info@i-and-i-bim.com">
               <svg aria-hidden="true">
                 <use href="#ic-mail" />
@@ -43,7 +43,7 @@ export default function Contact() {
               <p>
                 I&amp;I BIM Engineering Consultant · Kochi, Kerala
                 <br />
-                808 966 0777
+                <a href="tel:+918089660777">808 966 0777</a>
               </p>
             </div>
             <button type="button" className="eqx" id="eqx" aria-label="Close the enquiry form">
