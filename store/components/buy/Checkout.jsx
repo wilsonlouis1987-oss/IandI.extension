@@ -287,7 +287,7 @@ export default function Checkout() {
         </div>
         <p className="small">
           UPI, cards and net banking. Your licence key is emailed as soon as the payment succeeds. Prices
-          include launch discounts.
+          include launch discounts. <a href="/refund">Refund policy</a>
         </p>
       </div>
       <div className={'card' + (done ? '' : ' hide')} id="done">

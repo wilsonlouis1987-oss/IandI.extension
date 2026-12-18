@@ -152,7 +152,9 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>What is your refund policy?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            [Refund policy to be confirmed.]
+            Within 7 days of purchase, you get a full refund if your key has not been activated, or if the
+            tools do not work on your Revit version and our support could not fix it. Please try the free
+            30-day trial first. <a href="/refund">Full refund and cancellation policy</a>
           </p>
         </div>
       </div>

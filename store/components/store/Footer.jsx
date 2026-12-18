@@ -20,9 +20,14 @@ export default function Footer() {
           style={{ height: '72px', width: 'auto', display: 'block' }}
         />{' '}
         <span>© 2026 I&amp;I BIM Engineering Consultant · Kochi, Kerala</span>{' '}
-        <a href="#contact" style={{ color: '#E8C877' }}>
-          Contact us
-        </a>
+        <span style={{ display: 'flex', gap: '16px' }}>
+          <a href="/refund" style={{ color: '#E8C877' }}>
+            Refund policy
+          </a>
+          <a href="#contact" style={{ color: '#E8C877' }}>
+            Contact us
+          </a>
+        </span>
       </div>
     </footer>
   );
