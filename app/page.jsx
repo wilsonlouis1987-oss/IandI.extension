@@ -26,7 +26,7 @@ import HomeScripts from '@/components/home/HomeScripts';
 import { STRUCTURED_DATA } from '@/lib/home/structured-data';
 
 const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;600&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap';
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap';
 
 export const metadata = {
   metadataBase: new URL('https://i-and-i-bim.com'),

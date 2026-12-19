@@ -6,7 +6,7 @@
    IDEA a jewellery-house window: black velvet ground, gold hairlines, objects lit one at a time
    PICTURE full-bleed material study in the hero, then a gold-line LOD ladder and lit photo panels
    COLOUR black #070605, panel #13110e, logo gold #dcb468, cream text #15130f
-   TYPE Cormorant Garamond headlines, Cinzel for the logo-style name, Jost text
+   TYPE the store's fonts: Space Grotesk for headings, names and numbers, Inter for text
    LAYOUT laptop: photo hero with headline panel bottom-left; phone: photo, headline, buttons, stats */
 :root {
   color-scheme: light;
@@ -33,7 +33,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    400 16px/1.7 Jost,
+    400 16px/1.7 Inter,
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -41,7 +41,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-weight: 500;
   line-height: 1.02;
   margin: 0;
@@ -49,7 +49,7 @@ h3 {
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(38px, 4.6vw, 64px);
+  font-size: clamp(31px, 3.8vw, 52px);
 }
 h3 {
   font-size: 26px;
@@ -73,7 +73,7 @@ img {
   display: block;
 }
 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--gold);
 }
 .band {
@@ -86,15 +86,15 @@ em {
   margin: 0 auto;
 }
 .kick {
-  font-family: Cinzel, serif;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-size: 14px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   color: var(--gold);
   margin-bottom: 16px;
 }
 .lead {
   font-size: 18px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--mute);
   max-width: 58ch;
 }
@@ -114,8 +114,8 @@ em {
   background: var(--gold);
   color: #ffffff;
   font:
-    600 15px Jost,
-    sans-serif;
+    600 15px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.04em;
   text-decoration: none;
   border: 1px solid var(--gold);
@@ -188,16 +188,16 @@ header {
   width: auto;
 }
 .brand span {
-  font-family: Cinzel, serif;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-size: 14px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   color: var(--gold);
   line-height: 1.3;
   white-space: nowrap;
 }
 .brand small {
   display: block;
-  font-family: Jost, sans-serif;
+  font-family: Inter, system-ui, sans-serif;
   letter-spacing: 0.06em;
   font-size: 11px;
   color: var(--mute);
@@ -398,7 +398,7 @@ header {
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
 }
 .script {
-  font-family: 'Pinyon Script', cursive;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-weight: 400;
   color: var(--gold);
   font-size: 1.32em;
@@ -456,8 +456,8 @@ header {
 .founder b {
   display: block;
   font:
-    500 26px/1.1 'Cormorant Garamond',
-    serif;
+    500 26px/1.1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--ink);
 }
 .founder small {
@@ -486,8 +486,8 @@ header {
 .stats b {
   display: block;
   font:
-    500 clamp(40px, 4vw, 58px)/1 'Cormorant Garamond',
-    serif;
+    500 clamp(40px, 4vw, 58px)/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
 }
 .stats span {
@@ -503,8 +503,8 @@ header {
 }
 .intro .q {
   font:
-    italic 500 clamp(30px, 3.4vw, 48px)/1.15 'Cormorant Garamond',
-    serif;
+    500 clamp(25px, 2.8vw, 39px)/1.15 'Space Grotesk',
+    Inter, system-ui, sans-serif;
 }
 .intro .q b {
   color: var(--gold);
@@ -590,8 +590,8 @@ header {
 }
 .svc .n {
   font:
-    italic 500 24px 'Cormorant Garamond',
-    serif;
+    500 24px 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
   flex: none;
   width: 34px;
@@ -642,12 +642,12 @@ header {
 }
 .lv b {
   font:
-    500 30px/1 'Cormorant Garamond',
-    serif;
+    500 30px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
 }
 .lv h3 {
-  font-family: Jost, sans-serif;
+  font-family: Inter, system-ui, sans-serif;
   font-size: 16px;
   font-weight: 500;
 }
@@ -772,14 +772,14 @@ header {
   right: clamp(20px, 3vw, 36px);
   top: clamp(18px, 2.6vw, 30px);
   font:
-    500 44px/1 'Cormorant Garamond',
-    serif;
+    500 44px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: rgba(154, 116, 50, 0.35);
 }
 .pk {
-  font-family: Cinzel, serif;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   color: var(--gold);
   padding-right: 60px;
 }
@@ -894,8 +894,8 @@ header {
 }
 .step .w {
   font:
-    italic 500 clamp(36px, 3.4vw, 50px)/1 'Cormorant Garamond',
-    serif;
+    500 clamp(36px, 3.4vw, 50px)/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
 }
 .step p {
@@ -929,8 +929,8 @@ header {
   display: grid;
   place-items: center;
   font:
-    500 32px/1 Cinzel,
-    serif;
+    500 32px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
 }
 .av.photo {
@@ -943,9 +943,9 @@ header {
   font-size: 32px;
 }
 .role {
-  font-family: Cinzel, serif;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   color: var(--gold);
   margin: 6px 0 12px;
 }
@@ -991,8 +991,8 @@ header {
   padding-top: 20px;
   border-top: 1px solid var(--line);
   font:
-    italic 500 22px/1.3 'Cormorant Garamond',
-    serif;
+    500 22px/1.3 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--ink);
 }
 /* faq */
@@ -1050,8 +1050,8 @@ header {
 }
 .phone b {
   font:
-    500 34px/1 'Cormorant Garamond',
-    serif;
+    500 34px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   white-space: nowrap;
 }
 a.phone:hover b {
@@ -1085,8 +1085,8 @@ input,
 select,
 textarea {
   font:
-    16px/1.4 Jost,
-    sans-serif;
+    16px/1.4 Inter,
+    system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--line);
@@ -1124,8 +1124,8 @@ textarea::placeholder {
   margin: 0;
   white-space: pre-wrap;
   font:
-    14px/1.6 Jost,
-    sans-serif;
+    14px/1.6 Inter,
+    system-ui, sans-serif;
   color: var(--mute);
   overflow-wrap: anywhere;
 }
@@ -1361,7 +1361,7 @@ footer small {
   stroke-linejoin: round;
 }
 .wt h3 {
-  font-size: 28px;
+  font-size: 23px;
 }
 .wt p {
   color: var(--mute);
@@ -1376,8 +1376,8 @@ footer small {
 }
 .pfil button {
   font:
-    500 14px Jost,
-    sans-serif;
+    500 14px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.03em;
   min-height: 44px;
   padding: 0 18px;
@@ -1426,9 +1426,9 @@ footer small {
 }
 .fgrid h4 {
   font:
-    500 13px Cinzel,
-    serif;
-  letter-spacing: 0.14em;
+    500 13px 'Space Grotesk',
+    Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
   color: var(--gold);
   margin: 0 0 14px;
 }
@@ -1502,13 +1502,13 @@ footer small {
 }
 .ak {
   font:
-    500 12px Cinzel,
-    serif;
-  letter-spacing: 0.12em;
+    500 12px 'Space Grotesk',
+    Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
   color: var(--gold);
 }
 .art h3 {
-  font-size: 28px;
+  font-size: 23px;
 }
 .art summary p {
   color: var(--mute);
@@ -1694,15 +1694,15 @@ footer small {
 }
 .dn {
   font:
-    500 30px/1 'Cormorant Garamond',
-    serif;
+    500 30px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
 }
 .dt b {
   display: block;
   font:
-    500 clamp(24px, 2.4vw, 32px)/1.1 'Cormorant Garamond',
-    serif;
+    500 clamp(24px, 2.4vw, 32px)/1.1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
 }
 .dt small {
   display: block;
@@ -1937,9 +1937,8 @@ footer small {
 }
 .rt a {
   font:
-    italic 500 clamp(24px, 2.4vw, 34px)/1.2 'Cormorant Garamond',
-    Georgia,
-    serif;
+    500 clamp(24px, 2.4vw, 34px)/1.2 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--ink);
   text-decoration: none;
   padding: 4px 26px;
@@ -2111,8 +2110,8 @@ footer small {
 .cap3 b {
   display: block;
   font:
-    italic 500 22px/1.1 'Cormorant Garamond',
-    serif;
+    500 18px/1.1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--ink);
 }
 @media (max-width: 1100px) {
@@ -2187,8 +2186,8 @@ footer small {
 }
 .pmk {
   font:
-    500 11.5px Jost,
-    sans-serif;
+    500 11.5px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
@@ -2200,8 +2199,8 @@ footer small {
   background: var(--panel);
   color: var(--ink);
   font:
-    500 14px Jost,
-    sans-serif;
+    500 14px Inter,
+    system-ui, sans-serif;
   cursor: pointer;
 }
 .pmx:hover {
@@ -2286,8 +2285,8 @@ footer small {
 }
 .pmb h2 {
   font:
-    italic 500 clamp(44px, 6vw, 84px)/1 'Cormorant Garamond',
-    serif;
+    500 clamp(44px, 6vw, 84px)/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
 }
 .pmtags {
   list-style: none;
@@ -2445,14 +2444,14 @@ body.pmopen {
 .auto .an {
   grid-row: 1 / span 2;
   font:
-    500 26px/1 'Cormorant Garamond',
-    serif;
+    500 26px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: var(--gold);
 }
 .auto h3 {
   font:
-    500 26px/1.15 'Cormorant Garamond',
-    serif;
+    500 26px/1.15 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   margin: 0;
 }
 .auto p {
@@ -2505,8 +2504,8 @@ body.pmopen {
 .cbar span {
   margin-left: 8px;
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.08em;
   color: #e8c172;
 }
@@ -2555,8 +2554,8 @@ body.pmopen {
   background: var(--panel);
   color: var(--ink);
   font:
-    500 14px Jost,
-    sans-serif;
+    500 14px Inter,
+    system-ui, sans-serif;
   cursor: pointer;
   flex: none;
 }
@@ -2626,8 +2625,8 @@ body.pmopen {
   left: 12px;
   top: 12px;
   font:
-    500 11px Jost,
-    sans-serif;
+    500 11px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: 1px solid rgba(232, 193, 114, 0.45);
@@ -2649,8 +2648,8 @@ body.pmopen {
 }
 .dwhy h3 {
   font:
-    500 clamp(26px, 3vw, 36px)/1.1 'Cormorant Garamond',
-    serif;
+    500 clamp(26px, 3vw, 36px)/1.1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   margin: 0 0 6px;
 }
 .dwhy h3 em {
@@ -2888,8 +2887,8 @@ body.pmopen {
   background: rgba(21, 19, 15, 0.86);
   color: #e8c172;
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 8px 12px;
@@ -2899,8 +2898,8 @@ body.pmopen {
   right: 14px;
   bottom: 12px;
   font:
-    500 13px Jost,
-    sans-serif;
+    500 13px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.1em;
   color: #15130f;
   background: rgba(255, 255, 255, 0.8);
@@ -2973,8 +2972,8 @@ body.pmopen {
 }
 .lxt button b {
   font:
-    500 clamp(24px, 2.4vw, 34px)/1 'Cormorant Garamond',
-    serif;
+    500 clamp(24px, 2.4vw, 34px)/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: #f4efe6;
 }
 .lxt button small {
@@ -3022,8 +3021,8 @@ body.pmopen {
 }
 .lxk {
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #e8c172;
@@ -3031,13 +3030,13 @@ body.pmopen {
 }
 .lxd h3 {
   font:
-    500 clamp(40px, 4.6vw, 64px)/1 'Cormorant Garamond',
-    serif;
+    500 clamp(40px, 4.6vw, 64px)/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: #f4efe6;
   margin: 8px 0 2px;
 }
 .lxd h3 em {
-  font-style: italic;
+  font-style: normal;
   color: #e8c172;
 }
 .lxst {
@@ -3050,8 +3049,8 @@ body.pmopen {
 }
 .lxr h4 {
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #a89f8f;
@@ -3181,8 +3180,8 @@ body.pmopen {
   background: rgba(21, 19, 15, 0.82);
   padding: 6px 8px;
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.12em;
 }
 .hlk {
@@ -3773,14 +3772,14 @@ body.pmopen {
 }
 .fm-n {
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.16em;
   color: #8a6424;
 }
 .fm-s h3 {
   margin: 10px 0 4px;
-  font-size: clamp(24px, 2.6vw, 36px);
+  font-size: clamp(20px, 2.1vw, 30px);
 }
 .fm-sh {
   margin: 0 0 14px;
@@ -3885,8 +3884,8 @@ body.pmopen {
 .cfl-k {
   margin: 0;
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #e8c172;
@@ -3900,8 +3899,8 @@ body.pmopen {
   margin: 0;
   color: #aab1cc;
   font:
-    400 14px Jost,
-    sans-serif;
+    400 14px Inter,
+    system-ui, sans-serif;
 }
 .cfl-st {
   position: relative;
@@ -3951,9 +3950,8 @@ body.pmopen {
 .cfl-t {
   margin: 6px 0 0;
   font:
-    500 20px 'Cormorant Garamond',
-    Georgia,
-    serif;
+    500 20px 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   letter-spacing: 0.02em;
   min-height: 1.4em;
 }
@@ -4220,17 +4218,16 @@ body.pmopen {
 }
 .rg-n {
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.22em;
   color: #e8c172;
 }
 .rg-t {
   margin: 0;
   font:
-    500 clamp(22px, 2.4vw, 30px) 'Cormorant Garamond',
-    Georgia,
-    serif;
+    500 clamp(22px, 2.4vw, 30px) 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   letter-spacing: 0.02em;
   min-height: 1.3em;
   opacity: 0;
@@ -4245,8 +4242,8 @@ body.pmopen {
 }
 .rg-h {
   font:
-    400 12px Jost,
-    sans-serif;
+    400 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.08em;
   color: #8e97b8;
 }
@@ -4449,8 +4446,8 @@ body.pmopen {
 }
 .wy-bn {
   font:
-    500 12px Jost,
-    sans-serif;
+    500 12px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.12em;
   color: #8a6424;
 }
@@ -4544,17 +4541,15 @@ body.pmopen {
   display: block;
   pointer-events: none;
   font:
-    italic 500 64px/1 'Cormorant Garamond',
-    Georgia,
-    serif;
+    500 64px/1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: rgba(138, 100, 36, 0.35);
 }
 .wy-card h4 {
   margin: 6px 0 12px;
   font:
-    500 clamp(24px, 3vw, 32px)/1.15 'Cormorant Garamond',
-    Georgia,
-    serif;
+    500 clamp(24px, 3vw, 32px)/1.15 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: #15130f;
 }
 .wy-p {
@@ -4575,16 +4570,16 @@ body.pmopen {
   padding: 6px 12px;
   border: 1px solid rgba(138, 100, 36, 0.45);
   font:
-    500 12.5px Jost,
-    sans-serif;
+    500 12.5px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.04em;
   color: #6d4f18;
   background: #fff;
 }
 .wy-a {
   font:
-    600 14px Jost,
-    sans-serif;
+    600 14px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.04em;
   color: #8a6424;
   text-decoration: none;
@@ -4865,8 +4860,8 @@ footer .flogo {
   #contact .eqh h3 {
     margin: 0;
     font:
-      500 26px/1.1 'Cormorant Garamond',
-      serif;
+      500 26px/1.1 'Space Grotesk',
+      Inter, system-ui, sans-serif;
   }
   #contact .eqh p {
     margin: 6px 0 0;
@@ -4887,8 +4882,8 @@ footer .flogo {
     border: 1px solid var(--gold);
     color: var(--ink);
     font:
-      500 14px Jost,
-      sans-serif;
+      500 14px Inter,
+      system-ui, sans-serif;
     cursor: pointer;
   }
   body.eqopen {
@@ -5087,8 +5082,8 @@ nav.ribbon .rt i {
   align-items: center;
   gap: 10px;
   font:
-    600 13px Jost,
-    sans-serif;
+    600 13px Inter,
+    system-ui, sans-serif;
   letter-spacing: 0.06em;
   color: #8a6424;
 }
@@ -5148,17 +5143,16 @@ nav.ribbon .rt i {
 .pp-card h4 {
   margin: 4px 0 6px;
   font:
-    500 clamp(28px, 3.4vw, 38px)/1.1 'Cormorant Garamond',
-    Georgia,
-    serif;
+    500 clamp(28px, 3.4vw, 38px)/1.1 'Space Grotesk',
+    Inter, system-ui, sans-serif;
   color: #15130f;
 }
 .pp-role {
   margin: 0 0 16px;
   font:
-    500 12px Cinzel,
-    serif;
-  letter-spacing: 0.12em;
+    500 12px 'Space Grotesk',
+    Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
   color: #8a6424;
 }
 .pp-card .wy-p {
