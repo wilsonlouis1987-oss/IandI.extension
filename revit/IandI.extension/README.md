@@ -6,7 +6,7 @@ Adds an **I&I BIM Tools** tab to Revit with **7 groups and 167 tools**, plus a *
 - **GitHub:** push a change under `revit/` (or run *Actions → Build Revit installer → Run workflow*). The workflow `.github/workflows/build-installer.yml` compiles `setup.iss`, and the installer `.exe` appears under *Actions → the run → Artifacts*.
 - **On your PC:** install Inno Setup 6, open `setup.iss`, then press **Compile**. The `.exe` is written to `Output\`.
 
-The installer copies the tab and `lib` to `%APPDATA%\pyRevit\Extensions\I_and_I_BIM_Tools.extension`. If pyRevit is missing, it warns before installing.
+The installer copies the tab, `lib` and `startup.py` to `%APPDATA%\pyRevit\Extensions\I_and_I_BIM_Tools.extension`. If pyRevit is missing, it warns before installing.
 
 ## Before you sell – fill in the public key
 In `lib\iilic_core.py`, `SERVER` is already set to `https://store.i-and-i-bim.com` (the store app in `store/`). Set:

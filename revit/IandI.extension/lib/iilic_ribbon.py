@@ -21,7 +21,7 @@ def find_panel(ribbon, tab_title=TAB_TITLE, panel_title=PANEL_TITLE):
     if ribbon is None:
         return None
     for tab in ribbon.Tabs:
-        if tab.Title == tab_title:
+        if (tab.Title or u'').replace('&&', '&') == tab_title:
             for panel in tab.Panels:
                 if panel.Source.Title == panel_title:
                     return panel

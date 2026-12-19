@@ -45,6 +45,7 @@ assert r.find_panel(Ribbon([Tab('Other', [other]), Tab(r.TAB_TITLE, [Panel('Mode
 assert r.find_panel(Ribbon([Tab('Other', [other])])) is None
 assert r.find_panel(Ribbon([Tab(r.TAB_TITLE, [Panel('Model')])])) is None
 assert r.find_panel(None) is None
+assert r.find_panel(Ribbon([Tab('I&&I BIM Tools', [mine])])) is mine  # a menu-escaped title still matches
 
 brush = object()
 assert r.step(Ribbon([Tab(r.TAB_TITLE, [mine])]), lambda: brush) == 'painted'

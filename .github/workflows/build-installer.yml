@@ -24,7 +24,7 @@ jobs:
 
       # pyRevit's YAML reader is strict: a tooltip whose next line starts at column 0 stops a button loading.
       # The "yaml" package refuses the same files; it is installed outside the extension so it is not packaged.
-      - name: Check every bundle.yaml reads as pyRevit reads it
+      - name: Check every bundle.yaml reads as pyRevit reads it, and every script.dyn knows its folder
         shell: bash
         run: |
           npm install --prefix "$RUNNER_TEMP/yamlcheck" --no-audit --no-fund --loglevel=error yaml@2
@@ -40,6 +40,11 @@ jobs:
                 n++;
                 const doc = parseDocument(fs.readFileSync(p, 'utf8'));
                 if (doc.errors.length) { bad++; console.log('::error file=' + p + '::' + doc.errors[0].message.split('\n')[0]); }
+              } else if (e.name === 'script.dyn') {
+                // a Dynamo graph records its button folder at build time; a moved folder must be re-recorded
+                const m = /_BUTTON_DIR = _os\.path\.join\(_EXT, '([^']+)'\)/.exec(fs.readFileSync(p, 'utf8'));
+                const real = path.relative('.', d).split(path.sep).join('/');
+                if (m && m[1] !== real) { bad++; console.log('::error file=' + p + '::_BUTTON_DIR says ' + m[1] + ' but the folder is ' + real); }
               }
             }
           })('.');
@@ -51,7 +56,7 @@ jobs:
       # The ribbon watermark module is tested offline with fake ribbon objects; Revit itself is not on the runner.
       - name: Check the ribbon watermark module
         working-directory: .
-        run: python revit/tests/test_iilic_ribbon.py
+        run: python -B revit/tests/test_iilic_ribbon.py
 
       - name: Install Inno Setup
         run: choco install innosetup -y
