@@ -1,5 +1,6 @@
 import { preconnect } from 'react-dom';
 import '@/app/buy/buy.css';
+import Header from '@/components/store/Header';
 
 // The plain page used by the refund policy, privacy policy and terms: store header, one card of text.
 const FONTS_URL =
@@ -14,9 +15,7 @@ export default function LegalPage({ title, updated, children }) {
   return (
     <>
       <link rel="stylesheet" href={FONTS_URL} precedence="default" />
-      <header>
-        <a href="/">I&amp;I BIM Tools</a>
-      </header>
+      <Header />
       <main>
         <div className="card">
           <h1>{title}</h1>

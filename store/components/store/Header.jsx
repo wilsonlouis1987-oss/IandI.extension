@@ -1,4 +1,6 @@
-// Black header with the logo and the page menu.
+import './header.css';
+
+// Black header with the logo and the page menu, on the store home and its inner pages.
 export default function Header() {
   return (
     <header style={{ background: '#000000', borderBottom: '1px solid #3A2E14' }}>
@@ -15,7 +17,7 @@ export default function Header() {
           gap: '16px',
         }}
       >
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none' }}>
+        <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none' }}>
           {' '}
           <img
             className="hdr-logo"
@@ -47,19 +49,19 @@ export default function Header() {
           </span>{' '}
         </a>
         <nav className="hdr-nav" style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', fontSize: '15px' }}>
-          <a href="#" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
+          <a href="/" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
             Home
           </a>{' '}
-          <a href="#download" style={{ color: '#E8C877', textDecoration: 'none', fontWeight: '600' }}>
+          <a href="/#download" style={{ color: '#E8C877', textDecoration: 'none', fontWeight: '600' }}>
             Download / Licensing
           </a>{' '}
-          <a href="#docs" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
+          <a href="/#docs" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
             Documentation
           </a>{' '}
-          <a href="#faq" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
+          <a href="/#faq" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
             FAQ
           </a>{' '}
-          <a href="#contact" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
+          <a href="/#contact" style={{ color: '#F1F1F1', textDecoration: 'none' }}>
             Contact
           </a>
         </nav>

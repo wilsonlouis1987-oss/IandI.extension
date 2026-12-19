@@ -16,18 +16,6 @@ body {
   color: var(--ink);
   background: var(--bg);
 }
-header {
-  background: #000;
-  color: #e8c877;
-  padding: 14px 20px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-}
-header a {
-  color: #e8c877;
-  text-decoration: none;
-}
 main {
   max-width: 560px;
   margin: 32px auto;
