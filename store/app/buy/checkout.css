@@ -35,18 +35,49 @@ body {
 /* top bar */
 .co-bar {
   background: #000;
-  height: 56px;
+  height: 64px;
   padding: 0 max(16px, calc((100% - 1120px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+/* The store header's logo and name, without its menu: fewer ways to wander off while paying. */
 .co .co-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   color: #e8c877;
   text-decoration: none;
+}
+.co .co-brand img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+.co .co-brand span {
+  display: flex;
+  flex-direction: column;
+  padding-left: 14px;
+  border-left: 1px solid #3a2e14;
   font:
-    700 19px 'Space Grotesk',
+    700 18px/1.1 'Space Grotesk',
+    Inter,
     sans-serif;
+}
+.co .co-brand small {
+  font:
+    400 12px/1.3 Inter,
+    system-ui,
+    sans-serif;
+  color: #b8b8b8;
+}
+@media (max-width: 640px) {
+  .co .co-brand img {
+    height: 32px;
+  }
+  .co .co-brand span {
+    display: none;
+  }
 }
 .co-secure {
   color: #c9ced6;
