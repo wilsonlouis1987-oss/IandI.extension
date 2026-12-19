@@ -14,7 +14,7 @@ export default function Header() {
       </div>
       <div className="nav">
         <a className="brand" href="#top" aria-label="I&amp;I BIM Engineering Consultant home">
-          {' '}
+          <img src="/media/logo-hero.png" alt="" width="1200" height="407" />
           <span>
             I&amp;I BIM Engineering<small>Consultant · Kochi</small>
           </span>{' '}
