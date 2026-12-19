@@ -18,13 +18,26 @@ export default function Header() {
         }}
       >
         <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none' }}>
-          {' '}
-          <img
-            className="hdr-logo"
-            src="/img/logo.png"
-            alt="I&amp;I BIM Engineering Consultant"
-            style={{ height: '64px', width: 'auto', display: 'block' }}
-          />{' '}
+          {/* The main site's logo motion: gold glow, a shine crossing it, twinkling stars (header.css). */}
+          <span className="hdr-fx">
+            <img
+              className="hdr-logo"
+              src="/img/logo-hero.png"
+              alt="I&amp;I BIM Engineering Consultant"
+              width="1200"
+              height="407"
+              style={{ height: '64px', width: 'auto', display: 'block' }}
+            />
+            <span className="hdr-shine" aria-hidden="true" />
+            <span className="hdr-stars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </span>{' '}
           <span
             className="hdr-title"
             style={{
