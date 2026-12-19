@@ -13,6 +13,7 @@ header {
   background: #000;
   color: #e8c877;
   padding: 14px 20px;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-weight: 700;
   font-size: 17px;
 }
@@ -35,6 +36,7 @@ main {
 }
 h2 {
   margin: 0;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
   font-size: 18px;
 }
 label {
