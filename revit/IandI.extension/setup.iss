@@ -29,6 +29,7 @@ Type: filesandordirs; Name: "{app}\lib"
 Source: "I&I BIM Tools.tab\*"; DestDir: "{app}\I&I BIM Tools.tab"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "lib\*"; DestDir: "{app}\lib"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "extension.json"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "startup.py"; DestDir: "{app}"; Flags: ignoreversion
 
 [Messages]
 FinishedLabel=I&I BIM Tools is installed.%n%nOpen Revit: the I&I BIM Tools tab appears on the ribbon. If Revit was already open, click pyRevit > Reload.%n%nTen tools are free for 30 days. To activate a licence, click Licence on the I&I BIM Tools tab.

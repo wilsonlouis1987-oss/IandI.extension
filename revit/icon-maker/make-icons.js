@@ -94,6 +94,16 @@ for (const b of all) {
 console.log(`${made.length} of ${all.length} icons made`);
 if (problems.length) console.log('kept the old icon:\n  ' + problems.join('\n  '));
 
+// The watermark behind the Annotate group (lib/iilic_watermark.png, set by lib/iilic_ribbon.py): "I&I" in brand gold
+// at 16 % on a transparent 2 : 1 canvas, letters in the top three quarters.
+const WM = path.join(__dirname, '..', 'IandI.extension', 'lib', 'iilic_watermark.png');
+const wmSvg = (bg) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180" viewBox="0 0 360 180">${bg || ''}` +
+  `<text x="180" y="125" text-anchor="middle" font-family="Arial Black, Arial, Segoe UI, sans-serif" font-weight="900" font-size="132" fill="${GOLD}" fill-opacity="0.16">I&amp;I</text></svg>`;
+const wmFonts = { font: { loadSystemFonts: true } };
+fs.writeFileSync(WM, new Resvg(wmSvg(), wmFonts).render().asPng());
+console.log('watermark: ' + WM);
+
 // Optional review sheet: each icon at 32 px (large ribbon button) and 16 px (menu list), on Revit's light (#EEEEEE)
 // and dark (#3B4453) ribbon colours, with its name.
 const i = process.argv.indexOf('--sheet');
@@ -112,7 +122,14 @@ if (i > 0 && process.argv[i + 1]) {
       at(6, 32, 7) + at(48, 16, 15) + at(82, 32, 7) + at(124, 16, 15) +
       `<text x="${x + 158}" y="${y + 27}" font-family="Segoe UI, Arial" font-size="12">${esc(m.key.slice(0, 30))}</text>`;
   });
-  const w = cols * cw, h = Math.ceil(made.length / cols) * ch;
+  // the watermark on Revit's light and dark ribbon colours, below the icons
+  const wmInner = wmSvg().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const wy = Math.ceil(made.length / cols) * ch;
+  body +=
+    `<rect x="0" y="${wy}" width="360" height="180" fill="#EEEEEE"/><rect x="360" y="${wy}" width="360" height="180" fill="#3B4453"/>` +
+    `<svg x="0" y="${wy}" width="360" height="180" viewBox="0 0 360 180">${wmInner}</svg>` +
+    `<svg x="360" y="${wy}" width="360" height="180" viewBox="0 0 360 180">${wmInner}</svg>`;
+  const w = cols * cw, h = Math.ceil(made.length / cols) * ch + 180;
   const sheet = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#fff"/>${body}</svg>`;
   fs.writeFileSync(process.argv[i + 1], new Resvg(sheet, { font: { loadSystemFonts: true } }).render().asPng());
   console.log('review sheet: ' + process.argv[i + 1]);

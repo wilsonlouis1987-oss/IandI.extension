@@ -48,6 +48,11 @@ jobs:
           EOF
           node "$RUNNER_TEMP/yamlcheck/check.js"
 
+      # The ribbon watermark module is tested offline with fake ribbon objects; Revit itself is not on the runner.
+      - name: Check the ribbon watermark module
+        working-directory: .
+        run: python revit/tests/test_iilic_ribbon.py
+
       - name: Install Inno Setup
         run: choco install innosetup -y
 
