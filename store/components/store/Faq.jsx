@@ -1,9 +1,13 @@
-// <section> section of the store page.
+import LoadMoreGrid from './LoadMore';
+
+// <section> section of the store page. One row of questions shows; "Load more" shows the rest.
 export default function Faq() {
   return (
     <section id="faq" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <h2 style={{ margin: '0', fontSize: '24px' }}>Questions</h2>
-      <div
+      <LoadMoreGrid
+        id="faq-list"
+        rows={1}
         style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '12px' }}
       >
         <div
@@ -157,7 +161,7 @@ export default function Faq() {
             30-day trial first. <a href="/refund">Full refund and cancellation policy</a>
           </p>
         </div>
-      </div>
+      </LoadMoreGrid>
     </section>
   );
 }

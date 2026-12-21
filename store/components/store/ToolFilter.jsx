@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { TOOL_GROUPS, TOOLS } from '@/lib/store/tools';
+import { LoadMoreButton, useColumns } from './LoadMore';
 
 const PILL = {
   fontFamily: 'Inter, sans-serif',
@@ -65,10 +66,16 @@ function ToolCard({ tool, show }) {
 }
 
 // Group buttons, the "n tools shown" line and the tool cards. Starts on group A, as the original page did.
+// Two rows of the chosen group show; "Load more" shows the rest, and picking a group starts collapsed again.
 // Cards are keyed by position: several tools share a display code (STD, QC, KIT...), and the list never reorders.
 export default function ToolFilter() {
   const [cat, setCat] = useState('A');
+  const [open, setOpen] = useState(false);
+  const grid = useRef(null);
+  const cols = useColumns(grid, 4);
   const shown = TOOLS.filter((t) => cat === 'All' || t.group === cat);
+  const limit = open ? shown.length : 2 * cols;
+  let k = 0; // position of a card within the chosen group
   const free = shown.filter((t) => t.free).length;
 
   return (
@@ -82,7 +89,10 @@ export default function ToolFilter() {
             data-cat={p.cat}
             aria-pressed={p.cat === cat}
             style={p.cat === cat ? PILL_ON : PILL_OFF}
-            onClick={() => setCat(p.cat)}
+            onClick={() => {
+              setCat(p.cat);
+              setOpen(false);
+            }}
           >
             {p.label}
           </button>
@@ -92,12 +102,15 @@ export default function ToolFilter() {
         {`${shown.length} tools · ${free} free for 30 days · ${shown.length - free} need a licence`}
       </p>
       <div
+        id="tool-list"
+        ref={grid}
         style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}
       >
         {TOOLS.map((t, i) => (
-          <ToolCard key={i} tool={t} show={cat === 'All' || t.group === cat} />
+          <ToolCard key={i} tool={t} show={(cat === 'All' || t.group === cat) && k++ < limit} />
         ))}
       </div>
+      {limit < shown.length && <LoadMoreButton controls="tool-list" onClick={() => setOpen(true)} />}
     </>
   );
 }
