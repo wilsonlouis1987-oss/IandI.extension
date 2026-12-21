@@ -36,8 +36,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask: url(/img/logo-hero.png) center/100% 100% no-repeat;
-  mask: url(/img/logo-hero.png) center/100% 100% no-repeat;
+  -webkit-mask: url(/img/logo-header.png) center/100% 100% no-repeat;
+  mask: url(/img/logo-header.png) center/100% 100% no-repeat;
   background: linear-gradient(
       105deg,
       transparent 0%,

@@ -26,7 +26,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 132px; /* the sticky header is up to 120 px tall */
 }
 body {
   margin: 0;
@@ -2285,7 +2285,7 @@ footer small {
 }
 .pmb h2 {
   font:
-    500 clamp(44px, 6vw, 84px)/1 'Space Grotesk',
+    500 clamp(36px, 4.9vw, 69px)/1 'Space Grotesk',
     Inter, system-ui, sans-serif;
 }
 .pmtags {
@@ -4548,7 +4548,7 @@ body.pmopen {
 .wy-card h4 {
   margin: 6px 0 12px;
   font:
-    500 clamp(24px, 3vw, 32px)/1.15 'Space Grotesk',
+    500 clamp(20px, 2.5vw, 26px)/1.15 'Space Grotesk',
     Inter, system-ui, sans-serif;
   color: #15130f;
 }
@@ -5190,9 +5190,20 @@ header {
   border-bottom: 1px solid #3a2e14;
   backdrop-filter: none;
 }
+/* The bar is wider than the page (1440 px) and its padding stops growing at 48 px, so the
+   logo, name, seven links and two buttons fit side by side on wide screens. The strip above
+   follows, so the email lines up with the buttons. */
+header .nav,
+header .tb {
+  max-width: 1440px;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+header .brand,
+header .brand img {
+  flex: none;
+}
 header .brand img {
   height: 64px;
-  object-fit: contain;
 }
 header .brand span {
   display: block;
@@ -5230,13 +5241,29 @@ header .btn.ghost:hover {
   background: #e8c877;
   color: #000;
 }
-/* Tablets: the logo already spells the name, so the name beside it goes first. */
+/* Width budget, narrowest first to go: the gold name (the logo already spells it), then the
+   four extra menu links, then the logo size, then the long button label. */
+@media (max-width: 1359px) {
+  header .brand span {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  header .links a.x {
+    display: none;
+  }
+}
 @media (max-width: 1024px) {
   header .brand img {
     height: 48px;
   }
-  header .brand span {
+}
+@media (max-width: 760px) {
+  header .nav .btn .pv {
     display: none;
+  }
+  header .nav .btn .pm2 {
+    display: inline;
   }
 }
 @media (max-width: 640px) {

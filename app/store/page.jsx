@@ -1,8 +1,5 @@
 // /store.html: the tools store moved to its own site. This page forwards old links there.
 const STORE_URL = 'https://store.i-and-i-bim.com/';
-// The store's fonts, as on the home page.
-const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap';
 
 export const metadata = {
   title: 'I&I BIM Tools store',
@@ -15,7 +12,6 @@ export default function StoreRedirect() {
   return (
     <>
       <meta httpEquiv="refresh" content={`0; url=${STORE_URL}`} />
-      <link rel="stylesheet" href={FONTS_URL} precedence="default" />
       <main
         style={{
           maxWidth: '640px',

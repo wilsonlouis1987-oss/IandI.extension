@@ -251,7 +251,7 @@ export default function Checkout({ products, revits, installer, initial }) {
     <div className="co">
       <header className="co-bar">
         <a href="/" className="co-brand">
-          <img src="/img/logo-hero.png" alt="I&amp;I BIM Engineering Consultant" width="1200" height="407" />
+          <img src="/img/logo-header.png" alt="I&amp;I BIM Engineering Consultant" width="400" height="136" />
           <span>
             I&amp;I BIM Tools
             <small>for Autodesk Revit</small>

@@ -1,7 +1,7 @@
 // Checks that the built website (out/) and store (store/.next/) carry the store look:
 // docs/superpowers/plans/2026-12-18-store-fonts-everywhere.md. Build both first, then run
 // `node scripts/check-look.mjs 1 2 3 4 5 6` (one number per task of the plan).
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -43,7 +43,7 @@ const checks = {
     const jsx = read('store/components/buy/Checkout.jsx');
     const bar = (jsx.match(/<header className="co-bar">[\s\S]*?<\/header>/) || [''])[0];
     return [
-      ['checkout bar shows the logo', /logo-hero\.png/.test(bar)],
+      ['checkout bar shows the small logo', /logo-header\.png/.test(bar)],
       ['checkout bar shows the name', /for Autodesk Revit/.test(bar)],
     ];
   },
@@ -55,17 +55,25 @@ const checks = {
       ['logo shine and six stars', /class="hdr-shine"/.test(html) && (stars.match(/<i/g) || []).length === 6],
       ['glow on the logo', /hdr-fx[^{}]*img[^{}]*\{[^}]*drop-shadow/.test(css)],
       ['still for reduced motion', /prefers-reduced-motion[^{]*\{[^}]*hdr-shine/.test(css)],
+      [
+        'header logo is a small file (under 60 KB)',
+        /logo-header\.png/.test(html) &&
+          existsSync('store/public/img/logo-header.png') &&
+          statSync('store/public/img/logo-header.png').size < 60000,
+      ],
     ];
   },
-  6: () => [
-    ['website /store page fonts', /family=Inter/.test(read('out/store.html'))],
-    [
-      'store admin page fonts',
-      existsSync('store/.next/server/app/admin.html')
-        ? /family=Inter/.test(storePage('admin'))
-        : /family=Inter/.test(read('store/app/admin/page.jsx')),
-    ],
-  ],
+  // The forwarding page and the admin page use the font stacks without Google's stylesheet:
+  // the forward must not wait on it, and the admin page takes no third-party CSS.
+  6: () => {
+    const forward = read('out/store.html');
+    return [
+      ['website /store page uses the store fonts', /Inter, system-ui, sans-serif/.test(forward)],
+      ['website /store page does not wait on Google', !/fonts\.googleapis\.com\/css2/.test(forward)],
+      ['store admin page fonts', /Space Grotesk/.test(read('store/app/admin/admin.css'))],
+      ['store admin page takes no third-party CSS', !/fonts\.googleapis\.com\/css2/.test(storePage('admin'))],
+    ];
+  },
 };
 
 let failed = 0;

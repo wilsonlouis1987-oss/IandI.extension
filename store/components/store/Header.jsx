@@ -22,10 +22,10 @@ export default function Header() {
           <span className="hdr-fx">
             <img
               className="hdr-logo"
-              src="/img/logo-hero.png"
+              src="/img/logo-header.png"
               alt="I&amp;I BIM Engineering Consultant"
-              width="1200"
-              height="407"
+              width="400"
+              height="136"
               style={{ height: '64px', width: 'auto', display: 'block' }}
             />
             <span className="hdr-shine" aria-hidden="true" />
