@@ -1,7 +1,12 @@
 // Checks the built website (out/) for its real pages: docs/superpowers/plans/2026-12-21-website-pages.md.
 // Build first, then run `node scripts/check-pages.mjs pages tools nav icons team`.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { CATALOG } from '../store/lib/server/catalog.js';
+import { PROJECTS } from '../lib/home/projects-data.js';
+
+// The Tools page's price list (lib/home/tool-prices.js), also tried with price lists the store may have later.
+const { toolPrices } = await import('../lib/home/tool-prices.js').catch(() => ({}));
 
 // Section links made for the home page (#contact, #services…) are sent to the page that has the section.
 const { PAGE_OF = {} } = await import('../lib/home/page-links.js').catch(() => ({}));
@@ -18,6 +23,22 @@ const canonical = (html) => (html.match(/<link rel="canonical" href="([^"]*)"/) 
 const header = (html) => (html.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
 const footer = (html) => (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
 const inr = (paise) => '₹' + (paise / 100).toLocaleString('en-IN');
+const strip = (html) => html.replace(/<!-- -->/g, '');
+const css = () =>
+  existsSync('out/_next/static')
+    ? readdirSync('out/_next/static', { recursive: true })
+        .filter((name) => name.endsWith('.css'))
+        .map((name) => readFileSync(join('out/_next/static', name), 'utf8'))
+        .join('\n')
+    : '';
+const tiles = (html) => (html.split('id="c3t"')[1] || '').split('class="c3nav"')[0];
+const safely = (test) => {
+  try {
+    return test();
+  } catch {
+    return false;
+  }
+};
 
 const checks = {
   pages: () => {
@@ -50,7 +71,20 @@ const checks = {
         [`${path}: canonical address`, canonical(html) === SITE + path],
         [`${path}: one h1`, (html.match(/<h1[\s>]/g) || []).length === 1],
       ];
-    }).concat(links);
+    }).concat(links, [
+      [
+        'the project tiles are in the page itself (/ and /projects)',
+        ['/', '/projects'].every(
+          (path) => (tiles(read(path)).match(/class="card3"/g) || []).length === PROJECTS.length,
+        ),
+      ],
+      [
+        'the 404 page sends an address ending in / to the page without it',
+        /location\.replace\(location\.pathname\.replace\(/.test(
+          existsSync('out/404.html') ? readFileSync('out/404.html', 'utf8') : '',
+        ),
+      ],
+    ]);
   },
   tools: () => {
     const html = read('/store');
@@ -60,9 +94,9 @@ const checks = {
           .filter(([sku]) => sku.startsWith(prefix))
           .map(([, item]) => item.inr),
       );
-    const prices = [min('TOOL'), min('PACK'), CATALOG.YEAR.inr, CATALOG.PRO.inr, CATALOG.PRO.regular.inr].map(
-      inr,
-    );
+    const prices = [min('TOOL'), min('PACK'), CATALOG.YEAR.inr, CATALOG.PRO.inr, CATALOG.PRO.regular?.inr]
+      .filter(Boolean)
+      .map(inr);
     return [
       [
         '/store: indexable, no forward',
@@ -72,6 +106,45 @@ const checks = {
       ['/store: download button', html.includes('href="https://store.i-and-i-bim.com/#download"')],
       ['/store: buy button', html.includes('href="https://store.i-and-i-bim.com/#licence"')],
       ['/store: ribbon picture', /<img[^>]*bim-tools-ribbon\.png/.test(html)],
+      [
+        '/store: the two Pro prices are apart, and the old one is read as "usually"',
+        !(CATALOG.PRO.regular?.inr > CATALOG.PRO.inr) ||
+          strip(html).includes(
+            `${inr(CATALOG.PRO.inr)} <s><span class="sr">usually </span>${inr(CATALOG.PRO.regular.inr)}</s>`,
+          ),
+      ],
+      [
+        '/store: the price list copes when the launch offer ends',
+        safely(() =>
+          [undefined, { usd: 1999 }, { inr: CATALOG.PRO.inr }].every((regular) => {
+            const pro = toolPrices({ ...CATALOG, PRO: { ...CATALOG.PRO, regular } }).find(
+              (item) => item.name === 'All Access Pro',
+            );
+            return !pro.was && !JSON.stringify(pro).includes('NaN');
+          }),
+        ),
+      ],
+      [
+        '/store: single-tool and pack prices link to them in the store',
+        (html.match(/href="https:\/\/store\.i-and-i-bim\.com\/#packs"/g) || []).length === 2,
+      ],
+      [
+        '/store: the ribbon picture scrolls with the keyboard too',
+        /<div class="tl-frame"[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="[^"]+"/.test(html),
+      ],
+      [
+        "the store's price and tool lists say the website reads them, and import nothing",
+        ['store/lib/server/catalog.js', 'store/lib/store/tools.js'].every((path) => {
+          const source = readFileSync(path, 'utf8');
+          return source.includes('Also read by the website build') && !/^\s*import\s/m.test(source);
+        }),
+      ],
+      [
+        'the publish workflow runs these page checks',
+        readFileSync('.github/workflows/pages-store.yml', 'utf8').includes(
+          'node scripts/check-pages.mjs pages tools nav team',
+        ),
+      ],
       [
         "the website rebuilds when the store's prices or tools change",
         ['store/lib/server/catalog.js', 'store/lib/store/tools.js'].every((path) =>
@@ -83,6 +156,10 @@ const checks = {
   nav: () => {
     const sitemap = existsSync('out/sitemap.xml') ? readFileSync('out/sitemap.xml', 'utf8') : '';
     return [
+      [
+        'the current menu page is underlined, not only gold',
+        /aria-current=["']?page["']?\]\{[^}]*text-decoration[^}]*underline/.test(css()),
+      ],
       [
         'sitemap lists the seven addresses',
         ['/', ...PAGES].every((path) => sitemap.includes(`<loc>${SITE}${path}</loc>`)),

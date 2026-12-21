@@ -1,4 +1,5 @@
 // The 167 tools shown in "Every tool, explained", in page order.
+// Also read by the website build (components/home/ToolsPage.jsx): keep it free of imports.
 // free: true = fully working during the 30-day trial (the server list is TRIAL_TOOLS in lib/server/catalog.js).
 export const TOOL_GROUPS = [
   { id: 'A', name: 'Setup, BEP & Views' },

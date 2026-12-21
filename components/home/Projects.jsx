@@ -1,4 +1,8 @@
-// <section> from the original index.html.
+import { tileHTML } from '@/lib/home/projects';
+import { PROJECTS } from '@/lib/home/projects-data';
+
+// <section> from the original index.html. The project tiles are made here when the site is built, with the same
+// markup the page script uses, so they are in the page's HTML.
 export default function Projects() {
   return (
     <section className="band" id="projects">
@@ -49,7 +53,11 @@ export default function Projects() {
         </div>
         <div className="c3wrap">
           <div className="c3" id="c3" aria-label="Projects, swipe or use the arrows to browse">
-            <div className="c3t" id="c3t" />
+            <div
+              className="c3t"
+              id="c3t"
+              dangerouslySetInnerHTML={{ __html: PROJECTS.map(tileHTML).join('') }}
+            />
           </div>
           <div className="c3nav">
             <button type="button" className="c3b" id="c3prev" aria-label="Previous projects">

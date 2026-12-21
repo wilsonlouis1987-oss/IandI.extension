@@ -1,4 +1,5 @@
 // Moved from netlify/functions/lib/catalog.mjs of the handover.
+// Also read by the website build (components/home/ToolsPage.jsx, scripts/check-pages.mjs): keep it free of imports.
 // I&I BIM Tools - what is sold and what each licence unlocks.
 // Prices are in the smallest unit: paise for INR, cents for USD.
 // Edit prices here only; the checkout page and the server both read this list.

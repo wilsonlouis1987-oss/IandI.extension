@@ -59,6 +59,7 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
 - **Hosting:** GitHub Pages, published by `.github/workflows/pages-store.yml` on every push to `main` that touches
   `app/**`, `components/**`, `lib/**`, `public/**`, `package*.json`, `next.config.mjs`, the workflow itself, or the
   store's price list and tool list (`store/lib/server/catalog.js`, `store/lib/store/tools.js`), which `/store` shows.
+  It first runs `node scripts/check-pages.mjs pages tools nav team` on the built pages; a failed check stops the publish.
 - **Custom domain:** `i-and-i-bim.com`, set in GitHub → repository Settings → Pages. Certificate: Let's Encrypt,
   valid until 25 Feb 2027 (GitHub renews it).
 - **Main files:**
@@ -77,6 +78,8 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
   - `public/sitemap.xml` and the Google verification file.
 - **`/store`:** the I&I BIM Tools page (21 Dec): what the tools do, prices from the store's price list, and Download
   and Buy buttons to https://store.i-and-i-bim.com/. Old `store.html` links land here.
+- **404 page** (`app/not-found.jsx`, 21 Dec): GitHub Pages shows it for unknown addresses. An address ending in `/`
+  (such as `/about/`) is sent on to the page without it.
 - **Leadership section:** since 21 Dec, at the owner's request, no photos or names. Each card shows the role, and
   "View profile" opens the description.
 - **Store buttons:** the header **Store** button, the Services "Tools store" button and the two Automation "Open the
