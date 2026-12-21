@@ -57,11 +57,17 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
 - **Converted on 16 Dec** from the old single `index.html` (about 15 MB with 52 embedded images) and `store.html`.
   The conversion was checked to be identical: same DOM, pixel-identical screenshots, same interactions.
 - **Hosting:** GitHub Pages, published by `.github/workflows/pages-store.yml` on every push to `main` that touches
-  `app/**`, `components/**`, `lib/**`, `public/**`, `package*.json`, `next.config.mjs` or the workflow itself.
+  `app/**`, `components/**`, `lib/**`, `public/**`, `package*.json`, `next.config.mjs`, the workflow itself, or the
+  store's price list and tool list (`store/lib/server/catalog.js`, `store/lib/store/tools.js`), which `/store` shows.
 - **Custom domain:** `i-and-i-bim.com`, set in GitHub → repository Settings → Pages. Certificate: Let's Encrypt,
   valid until 25 Feb 2027 (GitHub renews it).
 - **Main files:**
   - `app/page.jsx`: page metadata, fonts, JSON-LD and the order of sections.
+  - `app/about`, `app/services`, `app/projects`, `app/bim-automation`, `app/contact`, `app/store`: the other pages
+    (21 Dec), each made of home page sections inside `components/home/SiteShell.jsx`. `lib/home/page-links.js`
+    sends a section link (such as "Enquire about …") to the page that has the section.
+  - `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` (and the same in `store/app/`): the tab and search
+    result icons, made from the I&I bridge mark of the square logo (21 Dec).
   - `app/home.css`: all styles.
   - `components/home/*.jsx`: one component per section.
   - `components/home/HomeScripts.jsx`: runs the page scripts once in the browser.
@@ -69,7 +75,10 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
     LOD explorer, team cards, floating call button, enquiry form) and the project data.
   - `public/media/`: images and video.
   - `public/sitemap.xml` and the Google verification file.
-- **`/store` (old `store.html` links):** a small page that forwards to https://store.i-and-i-bim.com/.
+- **`/store`:** the I&I BIM Tools page (21 Dec): what the tools do, prices from the store's price list, and Download
+  and Buy buttons to https://store.i-and-i-bim.com/. Old `store.html` links land here.
+- **Leadership section:** since 21 Dec, at the owner's request, no photos or names. Each card shows the role, and
+  "View profile" opens the description.
 - **Store buttons:** the header **Store** button, the Services "Tools store" button and the two Automation "Open the
   tools store" buttons link to https://store.i-and-i-bim.com/. Changed 17 Dec: before that they opened an old
   "Script store" pop-up, which said checkout was not connected. That pop-up was removed completely the same day.

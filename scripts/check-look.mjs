@@ -72,17 +72,12 @@ const checks = {
       ],
     ];
   },
-  // The forwarding page and the admin page use the font stacks without Google's stylesheet:
-  // the forward must not wait on it, and the admin page takes no third-party CSS.
-  6: () => {
-    const forward = read('out/store.html');
-    return [
-      ['website /store page uses the store fonts', /Inter, system-ui, sans-serif/.test(forward)],
-      ['website /store page does not wait on Google', !/fonts\.googleapis\.com\/css2/.test(forward)],
-      ['store admin page fonts', /Space Grotesk/.test(read('store/app/admin/admin.css'))],
-      ['store admin page takes no third-party CSS', !/fonts\.googleapis\.com\/css2/.test(storePage('admin'))],
-    ];
-  },
+  // The admin page uses the font stacks without Google's stylesheet: it takes no third-party CSS.
+  // (The website's /store page was checked here as a forward; since 21 Dec it is the Tools page, in check-pages.mjs.)
+  6: () => [
+    ['store admin page fonts', /Space Grotesk/.test(read('store/app/admin/admin.css'))],
+    ['store admin page takes no third-party CSS', !/fonts\.googleapis\.com\/css2/.test(storePage('admin'))],
+  ],
   // The owner's follow-up: the website's header logo moves like the store's (glow, shine, six stars).
   7: () => {
     const { html, css } = site();

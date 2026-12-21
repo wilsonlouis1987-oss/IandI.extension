@@ -38,6 +38,7 @@ export default function Footer() {
             <a href="/about#clients">Contractors</a>
             <a href="/about#clients">Developers</a>
             <a href="/about#clients">Interior designers</a>
+            <a href="/about">About us</a>
             <a href="/projects">Projects</a>
             <a href="/#insights">BIM insights</a>
             <a href="/contact#faq">FAQ</a>

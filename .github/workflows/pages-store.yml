@@ -10,6 +10,9 @@ on:
       - components/**
       - lib/**
       - public/**
+      # The BIM Tools page (/store) shows the store's prices and tool list.
+      - store/lib/server/catalog.js
+      - store/lib/store/tools.js
       - package.json
       - package-lock.json
       - next.config.mjs

@@ -16,11 +16,13 @@ The company website is a [Next.js](https://nextjs.org/) App Router project expor
 | --- | --- |
 | `app/page.jsx` | Home page: metadata, fonts, structured data and the page sections in order |
 | `app/home.css` | Home page styles |
-| `app/store/` | `/store.html`: forwards old links to store.i-and-i-bim.com |
+| `app/about/`, `app/services/`, `app/projects/`, `app/bim-automation/`, `app/contact/` | The other pages, each made of home page sections inside `components/home/SiteShell.jsx` |
+| `app/store/` | `/store`: the I&I BIM Tools page, with prices and tools read from the store's data |
 | `components/home/` | One component per page section (header, hero, services, projects, team, contact, footer, ...) |
 | `components/home/HomeScripts.jsx` | Client component that runs the page's interactive scripts once after load |
 | `lib/home/` | The interactive scripts (project gallery and modal, project ring, sliders, "Why us" video, enquiry form, team cards) and the project data |
-| `public/` | Images and video (`public/media/`), `sitemap.xml` and the Google verification file |
+| `public/` | Images and video (`public/media/`), `sitemap.xml`, `robots.txt` and the Google verification file |
+| `scripts/check-pages.mjs` | Checks the built pages: `node scripts/check-pages.mjs pages tools nav icons team` |
 
 Requires Node.js 20.9 or later.
 

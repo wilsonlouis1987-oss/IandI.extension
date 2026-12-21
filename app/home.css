@@ -908,37 +908,11 @@ header {
   gap: clamp(28px, 5vw, 72px);
 }
 .person {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 24px;
   padding: 30px 0;
   border-top: 1px solid var(--line);
 }
 .person:last-child {
   border-bottom: 1px solid var(--line);
-}
-.av {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  display: grid;
-  place-items: center;
-  font:
-    500 32px/1 'Space Grotesk',
-    Inter,
-    system-ui,
-    sans-serif;
-  color: var(--gold);
-}
-.av.photo {
-  object-fit: cover;
-  padding: 3px;
-  background: var(--bg);
-  box-shadow: 0 0 0 1px var(--gold);
-}
-.person h3 {
-  font-size: 32px;
 }
 .role {
   font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
@@ -1286,9 +1260,6 @@ footer small {
   }
   .frame img {
     height: 380px;
-  }
-  .person {
-    grid-template-columns: minmax(0, 1fr);
   }
   .phone b {
     font-size: 30px;
@@ -5165,32 +5136,6 @@ nav.ribbon .rt i {
 .wy-back[hidden] {
   display: none !important;
 }
-.pp-card {
-  width: min(680px, calc(100vw - 32px));
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 34px);
-  align-items: start;
-}
-.pp-img {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  object-position: center top;
-  border: 1px solid rgba(138, 100, 36, 0.6);
-  padding: 4px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(10, 8, 4, 0.18);
-}
-.pp-card h4 {
-  margin: 4px 0 6px;
-  font:
-    500 clamp(28px, 3.4vw, 38px)/1.1 'Space Grotesk',
-    Inter,
-    system-ui,
-    sans-serif;
-  color: #15130f;
-}
 .pp-role {
   margin: 0 0 16px;
   font:
@@ -5204,20 +5149,13 @@ nav.ribbon .rt i {
 .pp-card .wy-p {
   margin: 0;
 }
-.pp-card.show .pp-img,
-.pp-card.show h4,
 .pp-card.show .pp-role,
 .pp-card.show .wy-p {
   animation: wyin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 @media (max-width: 620px) {
   .pp-card {
-    grid-template-columns: minmax(0, 1fr);
     padding-top: 34px;
-  }
-  .pp-img {
-    width: 150px;
-    height: 150px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -5383,21 +5321,48 @@ header .btn.ghost:hover {
   border-color: #e8c877;
   color: #000;
 }
-/* Width budget, narrowest first to go: the gold name (the logo already spells it), then the
-   two extra menu links (BIM Automation, About), then the logo size, then the long button label. */
+/* Width budget, narrowest first to go: the gold name (the logo already spells it), then the menu
+   moves to a row of its own and the logo shrinks, then the long button label. */
 @media (max-width: 1259px) {
   header .brand .bname {
     display: none;
   }
 }
+/* Up to 1180 px the menu takes a row of its own under the logo, with all five links, so every page is
+   reachable on tablets and phones. The links never shrink below their text: on phones they get a little
+   smaller, so all five fit from about 410 px, and narrower screens scroll the row sideways. The links' own
+   padding is pulled out so the first one lines up with the logo. The header is then up to 152 px tall (when the strip
+   above wraps, at 641–690 px), so section links stop lower. */
 @media (max-width: 1180px) {
-  header .links a.x {
-    display: none;
+  html {
+    scroll-padding-top: 164px;
   }
-}
-@media (max-width: 1024px) {
   header .brand img {
     height: 48px;
+  }
+  header .nav {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 0;
+  }
+  header .links {
+    display: flex;
+    order: 3;
+    flex: 0 0 calc(100% + 24px);
+    margin: 0 -12px;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  header .links a {
+    flex: none;
+    padding: 8px 12px 12px;
+  }
+  header .links a.x {
+    display: block;
+  }
+  header .shopb {
+    margin-left: auto;
   }
 }
 @media (max-width: 760px) {
@@ -5411,6 +5376,15 @@ header .btn.ghost:hover {
 @media (max-width: 640px) {
   header .brand img {
     height: 44px;
+  }
+  header .links {
+    flex-basis: calc(100% + 14px);
+    margin: 0 -7px;
+    column-gap: 0;
+  }
+  header .links a {
+    padding: 8px 7px 12px;
+    font-size: 14px;
   }
 }
 

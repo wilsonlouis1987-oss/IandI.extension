@@ -1,7 +1,10 @@
 // Checks the built website (out/) for its real pages: docs/superpowers/plans/2026-12-21-website-pages.md.
-// Build first, then run `node scripts/check-pages.mjs pages tools nav`.
+// Build first, then run `node scripts/check-pages.mjs pages tools nav icons team`.
 import { existsSync, readFileSync } from 'node:fs';
 import { CATALOG } from '../store/lib/server/catalog.js';
+
+// Section links made for the home page (#contact, #services…) are sent to the page that has the section.
+const { PAGE_OF = {} } = await import('../lib/home/page-links.js').catch(() => ({}));
 
 const SITE = 'https://i-and-i-bim.com';
 const PAGES = ['/about', '/services', '/projects', '/bim-automation', '/contact', '/store'];
@@ -21,6 +24,16 @@ const checks = {
     const all = ['/', ...PAGES].map(read);
     const titles = all.map(title);
     const descriptions = all.map(description);
+    const links = ['/', ...PAGES].map((path) => {
+      const html = read(path);
+      const dead = [...html.matchAll(/href="#([^"]+)"/g)]
+        .map(([, id]) => id)
+        .filter((id) => !html.includes(`id="${id}"`) && !read(PAGE_OF[id] || '/none').includes(`id="${id}"`));
+      return [
+        `${path}: every # link leads to its section${dead.length ? ` (not: ${[...new Set(dead)].join(', ')})` : ''}`,
+        dead.length === 0,
+      ];
+    });
     return PAGES.flatMap((path) => {
       const html = read(path);
       return [
@@ -37,7 +50,7 @@ const checks = {
         [`${path}: canonical address`, canonical(html) === SITE + path],
         [`${path}: one h1`, (html.match(/<h1[\s>]/g) || []).length === 1],
       ];
-    });
+    }).concat(links);
   },
   tools: () => {
     const html = read('/store');
@@ -59,6 +72,12 @@ const checks = {
       ['/store: download button', html.includes('href="https://store.i-and-i-bim.com/#download"')],
       ['/store: buy button', html.includes('href="https://store.i-and-i-bim.com/#licence"')],
       ['/store: ribbon picture', /<img[^>]*bim-tools-ribbon\.png/.test(html)],
+      [
+        "the website rebuilds when the store's prices or tools change",
+        ['store/lib/server/catalog.js', 'store/lib/store/tools.js'].every((path) =>
+          readFileSync('.github/workflows/pages-store.yml', 'utf8').includes(`- ${path}`),
+        ),
+      ],
     ];
   },
   nav: () => {
@@ -81,8 +100,62 @@ const checks = {
             path === '/' || new RegExp(`href="${path}"[^>]*aria-current="page"`).test(head),
           ],
           [`${path}: footer links to pages, not to # sections`, !/href="#/.test(footer(html))],
+          [`${path}: footer links to About`, footer(html).includes('href="/about"')],
         ];
       }),
+    ];
+  },
+  // The owner's request: Leadership keeps each role and description, without the leaders' photos or names.
+  team: () => [
+    ...['/', '/about'].flatMap((path) => {
+      const team = (read(path).match(/<section[^>]*id="team"[\s\S]*?<\/section>/) || [''])[0];
+      return [
+        [`${path}: Leadership section built`, team !== ''],
+        [`${path}: no photos of the leaders`, !/<img/.test(team)],
+        [`${path}: no names of the leaders`, !/Wilson|Irfana/.test(team)],
+        [
+          `${path}: both roles kept`,
+          team.includes('class="role">Founder and BIM Manager</p>') &&
+            team.includes('class="role">Managing Partner · BIM Engineer · Civil Engineer</p>'),
+        ],
+        [
+          `${path}: both descriptions kept`,
+          team.includes('15+ years of experience in BIM management') &&
+            team.includes('A civil engineer and BIM engineer'),
+        ],
+      ];
+    }),
+    [
+      'leader photos no longer published',
+      !existsSync('out/media/wilson-louis-founder-and-bim.webp') &&
+        !existsSync('out/media/irfana-asharaf-managing-partner.webp'),
+    ],
+  ],
+  // The logo beside the site name in search results: a square icon whose side is a multiple of 48 px, and a
+  // square logo for the business in the search data. Checks the website build and the store build.
+  icons: () => {
+    const home = read('/');
+    const store = existsSync('store/.next/server/app/index.html')
+      ? readFileSync('store/.next/server/app/index.html', 'utf8')
+      : '';
+    const json = (home.match(/<script type="application\/ld\+json">([^<]*)<\/script>/) || [])[1] || '{}';
+    const graph = JSON.parse(json)['@graph'] || [];
+    const business = graph.find((item) => item['@type'] === 'ProfessionalService') || {};
+    const square48 = /<link rel="icon" href="\/icon\.png[^"]*"[^>]*sizes="(\d+)x\1"/;
+    const size = (html) => +((html.match(square48) || [])[1] || 0);
+    return [
+      [
+        'website: favicon.ico',
+        home.includes('<link rel="icon" href="/favicon.ico') && existsSync('out/favicon.ico'),
+      ],
+      ['website: square icon, a multiple of 48 px', size(home) > 0 && size(home) % 48 === 0],
+      ['website: apple touch icon', /<link rel="apple-touch-icon" href="\/apple-icon\.png/.test(home)],
+      [
+        'website: business logo in the search data',
+        business.logo === `${SITE}/media/logo-square.png` && existsSync('out/media/logo-square.png'),
+      ],
+      ['store: square icon, a multiple of 48 px', size(store) > 0 && size(store) % 48 === 0],
+      ['store: no wide logo as its icon', !/rel="icon" href="\/img\/logo\.png"/.test(store)],
     ];
   },
 };
