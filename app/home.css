@@ -5423,3 +5423,73 @@ header .btn.ghost:hover {
   max-width: 22ch;
   font-size: clamp(34px, 4.4vw, 60px);
 }
+
+/* ===== I&I BIM Tools page (/store, components/home/ToolsPage.jsx) ===== */
+.tl-band {
+  padding-block: clamp(32px, 5vw, 72px);
+}
+.tl-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.tl-frame {
+  background: #2b2f36;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 6px 18px rgba(14, 26, 43, 0.15);
+}
+.tl-frame img {
+  display: block;
+  width: 100%;
+  min-width: 900px;
+  max-width: none;
+  height: auto;
+}
+.tl-cap {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.tl-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.tl-card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.tl-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mute);
+}
+.tl-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.tl-card .tl-price {
+  margin: 6px 0 8px;
+  font:
+    600 28px/1.1 'Space Grotesk',
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+.tl-price s {
+  margin-left: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--mute);
+}
