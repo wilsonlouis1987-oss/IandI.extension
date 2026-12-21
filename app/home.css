@@ -5136,6 +5136,32 @@ nav.ribbon .rt i {
 .wy-back[hidden] {
   display: none !important;
 }
+.pp-card {
+  width: min(680px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 34px);
+  align-items: start;
+}
+.pp-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid rgba(138, 100, 36, 0.6);
+  padding: 4px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(10, 8, 4, 0.18);
+}
+.pp-card h4 {
+  margin: 4px 0 6px;
+  font:
+    500 clamp(28px, 3.4vw, 38px)/1.1 'Space Grotesk',
+    Inter,
+    system-ui,
+    sans-serif;
+  color: #15130f;
+}
 .pp-role {
   margin: 0 0 16px;
   font:
@@ -5149,13 +5175,20 @@ nav.ribbon .rt i {
 .pp-card .wy-p {
   margin: 0;
 }
+.pp-card.show .pp-img,
+.pp-card.show h4,
 .pp-card.show .pp-role,
 .pp-card.show .wy-p {
   animation: wyin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 @media (max-width: 620px) {
   .pp-card {
+    grid-template-columns: minmax(0, 1fr);
     padding-top: 34px;
+  }
+  .pp-img {
+    width: 150px;
+    height: 150px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

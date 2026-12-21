@@ -80,8 +80,8 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
   and Buy buttons to https://store.i-and-i-bim.com/. Old `store.html` links land here.
 - **404 page** (`app/not-found.jsx`, 21 Dec): GitHub Pages shows it for unknown addresses. An address ending in `/`
   (such as `/about/`) is sent on to the page without it.
-- **Leadership section:** since 21 Dec, at the owner's request, no photos or names. Each card shows the role, and
-  "View profile" opens the description.
+- **Leadership section** (owner's requests, 21 Dec): each card shows only the role. "View profile" opens a pop-up with
+  the person's photo and name, the role and the description.
 - **Store buttons:** the header **Store** button, the Services "Tools store" button and the two Automation "Open the
   tools store" buttons link to https://store.i-and-i-bim.com/. Changed 17 Dec: before that they opened an old
   "Script store" pop-up, which said checkout was not connected. That pop-up was removed completely the same day.

@@ -182,14 +182,25 @@ const checks = {
       }),
     ];
   },
-  // The owner's request: Leadership keeps each role and description, without the leaders' photos or names.
+  // The owner's requests: the Leadership cards show each role, without photos or names; clicking a card opens a
+  // pop-up with that person's photo and name (lib/home/team-profiles.js reads them from the card's data).
   team: () => [
     ...['/', '/about'].flatMap((path) => {
       const team = (read(path).match(/<section[^>]*id="team"[\s\S]*?<\/section>/) || [''])[0];
       return [
         [`${path}: Leadership section built`, team !== ''],
-        [`${path}: no photos of the leaders`, !/<img/.test(team)],
-        [`${path}: no names of the leaders`, !/Wilson|Irfana/.test(team)],
+        [`${path}: the cards show no photos`, !/<img/.test(team)],
+        [
+          `${path}: the cards show no names`,
+          !/Wilson|Irfana/.test(team.replace(/ data-[a-z]+="[^"]*"/g, '')),
+        ],
+        [
+          `${path}: each card carries the photo and name its pop-up shows`,
+          team.includes('data-name="Wilson Louis" data-photo="/media/wilson-louis-founder-and-bim.webp"') &&
+            team.includes(
+              'data-name="Irfana Asharaf" data-photo="/media/irfana-asharaf-managing-partner.webp"',
+            ),
+        ],
         [
           `${path}: both roles kept`,
           team.includes('class="role">Founder and BIM Manager</p>') &&
@@ -203,9 +214,9 @@ const checks = {
       ];
     }),
     [
-      'leader photos no longer published',
-      !existsSync('out/media/wilson-louis-founder-and-bim.webp') &&
-        !existsSync('out/media/irfana-asharaf-managing-partner.webp'),
+      "the leaders' photos are published for the pop-up",
+      existsSync('out/media/wilson-louis-founder-and-bim.webp') &&
+        existsSync('out/media/irfana-asharaf-managing-partner.webp'),
     ],
   ],
   // The logo beside the site name in search results: a square icon whose side is a multiple of 48 px, and a

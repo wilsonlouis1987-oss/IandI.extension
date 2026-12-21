@@ -1,5 +1,6 @@
-// <section> from the original index.html. Since 21 Dec, at the owner's request, the leaders' cards show no photos
-// or names: each shows its role, and "View profile" opens the description (lib/home/team-profiles.js).
+// <section> from the original index.html. At the owner's request (21 Dec) the leaders' cards show only the role;
+// "View profile" opens a pop-up with the photo, name, role and description. The card's data-name and data-photo
+// are for that pop-up (lib/home/team-profiles.js).
 export default function Team() {
   return (
     <section className="band teamb" id="team">
@@ -18,7 +19,11 @@ export default function Team() {
         </div>
         <div className="team">
           <div>
-            <article className="person">
+            <article
+              className="person"
+              data-name="Wilson Louis"
+              data-photo="/media/wilson-louis-founder-and-bim.webp"
+            >
               <div>
                 <p className="role">Founder and BIM Manager</p>
                 <p>
@@ -30,7 +35,11 @@ export default function Team() {
                 </p>
               </div>
             </article>
-            <article className="person">
+            <article
+              className="person"
+              data-name="Irfana Asharaf"
+              data-photo="/media/irfana-asharaf-managing-partner.webp"
+            >
               <div>
                 <p className="role">Managing Partner · BIM Engineer · Civil Engineer</p>
                 <p>
