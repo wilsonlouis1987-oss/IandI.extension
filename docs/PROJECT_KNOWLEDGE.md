@@ -237,8 +237,10 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
 | `pages-store.yml`     | Builds the website and publishes it to GitHub Pages                                                                                                                   |
 | `store-tests.yml`     | `npm ci`, `npm test`, `npm run build` in `store/`                                                                                                                     |
 | `build-installer.yml` | Windows runner: Inno Setup compiles `revit/IandI.extension/setup.iss` and uploads the installer as an Actions **artifact** (artifacts expire; not published anywhere) |
-| `build.yml` (old v1)  | Attaches the **old v1** `I_and_I_BIM_Tools_Installer.exe` at the repo root to release `v1.0.0`. Legacy; see the to-do list                                            |
 
+- **Old v1 installer: retired on 21 Dec 2026.** It was published before any licence check existed. The root
+  `I_and_I_BIM_Tools_Installer.exe` and `.github/workflows/build.yml` were removed, and release `v1.0.0` and its tag
+  were deleted from GitHub. Copies downloaded before then (3 downloads) still exist on those computers.
 - The installer puts the extension in `%APPDATA%\pyRevit\Extensions\I_and_I_BIM_Tools.extension` and checks that pyRevit
   is installed. It is not code-signed, so Windows SmartScreen will warn.
 - The store's Download buttons point to `/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe`, which **does not exist**
@@ -489,10 +491,6 @@ Times are IST. Commit hashes refer to `main` of IandI.extension.
   - Option A: move `revit/` (and maybe the store) to a private repository. GitHub Pages on a private repository needs
     a paid GitHub plan.
   - Option B: keep the website in this public repository and move everything else.
-- **Old v1 items:**
-  - The root `I_and_I_BIM_Tools_Installer.exe` (v1), `.github/workflows/build.yml` and release `v1.0.0` (v1 installer)
-    are legacy. Remove them or replace them with v2.0 releases.
-  - The root `README.md` "Latest installer release" link points to that v1 release.
 - **Small fix:** `store/scripts/make-keys.mjs` messages still say "Netlify"; they should say "Vercel".
 - **Connect the Vercel project to GitHub** (root directory `store`) so that pushes deploy automatically, instead of the
   CLI copy procedure. Deploys then follow `main`, so only connect it once `main` is ready for production.
@@ -645,7 +643,6 @@ found".
   lib/home/             page scripts: projects.js (gallery, modal, LOD, enquiry form), why-video.js, …
   public/               media, sitemap.xml, Google verification file
   CNAME                 i-and-i-bim.com (legacy; the domain is set in GitHub Pages settings)
-  I_and_I_BIM_Tools_Installer.exe   old v1 installer (legacy, see to-do)
   docs/PROJECT_KNOWLEDGE.md         this file
 store/                  the store (Next.js on Vercel)
   app/                  pages (/, /buy, /admin) and API routes (app/api/*)
@@ -658,5 +655,5 @@ store/                  the store (Next.js on Vercel)
   scripts/              test-server.mjs, make-keys.mjs, make-owner-file.mjs
   supabase/schema.sql   both tables
 revit/IandI.extension/  the pyRevit extension v2.0 (167 tools), lib/iilic_core.py (licensing), setup.iss (installer)
-.github/workflows/      pages-store.yml, store-tests.yml, build-installer.yml, build.yml (old v1)
+.github/workflows/      pages-store.yml, store-tests.yml, build-installer.yml
 ```

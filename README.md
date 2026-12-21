@@ -5,7 +5,7 @@ I&I BIM Tools is a pyRevit extension that runs Dynamo automation graphs for Revi
 - **Website:** https://i-and-i-bim.com/ (static Next.js site in this folder, published by GitHub Pages)
 - **Store, checkout and licence server:** https://store.i-and-i-bim.com/ (Next.js app in [`store/`](store/), hosted on Vercel; setup in [store/README.md](store/README.md))
 - **Revit extension v2.0 source (167 tools + Licence button):** [revit/IandI.extension](revit/IandI.extension/) — installer built by `.github/workflows/build-installer.yml`
-- **Latest installer release:** https://github.com/wilsonlouis1987-oss/IandI.extension/releases/latest
+- **Installer:** I&I BIM Tools 2.0.0, downloaded from the store at https://store.i-and-i-bim.com/ (the old v1 release was retired on 21 Dec 2026)
 - **Project status, history and to-do list:** [docs/PROJECT_KNOWLEDGE.md](docs/PROJECT_KNOWLEDGE.md)
 
 ## Website (Next.js)
