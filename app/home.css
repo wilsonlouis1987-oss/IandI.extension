@@ -2229,17 +2229,24 @@ footer small {
 .pmh {
   margin: 0;
   position: relative;
-  background: #f3f0ea;
+  overflow: hidden;
+  background: #15130f;
 }
+/* The same photo, blurred, fills the space beside a photo of another shape. */
+.pmh::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background: var(--pmbg, none) center / cover no-repeat;
+  filter: blur(28px) brightness(0.55);
+}
+/* The whole photo in its own shape: never cropped or stretched. */
 .pmh > img {
+  position: relative;
   width: 100%;
   height: min(66vh, 680px);
-  object-fit: cover;
-  display: block;
-  background: #fff;
-}
-.pmh > img.ct {
   object-fit: contain;
+  display: block;
 }
 .pmg {
   margin: 0;
@@ -2250,8 +2257,8 @@ footer small {
   display: none;
 }
 .pmg > img {
-  width: 100%;
-  max-width: 1100px;
+  width: auto;
+  max-width: min(100%, 1100px);
   height: auto;
   margin: 0 auto;
   display: block;
