@@ -1,5 +1,16 @@
-// <header> from the original index.html.
-export default function Header() {
+// The site header: the strip with the email, the logo, the menu of pages and the two buttons.
+// `current` is the page's address; its menu link (or the Contact button) is marked as the current page.
+// The links with class "x" are the first to go on narrower screens (app/home.css).
+const MENU = [
+  { href: '/services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/store', label: 'BIM Tools' },
+  { href: '/bim-automation', label: 'BIM Automation', x: true },
+  { href: '/about', label: 'About', x: true },
+];
+
+export default function Header({ current }) {
+  const here = (href) => (href === current ? 'page' : undefined);
   return (
     <header>
       <div className="topbar">
@@ -13,7 +24,7 @@ export default function Header() {
         </div>
       </div>
       <div className="nav">
-        <a className="brand" href="#top" aria-label="I&amp;I BIM Engineering Consultant home">
+        <a className="brand" href="/" aria-label="I&amp;I BIM Engineering Consultant home">
           {/* The store logo's motion: gold glow, a shine crossing it, twinkling stars (app/home.css). */}
           <span className="hdr-fx">
             <img src="/media/logo-hero.png" alt="" width="1200" height="407" />
@@ -32,21 +43,16 @@ export default function Header() {
           </span>{' '}
         </a>
         <nav className="links" aria-label="Main">
-          <a href="#interiors">Interiors</a>
-          <a href="#services">Services</a>
-          <a href="#projects">Projects</a>
-          <a className="x" href="#approach">
-            Approach
-          </a>
-          <a className="x" href="#insights">
-            Insights
-          </a>
-          <a className="x" href="#faq">
-            FAQ
-          </a>
-          <a className="x" href="#team">
-            Team
-          </a>
+          {MENU.map((item) => (
+            <a
+              key={item.href}
+              className={item.x ? 'x' : undefined}
+              href={item.href}
+              aria-current={here(item.href)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
         <a
           className="shopb"
@@ -59,7 +65,7 @@ export default function Header() {
           </svg>
           <span>Store</span>
         </a>{' '}
-        <a className="btn ghost" href="#contact">
+        <a className="btn ghost" href="/contact" aria-current={here('/contact')}>
           <span className="pv">Private consultation</span>
           <span className="pm2">Contact</span>
         </a>
