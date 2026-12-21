@@ -1,6 +1,6 @@
 # I&I BIM: project knowledge file
 
-**Last updated:** 17 Dec 2026, 19:30 IST.
+**Last updated:** 17 Dec 2026, 19:30 IST. Licence and installer parts updated 21 Dec 2026.
 **Covers:** the Claude Code work of 16–17 Dec 2026 on the company website, the I&I BIM Tools store, the licence
 server and the Revit extension.
 **Purpose:** one place that says what exists, how it fits together, what was done, where work stopped, what is on
@@ -13,18 +13,18 @@ hold and what still has to be done. Read this first before changing anything.
 
 ## 0. Status at a glance
 
-| Area                                    | State                       | Notes                                                                                                                                              |
-| --------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Company website https://i-and-i-bim.com | **Live**                    | Next.js static site on GitHub Pages, valid HTTPS                                                                                                   |
-| https://www.i-and-i-bim.com             | **Partly working, on hold** | `http://www…` redirects fine; `https://www…` shows a certificate warning (GitHub has not issued the www certificate yet)                           |
-| Website enquiry form                    | **Live**                    | Saves every enquiry to Supabase table `enquiries`                                                                                                  |
-| Enquiry / licence / contact emails      | **On hold**                 | Resend key is set, but Resend refuses to send: `i-and-i-bim.com` is not verified in that Resend account                                            |
-| Store https://store.i-and-i-bim.com     | **Live (test mode)**        | Next.js on Vercel; Razorpay **test** keys; licences by Revit year (2024–2027)                                                                      |
-| Payments → licence                      | **Works in test mode**      | Test payment → Razorpay webhook → licence saved and listed in `/admin` (confirmed 17 Dec)                                                          |
-| Google sign-in before payment           | **Built, NOT deployed**     | Code is on `main` (commit `e2e04e5`); production still runs the version without sign-in. Waiting for Google to be switched on in Supabase          |
-| Licence activation / trial inside Revit | **Not working yet**         | The licence signing key has not been made: `LICENCE_PRIVATE_KEY` is not set in Vercel and `PUBLIC_KEY_XML` in the extension is still a placeholder |
-| Installer download on the store         | **Broken (404)**            | `/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe` was never uploaded. Fix together with the signing key                                           |
-| Real sales                              | **Not ready**               | See the go-live checklist (section 5)                                                                                                              |
+| Area                                    | State                       | Notes                                                                                                                                                 |
+| --------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Company website https://i-and-i-bim.com | **Live**                    | Next.js static site on GitHub Pages, valid HTTPS                                                                                                      |
+| https://www.i-and-i-bim.com             | **Partly working, on hold** | `http://www…` redirects fine; `https://www…` shows a certificate warning (GitHub has not issued the www certificate yet)                              |
+| Website enquiry form                    | **Live**                    | Saves every enquiry to Supabase table `enquiries`                                                                                                     |
+| Enquiry / licence / contact emails      | **On hold**                 | Resend key is set, but Resend refuses to send: `i-and-i-bim.com` is not verified in that Resend account                                               |
+| Store https://store.i-and-i-bim.com     | **Live (test mode)**        | Next.js on Vercel; Razorpay **test** keys; licences by Revit year (2024–2027)                                                                         |
+| Payments → licence                      | **Works in test mode**      | Test payment → Razorpay webhook → licence saved and listed in `/admin` (confirmed 17 Dec)                                                             |
+| Google sign-in before payment           | **Built, NOT deployed**     | Code is on `main` (commit `e2e04e5`); production still runs the version without sign-in. Waiting for Google to be switched on in Supabase             |
+| Licence activation / trial inside Revit | **Set up (18 Dec)**         | Signing key set in Vercel and the real public key in the extension; the store's signatures check out against it. Test a full activation in Revit (P0) |
+| Installer download on the store         | **Live**                    | `/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe`, with the real key (18 Dec) and the new ribbon (21 Dec)                                            |
+| Real sales                              | **Not ready**               | See the go-live checklist (section 5)                                                                                                                 |
 
 ---
 
@@ -204,18 +204,28 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
   10 panels and **167 tools** in groups A–F, plus a **Licence** button. pyRevit (free) must be installed.
 - **Licensing code:** `revit/IandI.extension/lib/iilic_core.py`.
   - `SERVER = https://store.i-and-i-bim.com`.
-  - Trial: 10 tools (A02, A07, B01, B12, B15, B16, B22, C03, D09, D13) run fully for 30 days; the other tools run as
-    preview.
+  - Trial: 10 tools (A02, A07, B01, B12, B15, B16, B22, C03, D09, D13) run fully for 30 days; the other tools need a
+    licence key: they show a "licence needed" message and stop (they never ran as preview; wording fixed 18 Dec).
+  - The trial is recorded on the store for each computer (`trial/<computer id>` in Supabase), so reinstalling does
+    not restart it.
   - Licence files are signed with RSA-SHA256 and checked offline in Revit with .NET `RSACryptoServiceProvider`. Revit
     re-checks with the server every 7 days and allows 23 more offline days.
   - Files are stored in `%APPDATA%\IandI\`.
-- **`PUBLIC_KEY_XML` is still the placeholder `PASTE_PUBLIC_KEY_XML_HERE`.** Together with the missing
-  `LICENCE_PRIVATE_KEY` in Vercel, this is why trials and activations cannot work yet.
+- **Signing key (since 18 Dec):** `PUBLIC_KEY_XML` holds the real public key (`b6cdc66`), and `LICENCE_PRIVATE_KEY` is
+  set in Vercel. The private key itself stays on the owner's PC.
+  - Vercel's dashboard saved that setting without its BEGIN/END lines. `signingKey()` in `store/lib/server/core.js`
+    rebuilds the key from any such paste (`e95a456`, `d7ccad0`). Checked with the real key as Vercel saved it: the
+    store signs, and the extension's public key accepts the signature.
+  - A setting that is not a private key makes the licence route answer Revit "The licence server is not ready" (503),
+    and the Vercel log says what is wrong with it (its length and BEGIN/END lines, never its content).
 - **Owner computers (16 Dec):** the old `IANDI_OWNER` environment-variable bypass, which anyone could set, was replaced
   by **signed owner files**. `npm run make-owner-file -- <computer id> "label"` (in `store/`, with the private key)
   writes a file for one computer, which goes to `%APPDATA%\IandI\owner.json`. The API never issues owner files.
-- **Licence keys** look like `IIBT-XXXXX-XXXXX-XXXXX-XXXXX`. Seats are computers: single user = 2, Office = 10,
-  Enterprise = 50.
+- **Licence keys** look like `IIBT-XXXXX-XXXXX-XXXXX-XXXXX`. Seats are computers that can be active at the same
+  time: 1 for every single-user product, 5 for Office and 25 for Enterprise.
+  - A further computer is refused until another is deactivated (in Revit: Licence → Deactivate), or until `/admin`
+    resets the key, which frees all its computers.
+  - Each key is for one Revit version, except All Access Yearly (every version). A Yearly key stops at its end date.
 - **Revit years:** on sale 2024, 2025, 2026 and 2027 (`REVIT_VERSIONS` in `store/lib/server/catalog.js`). The extension
   has no version gate of its own. 2026 is marked **Tested**; 2024, 2025 and 2027 are marked **Beta**. **2024 was added
   on 17 Dec without testing the tools on it.**
@@ -256,18 +266,18 @@ display constants in `store/components/store/Download.jsx` and `YearlyPlan.jsx`.
 
 | SKU         | Product                                   | Seats | Per Revit version? | INR           | USD                               |
 | ----------- | ----------------------------------------- | ----- | ------------------ | ------------- | --------------------------------- |
-| `PRO`       | All Access Pro (single user)              | 2     | yes, one-time      | ₹14,999       | $179 (shown "$249 → $179")        |
-| `YEAR`      | All Access Yearly (every version, 1 year) | 2     | no                 | ₹9,999 / year | $119 / year (shown "$149 → $119") |
-| `OFFICE`    | Office licence (5 users)                  | 10    | yes                | ₹79,999       | $999                              |
-| `ENT`       | Enterprise licence (25 users)             | 50    | yes                | ₹3,19,999     | $3,999                            |
-| `PACK_A`    | Pack A, Setup & Standards                 | 2     | yes                | ₹6,999        | $89                               |
-| `PACK_B`    | Pack B, Model Creation                    | 2     | yes                | ₹7,999        | $99                               |
-| `PACK_C`    | Pack C, Interiors & Finishes              | 2     | yes                | ₹3,999        | $49                               |
-| `PACK_D`    | Pack D, Documentation & Sheets            | 2     | yes                | ₹6,999        | $89                               |
-| `PACK_E`    | Pack E, Export & QA                       | 2     | yes                | ₹2,499        | $29                               |
-| `PACK_F`    | Pack F, BIM Data & Manager                | 2     | yes                | ₹5,499        | $69                               |
-| `SUITE_BEP` | BEP + Project & Folder Suite              | 2     | yes                | ₹5,499        | $69                               |
-| `TOOL`      | Single tool (code chosen at checkout)     | 2     | yes                | ₹1,499        | $19                               |
+| `PRO`       | All Access Pro (single user)              | 1     | yes, one-time      | ₹14,999       | $179 (shown "$249 → $179")        |
+| `YEAR`      | All Access Yearly (every version, 1 year) | 1     | no                 | ₹9,999 / year | $119 / year (shown "$149 → $119") |
+| `OFFICE`    | Office licence (5 users)                  | 5     | yes                | ₹79,999       | $999                              |
+| `ENT`       | Enterprise licence (25 users)             | 25    | yes                | ₹3,19,999     | $3,999                            |
+| `PACK_A`    | Pack A, Setup & Standards                 | 1     | yes                | ₹6,999        | $89                               |
+| `PACK_B`    | Pack B, Model Creation                    | 1     | yes                | ₹7,999        | $99                               |
+| `PACK_C`    | Pack C, Interiors & Finishes              | 1     | yes                | ₹3,999        | $49                               |
+| `PACK_D`    | Pack D, Documentation & Sheets            | 1     | yes                | ₹6,999        | $89                               |
+| `PACK_E`    | Pack E, Export & QA                       | 1     | yes                | ₹2,499        | $29                               |
+| `PACK_F`    | Pack F, BIM Data & Manager                | 1     | yes                | ₹5,499        | $69                               |
+| `SUITE_BEP` | BEP + Project & Folder Suite              | 1     | yes                | ₹5,499        | $69                               |
+| `TOOL`      | Single tool (code chosen at checkout)     | 1     | yes                | ₹1,499        | $19                               |
 
 "Yearly" is a one-year licence. **Nothing renews automatically**; the customer buys it again. The page text was
 corrected to say so on 17 Dec.
@@ -282,7 +292,7 @@ corrected to say so on 17 Dec.
 | `SHOP_URL`                               | Set                                             |
 | `RESEND_API_KEY`, `CONTACT_TO`           | Set                                             |
 | `MAIL_FROM`                              | **Not set** (uses the default)                  |
-| `LICENCE_PRIVATE_KEY`                    | **Not set** (needed for trials and activations) |
+| `LICENCE_PRIVATE_KEY`                    | Set (18 Dec); saved without its BEGIN/END lines |
 | Supabase settings (listed below)         | Set by the Supabase integration                 |
 
 The Supabase integration's settings are `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
@@ -446,22 +456,15 @@ Times are IST. Commit hashes refer to `main` of IandI.extension.
 
 ### P0: before taking real money
 
-1. **Licence signing key.** Without it, trials and activations fail.
-   1. On the owner's own PC, in `store/`: `npm install`, then `npm run make-keys`. This writes `private_key.pem`,
-      `LICENCE_PRIVATE_KEY.txt` (one line) and `public_key.xml`.
-   2. Vercel → `iandi-store` → Settings → Environment Variables: add `LICENCE_PRIVATE_KEY` = the one line from
-      `LICENCE_PRIVATE_KEY.txt`. Redeploy.
-   3. Paste the contents of `public_key.xml` into `PUBLIC_KEY_XML` in `revit/IandI.extension/lib/iilic_core.py`, then
-      commit. The public key is safe to publish.
-   4. Keep `private_key.pem` safe and backed up offline. **Never commit it** (`.gitignore` covers it). Losing it means
+1. **Licence signing key: done 18 Dec.** The keys were made with `npm run make-keys` on the owner's PC,
+   `LICENCE_PRIVATE_KEY` is set in Vercel, and `PUBLIC_KEY_XML` is set in `revit/IandI.extension/lib/iilic_core.py`.
+   Still to do:
+   1. Keep `private_key.pem` safe and backed up offline. **Never commit it** (`.gitignore` covers it). Losing it means
       every issued licence file must be re-issued.
-   5. Make owner files for the office computers if wanted: `npm run make-owner-file -- <computer id> "Office PC 1"`.
-2. **Installer download.** After step 1:
-   - Let `build-installer.yml` build the new installer (it runs on pushes to `revit/**`).
-   - Publish it either as a GitHub Release asset, or as `store/public/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe`
-     and redeploy the store.
-   - Update the `INSTALLER` constant in `store/components/store/Download.jsx` if the address changes.
-   - Then test installation, the trial and activation in Revit 2026 for real.
+   2. Make owner files for the office computers if wanted: `npm run make-owner-file -- <computer id> "Office PC 1"`.
+2. **Installer download: done.** `store/public/downloads/I_and_I_BIM_Tools_Installer_2.0.0.exe`, built by
+   `build-installer.yml` with the real key (18 Dec) and again with the new ribbon (21 Dec). Still to do: test
+   installation, the trial and activation in Revit 2026 for real.
 3. **Email working** (4.2).
 4. **Google sign-in live**, if wanted before launch (4.3).
 5. **Razorpay live mode:**
