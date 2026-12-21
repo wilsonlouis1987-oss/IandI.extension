@@ -5413,3 +5413,13 @@ header .btn.ghost:hover {
     height: 44px;
   }
 }
+
+/* ===== Page intro: the top of every page but the home page (components/home/PageIntro.jsx) ===== */
+.pin {
+  padding-block: clamp(40px, 6vw, 88px) clamp(8px, 2vw, 24px);
+}
+.pin h1 {
+  margin: 0 0 14px;
+  max-width: 22ch;
+  font-size: clamp(34px, 4.4vw, 60px);
+}
