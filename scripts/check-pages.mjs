@@ -79,6 +79,12 @@ const checks = {
         ),
       ],
       [
+        'every page, the 404 page too, sends an http:// visit to https://',
+        ['/', ...PAGES, '/404'].every((path) =>
+          read(path).includes("location.replace('https:'+location.href.slice(5))"),
+        ),
+      ],
+      [
         'the 404 page sends an address ending in / to the page without it',
         /location\.replace\(location\.pathname\.replace\(/.test(
           existsSync('out/404.html') ? readFileSync('out/404.html', 'utf8') : '',
