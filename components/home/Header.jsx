@@ -14,8 +14,20 @@ export default function Header() {
       </div>
       <div className="nav">
         <a className="brand" href="#top" aria-label="I&amp;I BIM Engineering Consultant home">
-          <img src="/media/logo-hero.png" alt="" width="1200" height="407" />
-          <span>
+          {/* The store logo's motion: gold glow, a shine crossing it, twinkling stars (app/home.css). */}
+          <span className="hdr-fx">
+            <img src="/media/logo-hero.png" alt="" width="1200" height="407" />
+            <span className="hdr-shine" aria-hidden="true" />
+            <span className="hdr-stars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </span>
+          <span className="bname">
             I&amp;I BIM Engineering<small>Consultant · Kochi</small>
           </span>{' '}
         </a>

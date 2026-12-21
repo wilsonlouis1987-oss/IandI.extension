@@ -1,6 +1,6 @@
 // Checks that the built website (out/) and store (store/.next/) carry the store look:
 // docs/superpowers/plans/2026-12-18-store-fonts-everywhere.md. Build both first, then run
-// `node scripts/check-look.mjs 1 2 3 4 5 6` (one number per task of the plan).
+// `node scripts/check-look.mjs 1 2 3 4 5 6 7` (one number per task of the plan; 7 is a follow-up).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -81,6 +81,28 @@ const checks = {
       ['website /store page does not wait on Google', !/fonts\.googleapis\.com\/css2/.test(forward)],
       ['store admin page fonts', /Space Grotesk/.test(read('store/app/admin/admin.css'))],
       ['store admin page takes no third-party CSS', !/fonts\.googleapis\.com\/css2/.test(storePage('admin'))],
+    ];
+  },
+  // The owner's follow-up: the website's header logo moves like the store's (glow, shine, six stars).
+  7: () => {
+    const { html, css } = site();
+    const header = (html.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
+    const stars = (header.match(/class="hdr-stars"[\s\S]*?<\/span>/) || [''])[0];
+    const still =
+      (css.match(/@media \(prefers-reduced-motion: ?reduce\)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g) || []).find(
+        (block) => block.includes('hdr-shine'),
+      ) || '';
+    return [
+      [
+        'website header logo: shine and six stars',
+        /class="hdr-shine"/.test(header) && (stars.match(/<i/g) || []).length === 6,
+      ],
+      ['website header logo: glow', /hdr-fx[^{}]*img[^{}]*\{[^}]*drop-shadow/.test(css)],
+      [
+        'website header logo: still for reduced motion',
+        /\.hdr-shine\s*\{\s*display:\s*none/.test(still) &&
+          /\.hdr-stars i\s*\{\s*animation:\s*none/.test(still),
+      ],
     ];
   },
 };

@@ -5245,7 +5245,89 @@ header .brand img {
   height: 64px;
   width: auto;
 }
-header .brand span {
+/* The store logo's motion (store/components/store/header.css): a gold glow, a shine crossing the
+   logo every 6 seconds and six twinkling stars, with this page's own lshine and rgtw keyframes. */
+header .hdr-fx {
+  position: relative;
+  display: block;
+  flex: none;
+}
+header .hdr-fx img {
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(232, 193, 114, 0.25));
+}
+header .hdr-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url(/media/logo-hero.png) center/100% 100% no-repeat;
+  mask: url(/media/logo-hero.png) center/100% 100% no-repeat;
+  background: linear-gradient(
+      105deg,
+      transparent 0%,
+      transparent 38%,
+      rgba(255, 244, 210, 0.2) 43%,
+      rgba(255, 253, 240, 1) 50%,
+      rgba(255, 244, 210, 0.2) 57%,
+      transparent 62%,
+      transparent 100%
+    )
+    no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: lshine 6s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+  mix-blend-mode: screen;
+}
+header .hdr-stars {
+  position: absolute;
+  inset: -6px -8px;
+  pointer-events: none;
+}
+header .hdr-stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: rgtw 4.5s ease-in-out infinite;
+}
+header .hdr-stars i:nth-child(1) {
+  left: 6%;
+  top: 14%;
+}
+header .hdr-stars i:nth-child(2) {
+  left: 21%;
+  top: 2%;
+  animation-delay: -0.8s;
+}
+header .hdr-stars i:nth-child(3) {
+  left: 38%;
+  top: 20%;
+  animation-delay: -1.6s;
+}
+header .hdr-stars i:nth-child(4) {
+  left: 63%;
+  top: 4%;
+  animation-delay: -2.4s;
+}
+header .hdr-stars i:nth-child(5) {
+  left: 80%;
+  top: 22%;
+  animation-delay: -3.2s;
+}
+header .hdr-stars i:nth-child(6) {
+  left: 94%;
+  top: 8%;
+  animation-delay: -4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  header .hdr-shine {
+    display: none;
+  }
+  header .hdr-stars i {
+    animation: none;
+  }
+}
+header .brand .bname {
   display: block;
   white-space: nowrap;
   padding-left: 14px;
@@ -5297,7 +5379,7 @@ header .btn.ghost:hover {
 /* Width budget, narrowest first to go: the gold name (the logo already spells it), then the
    four extra menu links, then the logo size, then the long button label. */
 @media (max-width: 1359px) {
-  header .brand span {
+  header .brand .bname {
     display: none;
   }
 }
