@@ -115,7 +115,8 @@ em {
   color: #ffffff;
   font:
     600 15px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
   text-decoration: none;
   border: 1px solid var(--gold);
@@ -182,25 +183,6 @@ header {
   align-items: center;
   gap: 14px;
   text-decoration: none;
-}
-.brand img {
-  height: 58px;
-  width: auto;
-}
-.brand span {
-  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  color: var(--gold);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.brand small {
-  display: block;
-  font-family: Inter, system-ui, sans-serif;
-  letter-spacing: 0.06em;
-  font-size: 11px;
-  color: var(--mute);
 }
 .links {
   display: flex;
@@ -457,7 +439,9 @@ header {
   display: block;
   font:
     500 26px/1.1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--ink);
 }
 .founder small {
@@ -487,7 +471,9 @@ header {
   display: block;
   font:
     500 clamp(40px, 4vw, 58px)/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
 }
 .stats span {
@@ -504,7 +490,9 @@ header {
 .intro .q {
   font:
     500 clamp(25px, 2.8vw, 39px)/1.15 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
 }
 .intro .q b {
   color: var(--gold);
@@ -591,7 +579,9 @@ header {
 .svc .n {
   font:
     500 24px 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
   flex: none;
   width: 34px;
@@ -643,7 +633,9 @@ header {
 .lv b {
   font:
     500 30px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
 }
 .lv h3 {
@@ -773,7 +765,9 @@ header {
   top: clamp(18px, 2.6vw, 30px);
   font:
     500 44px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: rgba(154, 116, 50, 0.35);
 }
 .pk {
@@ -895,7 +889,9 @@ header {
 .step .w {
   font:
     500 clamp(36px, 3.4vw, 50px)/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
 }
 .step p {
@@ -930,7 +926,9 @@ header {
   place-items: center;
   font:
     500 32px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
 }
 .av.photo {
@@ -992,7 +990,9 @@ header {
   border-top: 1px solid var(--line);
   font:
     500 22px/1.3 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--ink);
 }
 /* faq */
@@ -1051,7 +1051,9 @@ header {
 .phone b {
   font:
     500 34px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   white-space: nowrap;
 }
 a.phone:hover b {
@@ -1086,7 +1088,8 @@ select,
 textarea {
   font:
     16px/1.4 Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--line);
@@ -1125,7 +1128,8 @@ textarea::placeholder {
   white-space: pre-wrap;
   font:
     14px/1.6 Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   color: var(--mute);
   overflow-wrap: anywhere;
 }
@@ -1244,8 +1248,7 @@ footer small {
   }
 }
 @media (max-width: 640px) {
-  .links,
-  .brand span {
+  .links {
     display: none;
   }
   .nav .btn {
@@ -1253,9 +1256,6 @@ footer small {
     padding: 0 12px;
     font-size: 13px;
     letter-spacing: 0.02em;
-  }
-  .brand img {
-    height: 44px;
   }
   .hero {
     min-height: 0;
@@ -1377,7 +1377,8 @@ footer small {
 .pfil button {
   font:
     500 14px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.03em;
   min-height: 44px;
   padding: 0 18px;
@@ -1427,7 +1428,9 @@ footer small {
 .fgrid h4 {
   font:
     500 13px 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
   color: var(--gold);
   margin: 0 0 14px;
@@ -1503,7 +1506,9 @@ footer small {
 .ak {
   font:
     500 12px 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
   color: var(--gold);
 }
@@ -1695,14 +1700,18 @@ footer small {
 .dn {
   font:
     500 30px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
 }
 .dt b {
   display: block;
   font:
     500 clamp(24px, 2.4vw, 32px)/1.1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
 }
 .dt small {
   display: block;
@@ -1938,7 +1947,9 @@ footer small {
 .rt a {
   font:
     500 clamp(24px, 2.4vw, 34px)/1.2 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--ink);
   text-decoration: none;
   padding: 4px 26px;
@@ -2111,7 +2122,9 @@ footer small {
   display: block;
   font:
     500 18px/1.1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--ink);
 }
 @media (max-width: 1100px) {
@@ -2187,7 +2200,8 @@ footer small {
 .pmk {
   font:
     500 11.5px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
@@ -2200,7 +2214,8 @@ footer small {
   color: var(--ink);
   font:
     500 14px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   cursor: pointer;
 }
 .pmx:hover {
@@ -2286,7 +2301,9 @@ footer small {
 .pmb h2 {
   font:
     500 clamp(36px, 4.9vw, 69px)/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
 }
 .pmtags {
   list-style: none;
@@ -2445,13 +2462,17 @@ body.pmopen {
   grid-row: 1 / span 2;
   font:
     500 26px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: var(--gold);
 }
 .auto h3 {
   font:
     500 26px/1.15 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   margin: 0;
 }
 .auto p {
@@ -2505,7 +2526,8 @@ body.pmopen {
   margin-left: 8px;
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.08em;
   color: #e8c172;
 }
@@ -2555,7 +2577,8 @@ body.pmopen {
   color: var(--ink);
   font:
     500 14px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   cursor: pointer;
   flex: none;
 }
@@ -2626,7 +2649,8 @@ body.pmopen {
   top: 12px;
   font:
     500 11px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: 1px solid rgba(232, 193, 114, 0.45);
@@ -2649,7 +2673,9 @@ body.pmopen {
 .dwhy h3 {
   font:
     500 clamp(26px, 3vw, 36px)/1.1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   margin: 0 0 6px;
 }
 .dwhy h3 em {
@@ -2798,9 +2824,6 @@ body.pmopen {
   padding-left: 10px;
 }
 @media (max-width: 1500px) {
-  .brand img {
-    height: 48px;
-  }
   .shopb span {
     display: none;
   }
@@ -2816,9 +2839,6 @@ body.pmopen {
 @media (max-width: 640px) {
   .nav {
     gap: 10px;
-  }
-  .brand img {
-    height: 34px;
   }
   .shopb {
     margin-left: auto;
@@ -2888,7 +2908,8 @@ body.pmopen {
   color: #e8c172;
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 8px 12px;
@@ -2899,7 +2920,8 @@ body.pmopen {
   bottom: 12px;
   font:
     500 13px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.1em;
   color: #15130f;
   background: rgba(255, 255, 255, 0.8);
@@ -2973,7 +2995,9 @@ body.pmopen {
 .lxt button b {
   font:
     500 clamp(24px, 2.4vw, 34px)/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: #f4efe6;
 }
 .lxt button small {
@@ -3022,7 +3046,8 @@ body.pmopen {
 .lxk {
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #e8c172;
@@ -3031,7 +3056,9 @@ body.pmopen {
 .lxd h3 {
   font:
     500 clamp(40px, 4.6vw, 64px)/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: #f4efe6;
   margin: 8px 0 2px;
 }
@@ -3050,7 +3077,8 @@ body.pmopen {
 .lxr h4 {
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #a89f8f;
@@ -3181,7 +3209,8 @@ body.pmopen {
   padding: 6px 8px;
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.12em;
 }
 .hlk {
@@ -3331,20 +3360,6 @@ body.pmopen {
   }
 }
 
-/* header without logo image */
-.brand span {
-  font-size: 15px;
-}
-@media (max-width: 640px) {
-  .brand span {
-    display: block;
-    font-size: 12.5px;
-    letter-spacing: 0.08em;
-  }
-  .brand small {
-    font-size: 10px;
-  }
-}
 /* ===== gold logo shine + stars ===== */
 .hvid .lw {
   position: relative;
@@ -3773,7 +3788,8 @@ body.pmopen {
 .fm-n {
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.16em;
   color: #8a6424;
 }
@@ -3885,7 +3901,8 @@ body.pmopen {
   margin: 0;
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #e8c172;
@@ -3900,7 +3917,8 @@ body.pmopen {
   color: #aab1cc;
   font:
     400 14px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
 }
 .cfl-st {
   position: relative;
@@ -3951,7 +3969,9 @@ body.pmopen {
   margin: 6px 0 0;
   font:
     500 20px 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.02em;
   min-height: 1.4em;
 }
@@ -4219,7 +4239,8 @@ body.pmopen {
 .rg-n {
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.22em;
   color: #e8c172;
 }
@@ -4227,7 +4248,9 @@ body.pmopen {
   margin: 0;
   font:
     500 clamp(22px, 2.4vw, 30px) 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.02em;
   min-height: 1.3em;
   opacity: 0;
@@ -4243,7 +4266,8 @@ body.pmopen {
 .rg-h {
   font:
     400 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.08em;
   color: #8e97b8;
 }
@@ -4447,7 +4471,8 @@ body.pmopen {
 .wy-bn {
   font:
     500 12px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.12em;
   color: #8a6424;
 }
@@ -4542,14 +4567,18 @@ body.pmopen {
   pointer-events: none;
   font:
     500 64px/1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: rgba(138, 100, 36, 0.35);
 }
 .wy-card h4 {
   margin: 6px 0 12px;
   font:
     500 clamp(20px, 2.5vw, 26px)/1.15 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: #15130f;
 }
 .wy-p {
@@ -4571,7 +4600,8 @@ body.pmopen {
   border: 1px solid rgba(138, 100, 36, 0.45);
   font:
     500 12.5px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
   color: #6d4f18;
   background: #fff;
@@ -4579,7 +4609,8 @@ body.pmopen {
 .wy-a {
   font:
     600 14px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
   color: #8a6424;
   text-decoration: none;
@@ -4861,7 +4892,9 @@ footer .flogo {
     margin: 0;
     font:
       500 26px/1.1 'Space Grotesk',
-      Inter, system-ui, sans-serif;
+      Inter,
+      system-ui,
+      sans-serif;
   }
   #contact .eqh p {
     margin: 6px 0 0;
@@ -4883,7 +4916,8 @@ footer .flogo {
     color: var(--ink);
     font:
       500 14px Inter,
-      system-ui, sans-serif;
+      system-ui,
+      sans-serif;
     cursor: pointer;
   }
   body.eqopen {
@@ -5083,7 +5117,8 @@ nav.ribbon .rt i {
   gap: 10px;
   font:
     600 13px Inter,
-    system-ui, sans-serif;
+    system-ui,
+    sans-serif;
   letter-spacing: 0.06em;
   color: #8a6424;
 }
@@ -5144,14 +5179,18 @@ nav.ribbon .rt i {
   margin: 4px 0 6px;
   font:
     500 clamp(28px, 3.4vw, 38px)/1.1 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   color: #15130f;
 }
 .pp-role {
   margin: 0 0 16px;
   font:
     500 12px 'Space Grotesk',
-    Inter, system-ui, sans-serif;
+    Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
   color: #8a6424;
 }
@@ -5204,24 +5243,37 @@ header .brand img {
 }
 header .brand img {
   height: 64px;
+  width: auto;
 }
 header .brand span {
   display: block;
+  white-space: nowrap;
   padding-left: 14px;
   border-left: 1px solid #3a2e14;
-  font: 700 18px/1.1 'Space Grotesk', Inter, system-ui, sans-serif;
+  font:
+    700 18px/1.1 'Space Grotesk',
+    Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0;
   color: #e8c877;
 }
 header .brand small {
+  display: block;
   margin-top: 3px;
-  font: 400 12px/1.3 Inter, system-ui, sans-serif;
+  font:
+    400 12px/1.3 Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0;
   color: #b8b8b8;
 }
 header .links a {
   color: #f1f1f1;
-  font: 400 15px Inter, system-ui, sans-serif;
+  font:
+    400 15px Inter,
+    system-ui,
+    sans-serif;
   letter-spacing: 0;
 }
 header .links a:hover {
@@ -5239,6 +5291,7 @@ header .shopb svg {
 header .shopb:hover,
 header .btn.ghost:hover {
   background: #e8c877;
+  border-color: #e8c877;
   color: #000;
 }
 /* Width budget, narrowest first to go: the gold name (the logo already spells it), then the

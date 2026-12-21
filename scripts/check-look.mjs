@@ -51,10 +51,19 @@ const checks = {
     const html = storePage('index');
     const css = cssIn('store/.next/static');
     const stars = (html.match(/class="hdr-stars"[\s\S]*?<\/span>/) || [''])[0];
+    // The reduced-motion block that mentions the shine.
+    const still =
+      (css.match(/@media \(prefers-reduced-motion: ?reduce\)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g) || []).find(
+        (block) => block.includes('hdr-shine'),
+      ) || '';
     return [
       ['logo shine and six stars', /class="hdr-shine"/.test(html) && (stars.match(/<i/g) || []).length === 6],
       ['glow on the logo', /hdr-fx[^{}]*img[^{}]*\{[^}]*drop-shadow/.test(css)],
-      ['still for reduced motion', /prefers-reduced-motion[^{]*\{[^}]*hdr-shine/.test(css)],
+      [
+        'still for reduced motion: no shine, stars stopped',
+        /\.hdr-shine\s*\{\s*display:\s*none/.test(still) &&
+          /\.hdr-stars i\s*\{\s*animation:\s*none/.test(still),
+      ],
       [
         'header logo is a small file (under 60 KB)',
         /logo-header\.png/.test(html) &&

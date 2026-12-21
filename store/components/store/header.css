@@ -1,4 +1,9 @@
-/* The store header (Header.jsx) on phones; its other styles are inline on the elements. */
+/* The store header (Header.jsx); most of its styles are inline on the elements. */
+/* Same width on every page: the inner pages' stylesheet makes every box border-box. */
+.hdr-in {
+  box-sizing: content-box;
+}
+/* On phones. */
 @media (max-width: 700px) {
   .hdr-badge {
     display: none !important;
