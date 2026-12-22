@@ -19,10 +19,10 @@ export default function Docs() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>User guide</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            Step-by-step guide for every tool, with screenshots. [To be written]
+            How to install, try, buy, activate and use the tools, in simple English.
           </p>
-          <a href="#" style={{ fontSize: '14px', fontWeight: '600', marginTop: 'auto' }}>
-            Open guide (soon)
+          <a href="/guide" style={{ fontSize: '14px', fontWeight: '600', marginTop: 'auto' }}>
+            Open the guide
           </a>
         </div>
         <div

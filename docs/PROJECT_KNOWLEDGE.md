@@ -115,6 +115,9 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
      **Office Licence**. Revit 2024–2027 have Buy Now and Download buttons; 2021–2023 say "Coming soon".
   3. A discount note, then the **All Access Yearly** banner (covers every Revit version for one year).
   4. Featured tools, packs A–F, the full tool list (167 tools, filterable), activation steps, docs, contact form, FAQ.
+- **User guide** (`app/guide/`, 22 Dec): `/guide`, linked from "Documentation and support". Install, trial, the 10 free
+  tools, licences, activation and problems, in simple English. Its facts are in `lib/store/guide.js`; `npm test` compares
+  them with the Revit extension and the licence server.
 - **API routes:**
 
 | Route                        | What it does                                                                                                                                                                                                                                                |
@@ -479,8 +482,8 @@ Times are IST. Commit hashes refer to `main` of IandI.extension.
 6. **Vercel Pro.** Hobby is non-commercial. Turn on two-factor sign-in on Vercel too.
 7. **Test the Beta Revit versions** (2024, 2025, 2027), or mark them clearly as untested. 2024 was put on sale without
    testing.
-8. **Fill the Documentation section of the store.** It still shows "[To be written]", "[To be recorded]" and
-   "[To be published]", and its links go nowhere (`href="#"`).
+8. **Fill the rest of the Documentation section of the store.** The user guide is there (22 Dec). Training videos and
+   release notes still show "[To be recorded]" and "[To be published]", and their links go nowhere (`href="#"`).
 
 ### P1: soon
 

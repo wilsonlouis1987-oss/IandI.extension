@@ -10,8 +10,8 @@ import catalog from '../lib/server/handlers/catalog.js';
 import contact from '../lib/server/handlers/contact.js';
 import enquiry from '../lib/server/handlers/enquiry.js';
 import { CATALOG } from '../lib/server/catalog.js';
-import { existsSync } from 'node:fs';
-import { readToolIds, TAB } from './tool-ids.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { readToolIds, ribbonButtons, TAB } from './tool-ids.mjs';
 import { TOOL_IDS } from '../lib/server/tool-ids.js';
 
 // ---- fake storage
@@ -768,4 +768,31 @@ if (existsSync(tab)) {
   assert.deepEqual(ids, TOOL_IDS, 'lib/server/tool-ids.js is out of date: run npm run tool-ids');
   console.log('tool IDs match the extension:', Object.keys(ids).length, 'tools');
 } else console.log('tool IDs: the Revit extension is not here, comparison skipped');
+// ---- the user guide (/guide) says what the product really does
+if (existsSync(tab)) {
+  const { FREE_TOOLS, PROBLEMS, OFFLINE_DAYS } = await import('../lib/store/guide.js');
+  const { TRIAL_TOOLS } = await import('../lib/server/catalog.js');
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const core = readFileSync(
+    new URL('../../revit/IandI.extension/lib/iilic_core.py', import.meta.url),
+    'utf8',
+  );
+  assert.deepEqual(
+    FREE_TOOLS.map((t) => t.code).sort(),
+    [...TRIAL_TOOLS].sort(),
+    'steps for each trial tool',
+  );
+  // every "where" is a real button: Setup > Levels, Model > More Model > B01 Grids from CAD
+  const buttons = ribbonButtons();
+  for (const t of FREE_TOOLS)
+    assert.ok(buttons.has(t.where.join(' > ')), `${t.code}: no button ${t.where.join(' > ')}`);
+  // every message quoted from Revit is in the add-in or the licence server
+  const source = core + read('../lib/server/handlers/licence.js');
+  for (const { message } of PROBLEMS)
+    if (message) assert.ok(source.includes(message.replaceAll('…', '')), `not in the code: ${message}`);
+  assert.equal(OFFLINE_DAYS, 7 + Number(core.match(/GRACE_DAYS = (\d+)/)[1]), 'offline days');
+  assert.match(read('../components/store/Docs.jsx'), /href="\/guide"/, 'Documentation links to the guide');
+  assert.match(read('../app/sitemap.js'), /\/guide'/, 'the guide is in the sitemap');
+}
+
 console.log('ALL SERVER TESTS PASSED');

@@ -41,9 +41,34 @@ function scripts(tab) {
       if (!/^script\.(py|dyn)$/.test(f)) return;
       // dyn_guard(...), iilic_core.guard(...), _iandi_require(...): any name ending in guard or require
       const m = readFileSync(p, 'utf8').match(/(?:guard|require)\(\s*u?['"]([^'"]+)['"]/);
-      out.push({ button: p.split(/[\\/]/).slice(-2, -1)[0].replace(/\.\w+button$/, ''), id: m ? m[1] : null });
+      out.push({
+        button: p
+          .split(/[\\/]/)
+          .slice(-2, -1)[0]
+          .replace(/\.\w+button$/, ''),
+        id: m ? m[1] : null,
+      });
     });
   walk(tab);
+  return out;
+}
+
+// 'Model > More Model > B01 Grids from CAD' for every button: the names shown on the ribbon (the title in
+// bundle.yaml, else the folder's name). Stacks only arrange buttons and have no name on the ribbon.
+export function ribbonButtons(tab = TAB) {
+  const out = new Set();
+  const walk = (dir, path) =>
+    readdirSync(dir, { withFileTypes: true }).forEach((f) => {
+      const [, name, kind] = f.name.match(/^(.*)\.(panel|stack|pulldown|splitbutton|pushbutton)$/) || [];
+      if (!f.isDirectory() || !kind) return;
+      const sub = join(dir, f.name);
+      const yaml = join(sub, 'bundle.yaml');
+      const title = existsSync(yaml) && readFileSync(yaml, 'utf8').match(/^title:\s*"?([^"\r\n]+)"?/m);
+      const here = kind === 'stack' ? path : [...path, title ? title[1].trim() : name];
+      if (kind === 'pushbutton') out.add(here.join(' > '));
+      else walk(sub, here);
+    });
+  walk(tab, []);
   return out;
 }
 
@@ -84,5 +109,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (missing.length) throw new Error('No script found for: ' + missing.join(', '));
   writeFileSync(OUT, render(ids));
   const free = Object.keys(ids).filter((k) => ids[k] === null);
-  console.log(`wrote ${Object.keys(ids).length} tools to lib/server/tool-ids.js; no licence check: ${free.join(', ')}`);
+  console.log(
+    `wrote ${Object.keys(ids).length} tools to lib/server/tool-ids.js; no licence check: ${free.join(', ')}`,
+  );
 }
