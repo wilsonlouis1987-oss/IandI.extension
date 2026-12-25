@@ -793,6 +793,10 @@ if (existsSync(tab)) {
   assert.equal(OFFLINE_DAYS, 7 + Number(core.match(/GRACE_DAYS = (\d+)/)[1]), 'offline days');
   assert.match(read('../components/store/Docs.jsx'), /href="\/guide"/, 'Documentation links to the guide');
   assert.match(read('../app/sitemap.js'), /\/guide'/, 'the guide is in the sitemap');
+  // the FAQ: no unwritten answer, and "no admin rights" is still how the installer is made
+  assert.doesNotMatch(read('../components/store/Faq.jsx'), /\[To be/, 'an FAQ answer is not written');
+  const setup = readFileSync(new URL('../../revit/IandI.extension/setup.iss', import.meta.url), 'utf8');
+  assert.match(setup, /^PrivilegesRequired=lowest/m, 'the FAQ and guide say: no admin rights');
 }
 
 console.log('ALL SERVER TESTS PASSED');

@@ -124,7 +124,8 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>Do I need Dynamo or pyRevit installed?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            [To be confirmed: what must already be installed on the PC.]
+            You need pyRevit. It is free, and our tools run inside it, so install it first. Dynamo comes with
+            Revit, so there is nothing more to install. See the <a href="/guide#install">install steps</a>.
           </p>
         </div>
         <div
@@ -140,7 +141,8 @@ export default function Faq() {
         >
           <h3 style={{ margin: '0', fontSize: '16px' }}>Does it need admin rights?</h3>
           <p style={{ margin: '0', fontSize: '14px', color: '#4A5568', lineHeight: '1.5' }}>
-            [To be confirmed.]
+            No. Our installer puts the tools in your own Windows user folder. In an office, your IT team may
+            still need to allow new programs.
           </p>
         </div>
         <div
