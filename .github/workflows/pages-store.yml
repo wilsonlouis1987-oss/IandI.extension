@@ -53,7 +53,7 @@ jobs:
         run: npm run build
 
       - name: Check the built pages
-        run: node scripts/check-pages.mjs pages tools nav team
+        run: node scripts/check-pages.mjs pages tools nav team speed
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

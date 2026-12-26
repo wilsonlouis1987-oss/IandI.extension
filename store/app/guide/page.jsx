@@ -1,4 +1,3 @@
-import { preconnect } from 'react-dom';
 import './guide.css';
 import Header from '@/components/store/Header';
 import { CATALOG, INSTALLER, REVIT_VERSIONS, computers } from '@/lib/server/catalog';
@@ -8,9 +7,6 @@ import { TOOL_GROUPS, TOOLS } from '@/lib/store/tools';
 // Served at /guide. Linked from "Documentation and support" on the store page. Plain, short English on purpose:
 // many readers do not speak English as their first language. Prices come from the catalogue, tool facts from
 // lib/store/guide.js.
-const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap';
-
 export const metadata = {
   title: 'User guide – I&I BIM Tools for Revit',
   description:
@@ -74,10 +70,8 @@ const Path = ({ to }) => (
 );
 
 export default function GuidePage() {
-  preconnect('https://fonts.googleapis.com');
   return (
     <div className="gd">
-      <link rel="stylesheet" href={FONTS_URL} precedence="default" />
       <Header />
       <main className="gd-main">
         <div className="gd-top">

@@ -1,4 +1,3 @@
-import { preconnect } from 'react-dom';
 import './store-home.css';
 import Header from '@/components/store/Header';
 import Hero from '@/components/store/Hero';
@@ -16,9 +15,6 @@ import Contact from '@/components/store/Contact';
 import Faq from '@/components/store/Faq';
 import Footer from '@/components/store/Footer';
 
-const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap';
-
 export const metadata = {
   title: 'I&I BIM Tools for Revit – Download & Licensing',
   description:
@@ -26,10 +22,8 @@ export const metadata = {
 };
 
 export default function StoreHome() {
-  preconnect('https://fonts.googleapis.com');
   return (
     <>
-      <link rel="stylesheet" href={FONTS_URL} precedence="default" />
       <div
         style={{
           fontFamily: 'Inter, system-ui, sans-serif',

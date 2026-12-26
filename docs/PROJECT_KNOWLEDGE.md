@@ -59,7 +59,7 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
 - **Hosting:** GitHub Pages, published by `.github/workflows/pages-store.yml` on every push to `main` that touches
   `app/**`, `components/**`, `lib/**`, `public/**`, `package*.json`, `next.config.mjs`, the workflow itself, or the
   store's price list and tool list (`store/lib/server/catalog.js`, `store/lib/store/tools.js`), which `/store` shows.
-  It first runs `node scripts/check-pages.mjs pages tools nav team` on the built pages; a failed check stops the publish.
+  It first runs `node scripts/check-pages.mjs pages tools nav team speed` on the built pages; a failed check stops the publish.
 - **Custom domain:** `i-and-i-bim.com`, set in GitHub → repository Settings → Pages. Certificate: Let's Encrypt,
   valid until 25 Feb 2027 (GitHub renews it).
 - **Main files:**
@@ -80,6 +80,12 @@ All work was pushed straight to `main` of IandI.extension, as the owner asked.
   and Buy buttons to https://store.i-and-i-bim.com/. Old `store.html` links land here.
 - **404 page** (`app/not-found.jsx`, 21 Dec): GitHub Pages shows it for unknown addresses. An address ending in `/`
   (such as `/about/`) is sent on to the page without it.
+- **Speed on mobile data** (26 Dec): the fonts are on the site itself (`public/fonts/`, `app/fonts.css`; the store has its
+  own copy). Tiles and the project ring show small pictures from `public/media/small/`; run
+  `node scripts/small-images.mjs` after adding or changing a project picture. `public/sw.js` keeps pages, fonts and
+  pictures in the browser, because GitHub Pages allows only 10 minutes and has no setting for it; change `VERSION` in it
+  to throw every visitor's kept files away. The `speed` checks in `scripts/check-pages.mjs` stop a heavy page from going
+  live.
 - **Leadership section** (owner's requests, 21 Dec): each card shows only the role. "View profile" opens a pop-up with
   the person's photo and name, the role and the description.
 - **Store buttons:** the header **Store** button, the Services "Tools store" button and the two Automation "Open the

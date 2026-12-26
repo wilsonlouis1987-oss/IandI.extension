@@ -27,7 +27,7 @@ export default function Header({ current }) {
         <a className="brand" href="/" aria-label="I&amp;I BIM Engineering Consultant home">
           {/* The store logo's motion: gold glow, a shine crossing it, twinkling stars (app/home.css). */}
           <span className="hdr-fx">
-            <img src="/media/logo-hero.png" alt="" width="1200" height="407" />
+            <img src="/media/logo-hero.webp" alt="" width="1200" height="407" />
             <span className="hdr-shine" aria-hidden="true" />
             <span className="hdr-stars" aria-hidden="true">
               <i />

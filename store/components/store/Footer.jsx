@@ -16,6 +16,7 @@ export default function Footer() {
       >
         <img
           src="/img/logo.png"
+          loading="lazy"
           alt="I&amp;I BIM Engineering Consultant – Bridging Design and Construction with BIM"
           style={{ height: '72px', width: 'auto', display: 'block' }}
         />{' '}

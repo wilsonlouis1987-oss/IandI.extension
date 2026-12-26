@@ -15,7 +15,7 @@ export default function ProjectRing() {
           <div className="lw lw-ring">
             <img
               className="hlogo"
-              src="/media/logo-hero.png"
+              src="/media/logo-hero.webp"
               alt="I&amp;I BIM Engineering Consultant, Bridging Design and Construction with BIM"
               width="1200"
               height="407"

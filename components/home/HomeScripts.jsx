@@ -27,6 +27,20 @@ const INITS = [
 
 let started = false;
 
+// Browser caching. GitHub Pages lets browsers keep files for only 10 minutes and that cannot be changed there, so
+// public/sw.js keeps them: a second visit on mobile data downloads almost nothing. The page tells it what this
+// first visit already loaded. Not in development, where it would hide changes.
+function keepForNextVisit() {
+  if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker
+    .register('/sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(({ active }) =>
+      active.postMessage([location.pathname, ...performance.getEntriesByType('resource').map((x) => x.name)]),
+    )
+    .catch(() => {}); // private windows and old browsers go without
+}
+
 // Runs the original page scripts once, after React has rendered the page.
 // The guard stops React Strict Mode (development) from running them twice.
 export default function HomeScripts() {
@@ -41,6 +55,7 @@ export default function HomeScripts() {
         console.error(error);
       }
     }
+    keepForNextVisit();
   }, []);
   return null;
 }

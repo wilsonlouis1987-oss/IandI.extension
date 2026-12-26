@@ -28,6 +28,17 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
         ],
       },
+      // Browser caching. Scripts are already kept for a year by Next.js; fonts never change under the same name.
+      // Pictures are kept for a day, then checked while the kept copy shows. The installer is always checked,
+      // because a new build keeps its file name.
+      {
+        source: '/fonts/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/img/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
       {
         source: '/admin',
         headers: [

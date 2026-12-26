@@ -8,7 +8,7 @@ export default function Faq() {
       <LoadMoreGrid
         id="faq-list"
         rows={1}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '12px' }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '12px' }}
       >
         <div
           style={{

@@ -18,7 +18,7 @@ const checks = {
     const { html, css } = site();
     return [
       ['old fonts gone from the website', !/Cormorant|Cinzel|Jost|Pinyon/.test(html + css)],
-      ['store fonts loaded', /family=Inter/.test(html) && /family=Space\+Grotesk/.test(html)],
+      ['store fonts loaded', /fonts\/inter-latin\.woff2/.test(html) && /fonts\/space-grotesk-latin\.woff2/.test(html)],
       ['headings in Space Grotesk', /Space Grotesk/.test(css)],
     ];
   },
@@ -26,7 +26,7 @@ const checks = {
     const { html, css } = site();
     const header = (html.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
     return [
-      ['logo in the website header', /class="brand"[\s\S]{0,300}?<img[^>]*logo-hero\.png/.test(header)],
+      ['logo in the website header', /class="brand"[\s\S]{0,300}?<img[^>]*logo-hero\.webp/.test(header)],
       ['store header colours', /#3a2e14/i.test(css) && /#e8c877/i.test(css)],
     ];
   },

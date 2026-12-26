@@ -5,14 +5,18 @@ export default function Footer() {
       <div className="wrap">
         <div className="fgrid">
           <div className="fbrand">
-            <img
-              className="flogo"
-              src="/media/logo-footer.webp"
-              alt="I&amp;I BIM Engineering Consultant, Bridging Design and Construction with BIM"
-              width="720"
-              height="360"
-              loading="lazy"
-            />
+            <picture>
+              {/* The moving logo is 650 KB: phones get a still one. */}
+              <source media="(max-width: 640px)" srcSet="/media/small/logo-footer.webp" />
+              <img
+                className="flogo"
+                src="/media/logo-footer.webp"
+                alt="I&amp;I BIM Engineering Consultant, Bridging Design and Construction with BIM"
+                width="720"
+                height="360"
+                loading="lazy"
+              />
+            </picture>
             <p>
               BIM management, engineering coordination, interiors and digital construction support, from Kochi
               to the world.

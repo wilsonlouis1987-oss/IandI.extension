@@ -1,6 +1,6 @@
 // Checks the built website (out/) for its real pages: docs/superpowers/plans/2026-12-21-website-pages.md.
-// Build first, then run `node scripts/check-pages.mjs pages tools nav icons team`.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+// Build first, then run `node scripts/check-pages.mjs pages tools nav icons team speed`.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { CATALOG } from '../store/lib/server/catalog.js';
 import { PROJECTS } from '../lib/home/projects-data.js';
@@ -250,6 +250,54 @@ const checks = {
       ],
       ['store: square icon, a multiple of 48 px', size(store) > 0 && size(store) % 48 === 0],
       ['store: no wide logo as its icon', !/rel="icon" href="\/img\/logo\.png"/.test(store)],
+    ];
+  },
+  // Phones on mobile data: what a page needs before it shows, and what it keeps for the next visit.
+  speed: () => {
+    const all = ['/', ...PAGES].map(read);
+    const home = read('/');
+    const styles = css();
+    const kb = (path) =>
+      existsSync('out' + path) ? Math.round(statSync('out' + path).size / 1024) : Infinity;
+    const small = [...tiles(home).matchAll(/<img[^>]*src="([^"]+)"/g)].map(([, src]) => src);
+    const eager = [...home.matchAll(/<img[^>]*>/g)]
+      .map(([tag]) => tag)
+      .filter((tag) => !tag.includes('loading="lazy"'))
+      .map((tag) => (tag.match(/ src="([^"]+)"/) || [])[1])
+      .filter(Boolean);
+    const backgrounds = [...styles.matchAll(/url\((\/media\/[^)]+)\)/g)].map(([, src]) => src);
+    const first = [...new Set([...small, ...eager, ...backgrounds])];
+    const total = first.reduce((sum, src) => sum + kb(src), 0);
+    const worker = existsSync('out/sw.js') ? readFileSync('out/sw.js', 'utf8') : '';
+    return [
+      [
+        'no page waits for Google Fonts',
+        all.every((html) => html && !/fonts\.(googleapis|gstatic)\.com/.test(html)),
+      ],
+      [
+        'the fonts are on the site itself, and the first two are asked for early',
+        ['inter-latin', 'space-grotesk-latin'].every(
+          (name) =>
+            kb(`/fonts/${name}.woff2`) < 60 && all.every((html) => html.includes(`/fonts/${name}.woff2`)),
+        ),
+      ],
+      [
+        `all ${PROJECTS.length} project tiles use small pictures`,
+        small.length === PROJECTS.length && small.every((src) => kb(src) <= 60),
+      ],
+      [`the home page's first pictures are light (${total} KB, limit 700)`, total <= 700],
+      [
+        `no single one is heavy (${first.filter((src) => kb(src) > 130).join(', ') || 'none'})`,
+        first.every((src) => kb(src) <= 130),
+      ],
+      [
+        'repeat visits come from the browser: the worker keeps pages, fonts and pictures',
+        ['_next/static', '/fonts/', '/media/', 'navigate'].every((x) => worker.includes(x)),
+      ],
+      [
+        'the worker leaves other sites, forms and video alone',
+        /method !== 'GET'/.test(worker) && /origin/.test(worker) && /range/.test(worker),
+      ],
     ];
   },
 };

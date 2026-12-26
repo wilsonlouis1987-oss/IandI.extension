@@ -3,11 +3,14 @@
 .hdr-in {
   box-sizing: content-box;
 }
-/* On phones. */
-@media (max-width: 700px) {
+/* On tablets and phones turned sideways the payment badge would need a row of its own. */
+@media (max-width: 860px) {
   .hdr-badge {
     display: none !important;
   }
+}
+/* On phones. */
+@media (max-width: 700px) {
   .hdr-logo {
     height: 44px !important;
   }
@@ -20,6 +23,7 @@
     font-size: 14px !important;
     width: 100%;
     overflow-x: auto;
+    scrollbar-width: none;
     white-space: nowrap;
   }
   .hdr-in {

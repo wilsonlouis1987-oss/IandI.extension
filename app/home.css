@@ -3346,8 +3346,8 @@ body.pmopen {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask: url(/media/logo-hero.png) center/100% 100% no-repeat;
-  mask: url(/media/logo-hero.png) center/100% 100% no-repeat;
+  -webkit-mask: url(/media/logo-hero.webp) center/100% 100% no-repeat;
+  mask: url(/media/logo-hero.webp) center/100% 100% no-repeat;
   background: linear-gradient(
       105deg,
       transparent 0%,
@@ -4924,7 +4924,7 @@ nav.ribbon {
   isolation: isolate;
   border-top: 1px solid var(--gold);
   border-bottom: 1px solid var(--gold);
-  background: #14110d url(/media/bg-nav-ribbon.jpg) center 45% / cover no-repeat;
+  background: #14110d url(/media/small/bg-nav-ribbon.webp) center 45% / cover no-repeat;
 }
 nav.ribbon::before {
   content: '';
@@ -5046,7 +5046,7 @@ nav.ribbon .rt i {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #f7f4ee url(/media/bg-families.jpg) center/cover no-repeat;
+  background: #f7f4ee url(/media/small/bg-families.webp) center/cover no-repeat;
 }
 #families::before {
   content: '';
@@ -5237,8 +5237,8 @@ header .hdr-shine {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask: url(/media/logo-hero.png) center/100% 100% no-repeat;
-  mask: url(/media/logo-hero.png) center/100% 100% no-repeat;
+  -webkit-mask: url(/media/logo-hero.webp) center/100% 100% no-repeat;
+  mask: url(/media/logo-hero.webp) center/100% 100% no-repeat;
   background: linear-gradient(
       105deg,
       transparent 0%,
@@ -5516,4 +5516,77 @@ header .links a[aria-current='page'] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 7px;
+}
+
+/* ===== Phones, tablets and short screens ===== */
+@media (max-width: 640px) {
+  nav.ribbon {
+    background-image: url(/media/small/bg-nav-ribbon-phone.webp);
+  }
+  #families {
+    background-image: url(/media/small/bg-families-phone.webp);
+  }
+  /* The headline first, then a button big enough for a thumb. */
+  .hero.hvid .hcta {
+    order: 2;
+    align-self: center;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 22px;
+    font-size: 14px;
+  }
+  .hero.hvid {
+    padding-bottom: 14px;
+  }
+  /* Thumb-sized buttons. */
+  .rg-ctl button,
+  #rgpp {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .sublink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* The headline shows at once: it is the first thing people wait for. */
+  .hc > h1 {
+    animation: none;
+  }
+}
+/* The two halves of the blue area meet at part of a pixel on many phones, which drew a thin line between them. */
+.rgs {
+  margin-top: -1px;
+}
+/* The strip with the email scrolls away with the page; the logo and the menu stay. */
+@media (max-width: 1180px) {
+  .topbar .tb {
+    height: 34px;
+    padding-block: 0;
+    align-items: center;
+  }
+  .topbar .tbl {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .topbar .tbr {
+    flex: none;
+  }
+  header {
+    top: -35px;
+  }
+  html {
+    scroll-padding-top: 120px;
+  }
+}
+/* A phone turned sideways is about 360 px high: the whole header scrolls away, so there is room to read. */
+@media (max-height: 500px) and (max-width: 1180px) {
+  header {
+    position: relative;
+    top: 0;
+  }
+  html {
+    scroll-padding-top: 16px;
+  }
 }

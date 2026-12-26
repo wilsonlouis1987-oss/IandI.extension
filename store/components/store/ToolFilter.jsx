@@ -104,7 +104,7 @@ export default function ToolFilter() {
       <div
         id="tool-list"
         ref={grid}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '12px' }}
       >
         {TOOLS.map((t, i) => (
           <ToolCard key={i} tool={t} show={(cat === 'All' || t.group === cat) && k++ < limit} />
